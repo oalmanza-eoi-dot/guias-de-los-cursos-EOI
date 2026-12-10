@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Programa de curs B2.2 — Any acadèmic 2026-27 (NEERLANDÈS)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --eoi-magenta: #B51748;
+      --eoi-magenta-dark: #8F1138;
+      --eoi-magenta-deeper: #6D0B2A;
+      --eoi-magenta-soft: #FBF3F6;
+      --eoi-magenta-border: #E6C7D1;
+    }
+
+    body {
+      background-color: #F7F6F7;
+      color: #1E293B;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .eoi-bg-primary { background-color: var(--eoi-magenta); }
+    .eoi-bg-primary:hover { background-color: var(--eoi-magenta-dark); }
+    .eoi-text-primary { color: var(--eoi-magenta); }
+    .eoi-text-deep { color: var(--eoi-magenta-deeper); }
+    .eoi-border-primary { border-color: var(--eoi-magenta); }
+    .eoi-border-soft { border-color: var(--eoi-magenta-border); }
+    .eoi-bg-soft { background-color: var(--eoi-magenta-soft); }
+
+    .chevron-icon {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .is-open > button .chevron-icon {
+      transform: rotate(180deg);
+    }
+
+    .accordion-collapse {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition:
+        grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.24s ease;
+    }
+    .accordion-collapse.is-expanded {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-enter {
+      animation: fadeSlideUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <div class="mx-auto w-full max-w-5xl flex-1 px-4 py-6 sm:px-6 lg:px-8">
+
+    <!-- Cabecera institucional -->
+    <header class="animate-enter rounded-2xl border eoi-border-soft bg-white p-5 shadow-sm sm:p-7">
+      <div class="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
+
+        <!-- Logotipo oficial -->
+        <div class="flex w-full shrink-0 items-center justify-center sm:w-52">
+          <img
+            src="../../eoicert.jpg"
+            alt="Logotipo Escola Oficial d'Idiomes de Barcelona"
+            style="max-height: 108px; max-width: 100%; width: auto; height: auto; object-fit: contain;"
+            onerror="this.style.display='none'; document.getElementById('logo-fallback').classList.remove('hidden');"
+          />
+          <div id="logo-fallback" class="hidden flex items-center gap-3 rounded-xl border eoi-border-soft eoi-bg-soft px-4 py-3">
+            <span class="flex h-11 w-11 items-center justify-center rounded-full eoi-bg-primary text-xl font-extrabold text-white">eoi</span>
+            <div class="text-left leading-tight">
+              <div class="text-xs font-bold uppercase tracking-wider eoi-text-primary">barcelona</div>
+              <div class="text-xs font-bold uppercase tracking-wider eoi-text-primary">drassanes</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Título y controles superiores -->
+        <div class="flex-1 sm:pl-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p class="text-xs font-bold uppercase tracking-widest eoi-text-primary">
+              ESCOLA OFICIAL D'IDIOMES · EOI BARCELONA DRASSANES
+            </p>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <a
+                href="../../"
+                class="inline-flex items-center gap-1.5 rounded-full border eoi-border-soft eoi-bg-soft px-3 py-1 text-xs font-bold eoi-text-primary transition hover:border-[#B51748] hover:bg-[#F5E1E7]"
+              >
+                <span>←</span>
+                <span id="back-link-text">Guies dels cursos</span>
+              </a>
+
+              <!-- Selector Català / Castellano -->
+              <div class="inline-flex rounded-full border border-slate-200 bg-slate-100/80 p-0.5" role="group" aria-label="Selector d'idioma">
+                <button
+                  type="button"
+                  id="lang-btn-ca"
+                  onclick="setUILang('ca')"
+                  class="rounded-full px-3 py-1 text-xs font-bold transition-all duration-200 eoi-bg-primary text-white shadow-xs"
+                >
+                  Català
+                </button>
+                <button
+                  type="button"
+                  id="lang-btn-es"
+                  onclick="setUILang('es')"
+                  class="rounded-full px-3 py-1 text-xs font-bold text-slate-600 transition-all duration-200 hover:text-[#B51748]"
+                >
+                  Castellano
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <h1 id="page-title" class="mt-2.5 text-2xl font-extrabold tracking-tight eoi-text-deep sm:text-3xl">
+            Programa de curs B2.2 — Any acadèmic 2026-27 (NEERLANDÈS)
+          </h1>
+          <p id="page-subtitle" class="mt-2 text-sm leading-relaxed text-slate-600">
+            Guia de referència del nivell B2.2 (amb els continguts oficials del programa en neerlandès i traducció al català i castellà) per consultar els objectius, les competències, els continguts lingüístics, tipus de text i avaluació.
+          </p>
+        </div>
+      </div>
+
+      <!-- Barra de controles de acordeón -->
+      <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200/80 pt-4">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onclick="expandAll()"
+            class="inline-flex items-center gap-2 rounded-xl eoi-bg-primary px-4 py-2 text-xs font-bold text-white shadow-xs transition active:scale-95 sm:text-sm"
+          >
+            <span>↕</span>
+            <span id="btn-expand-text">Desplega-ho tot</span>
+          </button>
+          <button
+            type="button"
+            onclick="collapseAll()"
+            class="inline-flex items-center gap-2 rounded-xl border eoi-border-soft bg-white px-4 py-2 text-xs font-bold eoi-text-deep transition hover:bg-[#FBF3F6] active:scale-95 sm:text-sm"
+          >
+            <span>⤒</span>
+            <span id="btn-collapse-text">Contreu-ho tot</span>
+          </button>
+        </div>
+        <p id="accordion-status" class="text-xs font-semibold eoi-text-primary">
+          Totes les seccions principals contretes
+        </p>
+      </div>
+    </header>
+
+    <!-- Secciones desplegables del programa -->
+    <main id="sections-container" class="mt-6 space-y-3.5">
+      <!-- Renderizado dinámico según idioma -->
+    </main>
+
+  </div>
+
+  <!-- Pie institucional -->
+  <footer class="mx-auto w-full max-w-5xl px-4 pb-8 pt-2 sm:px-6 lg:px-8">
+    <div class="rounded-2xl border eoi-border-soft bg-white px-5 py-4 text-center text-xs text-slate-600 shadow-xs">
+      <p class="font-bold eoi-text-deep">Escola Oficial d'Idiomes · EOI Barcelona Drassanes</p>
+      <p class="mt-1">
+        Av. Drassanes, 14 · 08001 Barcelona · Tel. 93 324 93 30 · Fax. 93 324 93 51 ·
+        <a href="https://www.eoibd.cat" target="_blank" rel="noopener noreferrer" class="font-semibold eoi-text-primary underline decoration-[#D49AA9] underline-offset-2 hover:opacity-80">www.eoibd.cat</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Botón flotante permanente para volver arriba -->
+  <button
+    id="btn-volver-arriba"
+    type="button"
+    aria-label="Volver arriba"
+    onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+    class="fixed bottom-5 right-5 z-50 translate-y-4 opacity-0 pointer-events-none flex items-center gap-1.5 rounded-full eoi-bg-primary px-4 py-2.5 text-sm font-bold text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#B51748]/40"
+  >
+    <span>↑</span>
+    <span id="btn-top-text">Amunt</span>
+  </button>
+
+  <script>
+    const COURSE_DATA = {"docTitle": {"ca": "Programa de curs B2.2 — Any acadèmic 2026-27 (NEERLANDÈS)", "es": "Programa de curso B2.2 — Año académico 2026-27 (NEERLANDÉS)"}, "title": {"ca": "Programa de curs B2.2 — Any acadèmic 2026-27 (NEERLANDÈS)", "es": "Programa de curso B2.2 — Año académico 2026-27 (NEERLANDÉS)"}, "subtitle": {"ca": "Guia de referència del nivell B2.2 (amb els continguts oficials del programa en neerlandès i traducció al català i castellà) per consultar els objectius, les competències, els continguts lingüístics, tipus de text i avaluació.", "es": "Guía de referencia del nivel B2.2 (con los contenidos oficiales del programa en neerlandés y traducción al catalán y castellano) para consultar los objetivos, las competencias, los contenidos lingüísticos, tipos de texto y evaluación."}, "sections": {"ca": [{"title": "Objectius (Doelstellingen)", "html": "<ul class=\"space-y-2\"><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Gestructureerde en coherente mondelinge presentaties geven en lange toespraken houden over een aantal onderwerpen.</strong><br><span class=\"text-xs text-slate-500\">Fer presentacions orals estructurades i coherents i discursos llargs sobre diversos temes.</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Deelnemen aan conversaties, discussies en debatten over thema’s van algemeen belang en zijn eigen standpunt op een spontane manier uiten, de beurtrol respecterend.</strong><br><span class=\"text-xs text-slate-500\">Participar en converses, discussions i debats sobre temes d’interès general i expressar el propi punt de vista espontàniament, respectant el torn de paraula.</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Op een gepaste, vloeiende en spontane wijze communiceren, zonder lang naar de juiste uitdrukkingen te zoeken.</strong><br><span class=\"text-xs text-slate-500\">Comunicar-se de manera adequada, fluida i espontània, sense buscar gaire estona les expressions adequades.</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Lange, duidelijke en goed gestructureerde teksten schrijven, bijvoorbeeld beschrijvingen, een film- of boekrecensie, formele brieven (klachten, informatieverzoek, enz.).</strong><br><span class=\"text-xs text-slate-500\">Escriure textos llargs, clars i ben estructurats, com descripcions, ressenyes de pel·lícules o llibres, cartes formals (queixes, sol·licitud d’informació, etc.).</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>De algemene boodschap, de argumentatie en de belangrijke details begrijpen van conferenties en uiteenzettingen over concrete thema’s in duidelijke standaardtaal.</strong><br><span class=\"text-xs text-slate-500\">Comprendre el missatge general, l’argumentació i els detalls importants de conferències i exposicions sobre temes concrets en llengua estàndard clara.</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>De belangrijkste informatie begrijpen in teksten van diverse oorsprong (media, film, uiteenzettingen, boodschappen op band of antwoordapparaat, telefoongesprekken, enz.).</strong><br><span class=\"text-xs text-slate-500\">Comprendre la informació principal en textos de diversa procedència (mitjans de comunicació, cinema, exposicions, missatges gravats o contestador, converses telefòniques, etc.).</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>De algemene boodschap begrijpen van gesprekken tussen moedertaalsprekers.</strong><br><span class=\"text-xs text-slate-500\">Comprendre el missatge general de converses entre parlants nadius.</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Met zekere zelfstandigheid lange, vrij ingewikkelde teksten begrijpen over concrete en abstracte thema’s (ook hedendaagse literaire teksten).</strong><br><span class=\"text-xs text-slate-500\">Comprendre amb certa autonomia textos llargs i força complexos sobre temes concrets i abstractes (també textos literaris contemporanis).</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Conclusies trekken uit argumentatieve teksten.</strong><br><span class=\"text-xs text-slate-500\">Extreure conclusions de textos argumentatius.</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Een breed spectrum woordenschat begrijpen in leesteksten.</strong><br><span class=\"text-xs text-slate-500\">Comprendre un ampli espectre de vocabulari en textos escrits.</span></span></li></ul>"}, {"title": "Competència sociocultural i sociolingüística", "html": "<div class=\"space-y-3\"><div id=\"sub-nl-b22-socio\" data-accordion-item class=\"rounded-xl border eoi-border-soft bg-[#FBF3F6]/60 overflow-hidden\"><button type=\"button\" aria-expanded=\"false\" onclick=\"toggleAccordion('sub-nl-b22-socio')\" class=\"flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-[#FBF3F6]\"><span class=\"text-xs font-extrabold uppercase tracking-wider eoi-text-deep sm:text-sm\">Socio-culturele competentie (Competència sociocultural)</span><svg class=\"chevron-icon h-4 w-4 shrink-0 eoi-text-primary\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2.5\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M19 9l-7 7-7-7\" /></svg></button><div id=\"sub-nl-b22-socio-body\" class=\"accordion-collapse\"><div class=\"accordion-inner\"><div class=\"border-t border-slate-200/80 bg-white px-4 py-4\"><ul class=\"space-y-2\"><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Alledaagse gewoonten: werk, vrije tijd, vakanties, enz.</strong> — <span class=\"text-xs text-slate-500\">Hàbits quotidians: feina, temps lliure, vacances, etc.</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Maatschappij: ethische en sociale verschillen, wonen, onderwijs, landschap en klimaat, cultuur, enz.</strong> — <span class=\"text-xs text-slate-500\">Societat: diferències ètiques i socials, habitatge, educació, paisatge i clima, cultura, etc.</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Waarden en overtuigingen: geschiedenis en identiteit, sociale structuur, politiek, instellingen, godsdienst, humor, enz.</strong> — <span class=\"text-xs text-slate-500\">Valors i creences: història i identitat, estructura social, política, institucions, religió, humor, etc.</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Sociale normen: conversatie (houding, normen, taboe), feesten, bezoek, enz.</strong> — <span class=\"text-xs text-slate-500\">Normes socials: conversa (actitud, normes, tabús), festes, visites, etc.</span></span></li></ul></div></div></div></div><div id=\"sub-nl-b22-socioling\" data-accordion-item class=\"rounded-xl border eoi-border-soft bg-[#FBF3F6]/60 overflow-hidden\"><button type=\"button\" aria-expanded=\"false\" onclick=\"toggleAccordion('sub-nl-b22-socioling')\" class=\"flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-[#FBF3F6]\"><span class=\"text-xs font-extrabold uppercase tracking-wider eoi-text-deep sm:text-sm\">Socio-linguïstische competentie (Competencia sociolingüística)</span><svg class=\"chevron-icon h-4 w-4 shrink-0 eoi-text-primary\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2.5\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M19 9l-7 7-7-7\" /></svg></button><div id=\"sub-nl-b22-socioling-body\" class=\"accordion-collapse\"><div class=\"accordion-inner\"><div class=\"border-t border-slate-200/80 bg-white px-4 py-4\"><ul class=\"space-y-2\"><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Kan met enige inspanning groepsdiscussies volgen en daaraan bijdragen, zelfs wanneer er snelle spreektaal wordt gebruikt.</strong> — <span class=\"text-xs text-slate-500\">Pot seguir i contribuir amb cert esforç a discussions en grup, fins i tot quan s’utilitza llengua col·loquial ràpida.</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Kan betrekkingen onderhouden met moedertaalsprekers zonder hen onbedoeld te amuseren of te irriteren en zonder hen te verplichten zich anders te gedragen dan zij tegenover een moedertaalspreker zouden doen (begroetingen, zich voorstellen, beurtrol, enz.).</strong> — <span class=\"text-xs text-slate-500\">Pot relacionar-se amb parlants nadius sense divertir-los ni irritar-los involuntàriament (salutacions, presentacions, torn de paraula, etc.).</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Kan zich in situaties op gepaste wijze uitdrukken en weet flagrante fouten in de formulering te vermijden (formeel vs. informeel, registers, enz.).</strong> — <span class=\"text-xs text-slate-500\">Pot expressar-se adequadament en cada situació evitant errors evidents de formulació (formal vs. informal, registres, etc.).</span></span></li></ul></div></div></div></div></div>"}, {"title": "Funcions i tipus de text (Taalfuncties & Tekstsoorten)", "html": "<div class=\"grid grid-cols-1 gap-4 md:grid-cols-2\"><div class=\"rounded-xl border eoi-border-soft bg-[#FBF3F6]/70 p-4\"><h3 class=\"mb-2.5 text-xs font-extrabold uppercase tracking-wider eoi-text-deep sm:text-sm\">Taalfuncties (Funcions)</h3><ul class=\"space-y-2\"><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Begroeten, zich voorstellen, informatie verschaffen, vertellen, beschrijven, ontkennen, aankondigen, vergelijken, afscheid nemen, enz.</strong> <span class=\"text-xs text-slate-500\">(Saludar, presentar-se, facilitar informació, explicar, descriure, negar, anunciar, comparar, acomiadar-se, etc.).</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Een mening geven, overtuigingen uitdrukken, hypotheses formuleren.</strong> <span class=\"text-xs text-slate-500\">(Donar una opinió, expressar creences, formular hipòtesis).</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Plannen, beslissingen en wil uitdrukken.</strong> <span class=\"text-xs text-slate-500\">(Expressar plans, decisions i voluntat).</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Overtuigen en bevelen.</strong> <span class=\"text-xs text-slate-500\">(Convèncer i ordenar).</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Gevoelens, houdingen, lichamelijke en geestelijke staat uitdrukken.</strong> <span class=\"text-xs text-slate-500\">(Expressar sentiments, actituds, estat físic i anímic).</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Sociale formuleringen zoals welkom heten, zich verontschuldigen, enz. uitdrukken.</strong> <span class=\"text-xs text-slate-500\">(Fórmules socials com donar la benvinguda, disculpar-se, etc.).</span></span></li></ul></div><div class=\"rounded-xl border eoi-border-soft bg-[#FBF3F6]/70 p-4\"><h3 class=\"mb-2.5 text-xs font-extrabold uppercase tracking-wider eoi-text-deep sm:text-sm\">Tekstsoorten (Tipus de text)</h3><ul class=\"space-y-2\"><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Reclameteksten, brieven, beschrijvingen, verhalen, argumentatieve teksten, creatieve teksten, advertenties, persartikelen, enz.</strong> <span class=\"text-xs text-slate-500\">(Textos publicitaris, cartes, descripcions, relats, textos argumentatius, textos creatius, anuncis, articles de premsa, etc.).</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Dialogen, monologen, uiteenzettingen, enquêtes, interviews, debatten, rollenspellen, liederen, enz.</strong> <span class=\"text-xs text-slate-500\">(Diàlegs, monòlegs, exposicions, enquestes, entrevistes, debats, jocs de rol, cançons, etc.).</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Literaire teksten.</strong> <span class=\"text-xs text-slate-500\">(Textos literaris).</span></span></li></ul></div></div>"}, {"title": "Competència lingüística i discursiva", "html": "<div class=\"space-y-3\"><div id=\"sub-nl-b22-voc\" data-accordion-item class=\"rounded-xl border eoi-border-soft bg-[#FBF3F6]/60 overflow-hidden\"><button type=\"button\" aria-expanded=\"false\" onclick=\"toggleAccordion('sub-nl-b22-voc')\" class=\"flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-[#FBF3F6]\"><span class=\"text-xs font-extrabold uppercase tracking-wider eoi-text-deep sm:text-sm\">Woordenschat (Vocabulari i temes principals)</span><svg class=\"chevron-icon h-4 w-4 shrink-0 eoi-text-primary\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2.5\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M19 9l-7 7-7-7\" /></svg></button><div id=\"sub-nl-b22-voc-body\" class=\"accordion-collapse\"><div class=\"accordion-inner\"><div class=\"border-t border-slate-200/80 bg-white px-4 py-4\"><p class=\"mb-2.5 text-slate-700\"><em>Beschikt over een goede woordenschat voor zaken die verband houden met zijn of haar vakgebied en met de meeste algemene onderwerpen. Kan variatie aanbrengen in formuleringen om te veel herhaling te voorkomen, al kunnen hiaten in de woordenschat nog wel tot aarzeling en omschrijving leiden.</em><br><span class=\"text-xs text-slate-500\">(Disposa d’un bon vocabulari sobre la seva especialitat i la majoria de temes generals, i pot variar les formulacions per evitar repeticions).</span></p><h4 class=\"mb-2 text-xs font-extrabold uppercase tracking-wider eoi-text-deep\">De hoofdthema’s (Temes principals del nivell 5)</h4><ul class=\"space-y-2\"><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Biografieën en psychologie</strong> <span class=\"text-xs text-slate-500\">(Biografies i psicologia)</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Werk</strong> <span class=\"text-xs text-slate-500\">(Feina)</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Consumptie</strong> <span class=\"text-xs text-slate-500\">(Consum)</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Wonen</strong> <span class=\"text-xs text-slate-500\">(Habitatge)</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Leefomstandigheden en klimaat</strong> <span class=\"text-xs text-slate-500\">(Condicions de vida i clima)</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Het weer</strong> <span class=\"text-xs text-slate-500\">(El temps meteorològic)</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Natuur</strong> <span class=\"text-xs text-slate-500\">(Natura)</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Het Nederlands in de wereld</strong> <span class=\"text-xs text-slate-500\">(El neerlandès al món)</span></span></li></ul></div></div></div></div><div id=\"sub-nl-b22-gram\" data-accordion-item class=\"rounded-xl border eoi-border-soft bg-[#FBF3F6]/60 overflow-hidden\"><button type=\"button\" aria-expanded=\"false\" onclick=\"toggleAccordion('sub-nl-b22-gram')\" class=\"flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-[#FBF3F6]\"><span class=\"text-xs font-extrabold uppercase tracking-wider eoi-text-deep sm:text-sm\">Grammatica (Gramàtica)</span><svg class=\"chevron-icon h-4 w-4 shrink-0 eoi-text-primary\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2.5\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M19 9l-7 7-7-7\" /></svg></button><div id=\"sub-nl-b22-gram-body\" class=\"accordion-collapse\"><div class=\"accordion-inner\"><div class=\"border-t border-slate-200/80 bg-white px-4 py-4\"><ul class=\"space-y-2\"><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Het pronomen: reciproque pronomen, indefiniet pronomen</strong> <span class=\"text-xs text-slate-500\">(El pronom recíproc i el pronom indefinit)</span>.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Het voornaamwoordelijk bijwoord</strong> <span class=\"text-xs text-slate-500\">(L’adverbi pronominal)</span>.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Het verbum: modale hulpwerkwoorden, werkwoorden die samengaan met (te) infinitief, de volgorde van de werkwoorden onderling</strong> <span class=\"text-xs text-slate-500\">(El verb: auxiliars modals, verbs amb infinitiu amb/sense <em>te</em>, ordre dels verbs entre si)</span>.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>De prepositie: vaste preposities bij verba, substantieven, adjectieven, preposities met onbepaalde pronomina</strong> <span class=\"text-xs text-slate-500\">(Preposicions fixes amb verbs, substantius, adjectius i pronoms indefinits)</span>.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Zinsverbindende elementen: conjuncties, adverbia, pronomina</strong> <span class=\"text-xs text-slate-500\">(Elements de cohesió oracional: conjuncions, adverbis, pronoms)</span>.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>De subordinatie in de zin: woordvolgorde, beknopte bijzin</strong> <span class=\"text-xs text-slate-500\">(La subordinació a l’oració: ordre de paraules, oració subordinada reduïda)</span>.</span></li></ul></div></div></div></div><div id=\"sub-nl-b22-disc\" data-accordion-item class=\"rounded-xl border eoi-border-soft bg-[#FBF3F6]/60 overflow-hidden\"><button type=\"button\" aria-expanded=\"false\" onclick=\"toggleAccordion('sub-nl-b22-disc')\" class=\"flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-[#FBF3F6]\"><span class=\"text-xs font-extrabold uppercase tracking-wider eoi-text-deep sm:text-sm\">Discursieve competentie (Competència discursiva)</span><svg class=\"chevron-icon h-4 w-4 shrink-0 eoi-text-primary\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2.5\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M19 9l-7 7-7-7\" /></svg></button><div id=\"sub-nl-b22-disc-body\" class=\"accordion-collapse\"><div class=\"accordion-inner\"><div class=\"border-t border-slate-200/80 bg-white px-4 py-4\"><ul class=\"space-y-2\"><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Kan wat hij of zij zegt en de manier van uitdrukken aanpassen aan de situatie en de ontvanger, en een mate van formaliteit kiezen die in de omstandigheden toepasselijk is.</strong> <span class=\"text-xs text-slate-500\">(Adequar el discurs i el grau de formalitat a la situació i al destinatari).</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Kan de formulering variëren van wat hij of zij wil zeggen.</strong> <span class=\"text-xs text-slate-500\">(Variar la formulació del que es vol dir).</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Kan op toepasselijke wijze ingrijpen in een discussie en daarvoor de juiste taal gebruiken.</strong> <span class=\"text-xs text-slate-500\">(Intervenir de manera adequada en una discussió utilitzant el llenguatge apropiat).</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Kan op gepaste wijze een gesprek beginnen, onderhouden en beëindigen, en daarbij doeltreffend beurten nemen.</strong> <span class=\"text-xs text-slate-500\">(Iniciar, mantenir i acabar una conversa adequadament prenent el torn de paraula amb eficàcia).</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Kan een gesprek beginnen, de beurt nemen wanneer dat gepast is en de conversatie beëindigen wanneer dat moet, zij het niet altijd op elegante wijze.</strong> <span class=\"text-xs text-slate-500\">(Iniciar una conversa, prendre el torn quan escau i acabar-la quan cal).</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Kan standaardzinnen gebruiken (bijvoorbeeld <em>‘Dat is een moeilijk te beantwoorden vraag’</em>) om tijd te winnen en de beurt te behouden tijdens het zoeken naar woorden.</strong> <span class=\"text-xs text-slate-500\">(Utilitzar frases fetes per guanyar temps i mantenir el torn mentre es busquen paraules).</span></span></li></ul></div></div></div></div></div>"}, {"title": "Avaluació i Certificat B2 (Beoordeling)", "html": "<div class=\"space-y-4 text-slate-700\"><p><strong>Er zijn een aantal beoordelingsmomenten doorheen het jaar:</strong> formele toetsen die de verschillende vaardigheden (spreken, luisteren, lezen, schrijven en mediatie) behandelen, evenals de kennis van taalgebruik en woordenschat. Bovendien worden ook huiswerkactiviteiten zoals schrijfoefeningen beoordeeld.<br><span class=\"text-xs text-slate-500\">(Al llarg del curs hi ha diversos moments d’avaluació: proves formals de les diferents destreses —parlar, escoltar, llegir, escriure i mediació—, ús de la llengua, vocabulari i exercicis escrits a casa).</span></p><div class=\"rounded-xl border eoi-border-soft bg-[#FBF3F6]/70 p-4\"><h3 class=\"mb-2.5 text-xs font-extrabold uppercase tracking-wider eoi-text-deep sm:text-sm\">Examen de Certificat B2</h3><p class=\"text-slate-700\"><strong>Om te slagen moet je in totaal een resultaat behalen van 65% of meer voor het Certificat B2, en voor elke vaardigheid afzonderlijk 50%. Het examen Certificat B2 vindt aan het eind van de cursus plaats.</strong><br><span class=\"text-xs text-slate-500\">(Per aprovar cal obtenir una puntuació global del 65 % o superior al Certificat B2 i un mínim del 50 % a cada destresa per separat. L’examen del Certificat B2 es fa al final del curs).</span></p></div></div>"}], "es": [{"title": "Objetivos (Doelstellingen)", "html": "<ul class=\"space-y-2\"><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Gestructureerde en coherente mondelinge presentaties geven en lange toespraken houden over een aantal onderwerpen.</strong><br><span class=\"text-xs text-slate-500\">Hacer presentaciones orales estructuradas y coherentes y discursos largos sobre diversos temas.</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Deelnemen aan conversaties, discussies en debatten over thema’s van algemeen belang en zijn eigen standpunt op een spontane manier uiten, de beurtrol respecterend.</strong><br><span class=\"text-xs text-slate-500\">Participar en conversaciones, discusiones y debates sobre temas de interés general y expresar el propio punto de vista espontáneamente, respetando el turno de palabra.</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Op een gepaste, vloeiende en spontane wijze communiceren, zonder lang naar de juiste uitdrukkingen te zoeken.</strong><br><span class=\"text-xs text-slate-500\">Comunicarse de manera adecuada, fluida y espontánea, sin buscar durante mucho rato las expresiones adecuadas.</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Lange, duidelijke en goed gestructureerde teksten schrijven, bijvoorbeeld beschrijvingen, een film- of boekrecensie, formele brieven (klachten, informatieverzoek, enz.).</strong><br><span class=\"text-xs text-slate-500\">Escribir textos largos, claros y bien estructurados, como descripciones, reseñas de películas o libros, cartas formales (quejas, solicitud de información, etc.).</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>De algemene boodschap, de argumentatie en de belangrijke details begrijpen van conferenties en uiteenzettingen over concrete thema’s in duidelijke standaardtaal.</strong><br><span class=\"text-xs text-slate-500\">Comprender el mensaje general, la argumentación y los detalles importantes de conferencias y exposiciones sobre temas concretos en lengua estándar clara.</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>De belangrijkste informatie begrijpen in teksten van diverse oorsprong (media, film, uiteenzettingen, boodschappen op band of antwoordapparaat, telefoongesprekken, enz.).</strong><br><span class=\"text-xs text-slate-500\">Comprender la información principal en textos de diversa procedencia (medios de comunicación, cine, exposiciones, mensajes grabados o contestador, conversaciones telefónicas, etc.).</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>De algemene boodschap begrijpen van gesprekken tussen moedertaalsprekers.</strong><br><span class=\"text-xs text-slate-500\">Comprender el mensaje general de conversaciones entre hablantes nativos.</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Met zekere zelfstandigheid lange, vrij ingewikkelde teksten begrijpen over concrete en abstracte thema’s (ook hedendaagse literaire teksten).</strong><br><span class=\"text-xs text-slate-500\">Comprender con cierta autonomía textos largos y bastante complejos sobre temas concretos y abstractos (también textos literarios contemporáneos).</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Conclusies trekken uit argumentatieve teksten.</strong><br><span class=\"text-xs text-slate-500\">Extraer conclusiones de textos argumentativos.</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Een breed spectrum woordenschat begrijpen in leesteksten.</strong><br><span class=\"text-xs text-slate-500\">Comprender un amplio espectro de vocabulario en textos escritos.</span></span></li></ul>"}, {"title": "Competencia sociocultural y sociolingüística", "html": "<div class=\"space-y-3\"><div id=\"sub-nl-b22-socio\" data-accordion-item class=\"rounded-xl border eoi-border-soft bg-[#FBF3F6]/60 overflow-hidden\"><button type=\"button\" aria-expanded=\"false\" onclick=\"toggleAccordion('sub-nl-b22-socio')\" class=\"flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-[#FBF3F6]\"><span class=\"text-xs font-extrabold uppercase tracking-wider eoi-text-deep sm:text-sm\">Socio-culturele competentie (Competencia sociocultural)</span><svg class=\"chevron-icon h-4 w-4 shrink-0 eoi-text-primary\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2.5\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M19 9l-7 7-7-7\" /></svg></button><div id=\"sub-nl-b22-socio-body\" class=\"accordion-collapse\"><div class=\"accordion-inner\"><div class=\"border-t border-slate-200/80 bg-white px-4 py-4\"><ul class=\"space-y-2\"><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Alledaagse gewoonten: werk, vrije tijd, vakanties, enz.</strong> — <span class=\"text-xs text-slate-500\">Hábitos cotidianos: trabajo, tiempo libre, vacaciones, etc.</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Maatschappij: ethische en sociale verschillen, wonen, onderwijs, landschap en klimaat, cultuur, enz.</strong> — <span class=\"text-xs text-slate-500\">Sociedad: diferencias éticas y sociales, vivienda, educación, paisaje y clima, cultura, etc.</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Waarden en overtuigingen: geschiedenis en identiteit, sociale structuur, politiek, instellingen, godsdienst, humor, enz.</strong> — <span class=\"text-xs text-slate-500\">Valores y creencias: historia e identidad, estructura social, política, instituciones, religión, humor, etc.</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Sociale normen: conversatie (houding, normen, taboe), feesten, bezoek, enz.</strong> — <span class=\"text-xs text-slate-500\">Normas sociales: conversación (actitud, normas, tabúes), fiestas, visitas, etc.</span></span></li></ul></div></div></div></div><div id=\"sub-nl-b22-socioling\" data-accordion-item class=\"rounded-xl border eoi-border-soft bg-[#FBF3F6]/60 overflow-hidden\"><button type=\"button\" aria-expanded=\"false\" onclick=\"toggleAccordion('sub-nl-b22-socioling')\" class=\"flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-[#FBF3F6]\"><span class=\"text-xs font-extrabold uppercase tracking-wider eoi-text-deep sm:text-sm\">Socio-linguïstische competentie (Competencia sociolingüística)</span><svg class=\"chevron-icon h-4 w-4 shrink-0 eoi-text-primary\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2.5\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M19 9l-7 7-7-7\" /></svg></button><div id=\"sub-nl-b22-socioling-body\" class=\"accordion-collapse\"><div class=\"accordion-inner\"><div class=\"border-t border-slate-200/80 bg-white px-4 py-4\"><ul class=\"space-y-2\"><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Kan met enige inspanning groepsdiscussies volgen en daaraan bijdragen, zelfs wanneer er snelle spreektaal wordt gebruikt.</strong> — <span class=\"text-xs text-slate-500\">Puede seguir y contribuir con cierto esfuerzo a discusiones en grupo, incluso cuando se utiliza lengua coloquial rápida.</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Kan betrekkingen onderhouden met moedertaalsprekers zonder hen onbedoeld te amuseren of te irriteren en zonder hen te verplichten zich anders te gedragen dan zij tegenover een moedertaalspreker zouden doen (begroetingen, zich voorstellen, beurtrol, enz.).</strong> — <span class=\"text-xs text-slate-500\">Puede relacionarse con hablantes nativos sin divertirlos ni irritarlos involuntariamente (saludos, presentaciones, turno de palabra, etc.).</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Kan zich in situaties op gepaste wijze uitdrukken en weet flagrante fouten in de formulering te vermijden (formeel vs. informeel, registers, enz.).</strong> — <span class=\"text-xs text-slate-500\">Puede expresarse adecuadamente en cada situación evitando errores evidentes de formulación (formal vs. informal, registros, etc.).</span></span></li></ul></div></div></div></div></div>"}, {"title": "Funciones y tipos de texto (Taalfuncties & Tekstsoorten)", "html": "<div class=\"grid grid-cols-1 gap-4 md:grid-cols-2\"><div class=\"rounded-xl border eoi-border-soft bg-[#FBF3F6]/70 p-4\"><h3 class=\"mb-2.5 text-xs font-extrabold uppercase tracking-wider eoi-text-deep sm:text-sm\">Taalfuncties (Funciones)</h3><ul class=\"space-y-2\"><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Begroeten, zich voorstellen, informatie verschaffen, vertellen, beschrijven, ontkennen, aankondigen, vergelijken, afscheid nemen, enz.</strong> <span class=\"text-xs text-slate-500\">(Saludar, presentarse, facilitar información, contar, describir, negar, anunciar, comparar, despedirse, etc.).</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Een mening geven, overtuigingen uitdrukken, hypotheses formuleren.</strong> <span class=\"text-xs text-slate-500\">(Dar una opinión, expresar creencias, formular hipótesis).</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Plannen, beslissingen en wil uitdrukken.</strong> <span class=\"text-xs text-slate-500\">(Expresar planes, decisiones y voluntad).</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Overtuigen en bevelen.</strong> <span class=\"text-xs text-slate-500\">(Convencer y ordenar).</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Gevoelens, houdingen, lichamelijke en geestelijke staat uitdrukken.</strong> <span class=\"text-xs text-slate-500\">(Expresar sentimientos, actitudes, estado físico y anímico).</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Sociale formuleringen zoals welkom heten, zich verontschuldigen, enz. uitdrukken.</strong> <span class=\"text-xs text-slate-500\">(Fórmulas sociales como dar la bienvenida, disculparse, etc.).</span></span></li></ul></div><div class=\"rounded-xl border eoi-border-soft bg-[#FBF3F6]/70 p-4\"><h3 class=\"mb-2.5 text-xs font-extrabold uppercase tracking-wider eoi-text-deep sm:text-sm\">Tekstsoorten (Tipos de texto)</h3><ul class=\"space-y-2\"><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Reclameteksten, brieven, beschrijvingen, verhalen, argumentatieve teksten, creatieve teksten, advertenties, persartikelen, enz.</strong> <span class=\"text-xs text-slate-500\">(Textos publicitarios, cartas, descripciones, relatos, textos argumentativos, textos creativos, anuncios, artículos de prensa, etc.).</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Dialogen, monologen, uiteenzettingen, enquêtes, interviews, debatten, rollenspellen, liederen, enz.</strong> <span class=\"text-xs text-slate-500\">(Diálogos, monólogos, exposiciones, encuestas, entrevistas, debates, juegos de rol, canciones, etc.).</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Literaire teksten.</strong> <span class=\"text-xs text-slate-500\">(Textos literarios).</span></span></li></ul></div></div>"}, {"title": "Competencia lingüística y discursiva", "html": "<div class=\"space-y-3\"><div id=\"sub-nl-b22-voc\" data-accordion-item class=\"rounded-xl border eoi-border-soft bg-[#FBF3F6]/60 overflow-hidden\"><button type=\"button\" aria-expanded=\"false\" onclick=\"toggleAccordion('sub-nl-b22-voc')\" class=\"flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-[#FBF3F6]\"><span class=\"text-xs font-extrabold uppercase tracking-wider eoi-text-deep sm:text-sm\">Woordenschat (Vocabulario y temas principales)</span><svg class=\"chevron-icon h-4 w-4 shrink-0 eoi-text-primary\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2.5\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M19 9l-7 7-7-7\" /></svg></button><div id=\"sub-nl-b22-voc-body\" class=\"accordion-collapse\"><div class=\"accordion-inner\"><div class=\"border-t border-slate-200/80 bg-white px-4 py-4\"><p class=\"mb-2.5 text-slate-700\"><em>Beschikt over een goede woordenschat voor zaken die verband houden met zijn of haar vakgebied en met de meeste algemene onderwerpen. Kan variatie aanbrengen in formuleringen om te veel herhaling te voorkomen, al kunnen hiaten in de woordenschat nog wel tot aarzeling en omschrijving leiden.</em><br><span class=\"text-xs text-slate-500\">(Dispone de un buen vocabulario sobre su especialidad y la mayoría de temas generales, y puede variar las formulaciones para evitar repeticiones).</span></p><h4 class=\"mb-2 text-xs font-extrabold uppercase tracking-wider eoi-text-deep\">De hoofdthema’s (Temas principales del nivel 5)</h4><ul class=\"space-y-2\"><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Biografieën en psychologie</strong> <span class=\"text-xs text-slate-500\">(Biografías y psicología)</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Werk</strong> <span class=\"text-xs text-slate-500\">(Trabajo)</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Consumptie</strong> <span class=\"text-xs text-slate-500\">(Consumo)</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Wonen</strong> <span class=\"text-xs text-slate-500\">(Vivienda)</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Leefomstandigheden en klimaat</strong> <span class=\"text-xs text-slate-500\">(Condiciones de vida y clima)</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Het weer</strong> <span class=\"text-xs text-slate-500\">(El tiempo meteorológico)</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Natuur</strong> <span class=\"text-xs text-slate-500\">(Naturaleza)</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Het Nederlands in de wereld</strong> <span class=\"text-xs text-slate-500\">(El neerlandés en el mundo)</span></span></li></ul></div></div></div></div><div id=\"sub-nl-b22-gram\" data-accordion-item class=\"rounded-xl border eoi-border-soft bg-[#FBF3F6]/60 overflow-hidden\"><button type=\"button\" aria-expanded=\"false\" onclick=\"toggleAccordion('sub-nl-b22-gram')\" class=\"flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-[#FBF3F6]\"><span class=\"text-xs font-extrabold uppercase tracking-wider eoi-text-deep sm:text-sm\">Grammatica (Gramática)</span><svg class=\"chevron-icon h-4 w-4 shrink-0 eoi-text-primary\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2.5\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M19 9l-7 7-7-7\" /></svg></button><div id=\"sub-nl-b22-gram-body\" class=\"accordion-collapse\"><div class=\"accordion-inner\"><div class=\"border-t border-slate-200/80 bg-white px-4 py-4\"><ul class=\"space-y-2\"><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Het pronomen: reciproque pronomen, indefiniet pronomen</strong> <span class=\"text-xs text-slate-500\">(El pronombre recíproco y el pronombre indefinit)</span>.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Het voornaamwoordelijk bijwoord</strong> <span class=\"text-xs text-slate-500\">(El adverbio pronominal)</span>.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Het verbum: modale hulpwerkwoorden, werkwoorden die samengaan met (te) infinitief, de volgorde van de werkwoorden onderling</strong> <span class=\"text-xs text-slate-500\">(El verbo: auxiliares modales, verbos con infinitivo con/sin <em>te</em>, orden de los verbos entre sí)</span>.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>De prepositie: vaste preposities bij verba, substantieven, adjectieven, preposities met onbepaalde pronomina</strong> <span class=\"text-xs text-slate-500\">(Preposiciones fijas con verbos, sustantivos, adjetivos y pronombres indefinidos)</span>.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Zinsverbindende elementen: conjuncties, adverbia, pronomina</strong> <span class=\"text-xs text-slate-500\">(Elementos de cohesión oracional: conjunciones, adverbios, pronombres)</span>.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>De subordinatie in de zin: woordvolgorde, beknopte bijzin</strong> <span class=\"text-xs text-slate-500\">(La subordinación en la oración: orden de palabras, oración subordinada reducida)</span>.</span></li></ul></div></div></div></div><div id=\"sub-nl-b22-disc\" data-accordion-item class=\"rounded-xl border eoi-border-soft bg-[#FBF3F6]/60 overflow-hidden\"><button type=\"button\" aria-expanded=\"false\" onclick=\"toggleAccordion('sub-nl-b22-disc')\" class=\"flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-[#FBF3F6]\"><span class=\"text-xs font-extrabold uppercase tracking-wider eoi-text-deep sm:text-sm\">Discursieve competentie (Competencia discursiva)</span><svg class=\"chevron-icon h-4 w-4 shrink-0 eoi-text-primary\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2.5\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M19 9l-7 7-7-7\" /></svg></button><div id=\"sub-nl-b22-disc-body\" class=\"accordion-collapse\"><div class=\"accordion-inner\"><div class=\"border-t border-slate-200/80 bg-white px-4 py-4\"><ul class=\"space-y-2\"><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Kan wat hij of zij zegt en de manier van uitdrukken aanpassen aan de situatie en de ontvanger, en een mate van formaliteit kiezen die in de omstandigheden toepasselijk is.</strong> <span class=\"text-xs text-slate-500\">(Adecuar el discurso y el grado de formalidad a la situación y al destinatario).</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Kan de formulering variëren van wat hij of zij wil zeggen.</strong> <span class=\"text-xs text-slate-500\">(Variar la formulación de lo que se quiere decir).</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Kan op toepasselijke wijze ingrijpen in een discussie en daarvoor de juiste taal gebruiken.</strong> <span class=\"text-xs text-slate-500\">(Intervenir de manera adecuada en una discusión utilizando el lenguaje apropiado).</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Kan op gepaste wijze een gesprek beginnen, onderhouden en beëindigen, en daarbij doeltreffend beurten nemen.</strong> <span class=\"text-xs text-slate-500\">(Iniciar, mantener y terminar una conversación adecuadamente tomando el turno de palabra con eficacia).</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Kan een gesprek beginnen, de beurt nemen wanneer dat gepast is en de conversatie beëindigen wanneer dat moet, zij het niet altijd op elegante wijze.</strong> <span class=\"text-xs text-slate-500\">(Iniciar una conversación, tomar el turno cuando procede y terminarla cuando es necesario).</span></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Kan standaardzinnen gebruiken (bijvoorbeeld <em>‘Dat is een moeilijk te beantwoorden vraag’</em>) om tijd te winnen en de beurt te behouden tijdens het zoeken naar woorden.</strong> <span class=\"text-xs text-slate-500\">(Utilizar frases hechas para ganar tiempo y mantener el turno mientras se buscan palabras).</span></span></li></ul></div></div></div></div></div>"}, {"title": "Evaluación y Certificado B2 (Beoordeling)", "html": "<div class=\"space-y-4 text-slate-700\"><p><strong>Er zijn een aantal beoordelingsmomenten doorheen het jaar:</strong> formele toetsen die de verschillende vaardigheden (spreken, luisteren, lezen, schrijven en mediatie) behandelen, evenals de kennis van taalgebruik en woordenschat. Bovendien worden ook huiswerkactiviteiten zoals schrijfoefeningen beoordeeld.<br><span class=\"text-xs text-slate-500\">(A lo largo del curso hay diversos momentos de evaluación: pruebas formales de las diferentes destrezas —hablar, escuchar, leer, escribir y mediación—, uso de la lengua, vocabulario y ejercicios escritos en casa).</span></p><div class=\"rounded-xl border eoi-border-soft bg-[#FBF3F6]/70 p-4\"><h3 class=\"mb-2.5 text-xs font-extrabold uppercase tracking-wider eoi-text-deep sm:text-sm\">Examen de Certificado B2</h3><p class=\"text-slate-700\"><strong>Om te slagen moet je in totaal een resultaat behalen van 65% of meer voor het Certificat B2, en voor elke vaardigheid afzonderlijk 50%. Het examen Certificat B2 vindt aan het eind van de cursus plaats.</strong><br><span class=\"text-xs text-slate-500\">(Para aprobar hay que obtener una puntuación global del 65 % o superior en el Certificado B2 y un mínimo del 50 % en cada destreza por separado. El examen del Certificado B2 se realiza al final del curso).</span></p></div></div>"}]}};
+
+    const UI_STRINGS = {
+      es: {
+        backLink: "Guías de los cursos",
+        expandAll: "Expandir todo",
+        collapseAll: "Contraer todo",
+        btnTop: "Arriba",
+        allCollapsed: "Todas las secciones principales contraídas",
+        allExpanded: "Todas las secciones desplegadas",
+        partialExpanded: (open, total) => `${open} de ${total} secciones desplegadas`
+      },
+      ca: {
+        backLink: "Guies dels cursos",
+        expandAll: "Desplega-ho tot",
+        collapseAll: "Contreu-ho tot",
+        btnTop: "Amunt",
+        allCollapsed: "Totes les seccions principals contretes",
+        allExpanded: "Totes les seccions desplegades",
+        partialExpanded: (open, total) => `${open} de ${total} seccions desplegades`
+      }
+    };
+
+    let currentLang = "ca";
+    try {
+      const saved = localStorage.getItem("eoi_ui_lang");
+      if (saved === "ca" || saved === "es") currentLang = saved;
+    } catch (e) {}
+
+    const openState = new Set();
+
+    function renderSections() {
+      const container = document.getElementById("sections-container");
+      const sections = COURSE_DATA.sections[currentLang];
+      container.innerHTML = sections
+        .map((sec, idx) => {
+          const num = idx + 1;
+          const id = `sec-${num}`;
+          const isOpen = openState.has(id);
+          return `
+            <section id="${id}" data-accordion-item data-main-section style="animation-delay: ${Math.min(idx * 45, 250)}ms" class="animate-enter rounded-2xl border eoi-border-soft bg-white shadow-xs overflow-hidden transition-shadow duration-200 hover:shadow-md ${isOpen ? "is-open" : ""}">
+              <button
+                type="button"
+                aria-expanded="${isOpen}"
+                onclick="toggleAccordion('${id}')"
+                class="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors duration-200 hover:bg-[#FBF3F6] sm:px-6"
+              >
+                <div class="flex items-center gap-3.5">
+                  <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg eoi-bg-primary text-sm font-extrabold text-white">
+                    ${num}
+                  </span>
+                  <h2 class="text-base font-extrabold tracking-tight text-slate-900 sm:text-lg">
+                    ${sec.title}
+                  </h2>
+                </div>
+                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F7ECEF] eoi-text-primary">
+                  <svg class="chevron-icon h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </span>
+              </button>
+              <div id="${id}-body" class="accordion-collapse ${isOpen ? "is-expanded" : ""}">
+                <div class="accordion-inner">
+                  <div class="border-t border-slate-200/80 px-5 py-5 text-sm leading-relaxed text-slate-700 sm:px-6">
+                    ${sec.html}
+                  </div>
+                </div>
+              </div>
+            </section>
+          `;
+        })
+        .join("");
+
+      openState.forEach((id) => {
+        if (id.startsWith("sub-")) {
+          const item = document.getElementById(id);
+          const body = document.getElementById(id + "-body");
+          const btn = item ? item.querySelector(":scope > button") : null;
+          if (item && body && btn) {
+            item.classList.add("is-open");
+            body.classList.add("is-expanded");
+            btn.setAttribute("aria-expanded", "true");
+          }
+        }
+      });
+
+      updateStatus();
+    }
+
+    function setUILang(lang) {
+      currentLang = lang;
+      try {
+        localStorage.setItem("eoi_ui_lang", lang);
+      } catch (e) {}
+
+      const ui = UI_STRINGS[lang];
+      document.documentElement.lang = lang;
+      document.title = COURSE_DATA.docTitle[lang];
+
+      const btnEs = document.getElementById("lang-btn-es");
+      const btnCa = document.getElementById("lang-btn-ca");
+      if (lang === "es") {
+        btnEs.className = "rounded-full px-3 py-1 text-xs font-bold transition-all duration-200 eoi-bg-primary text-white shadow-xs";
+        btnCa.className = "rounded-full px-3 py-1 text-xs font-bold text-slate-600 transition-all duration-200 hover:text-[#B51748]";
+      } else {
+        btnCa.className = "rounded-full px-3 py-1 text-xs font-bold transition-all duration-200 eoi-bg-primary text-white shadow-xs";
+        btnEs.className = "rounded-full px-3 py-1 text-xs font-bold text-slate-600 transition-all duration-200 hover:text-[#B51748]";
+      }
+
+      document.getElementById("back-link-text").textContent = ui.backLink;
+      document.getElementById("page-title").textContent = COURSE_DATA.title[lang];
+      document.getElementById("page-subtitle").textContent = COURSE_DATA.subtitle[lang];
+      document.getElementById("btn-expand-text").textContent = ui.expandAll;
+      document.getElementById("btn-collapse-text").textContent = ui.collapseAll;
+      document.getElementById("btn-top-text").textContent = ui.btnTop;
+
+      renderSections();
+    }
+
+    function updateStatus() {
+      const ui = UI_STRINGS[currentLang];
+      const mains = document.querySelectorAll("[data-main-section]");
+      let openCount = 0;
+      mains.forEach((el) => {
+        if (el.classList.contains("is-open")) openCount++;
+      });
+      const status = document.getElementById("accordion-status");
+      if (!status) return;
+      if (openCount === 0) {
+        status.textContent = ui.allCollapsed;
+      } else if (openCount === mains.length) {
+        status.textContent = ui.allExpanded;
+      } else {
+        status.textContent = ui.partialExpanded(openCount, mains.length);
+      }
+    }
+
+    function toggleAccordion(id) {
+      const item = document.getElementById(id);
+      if (!item) return;
+      const body = document.getElementById(id + "-body");
+      const btn = item.querySelector(":scope > button");
+      const isOpen = item.classList.contains("is-open");
+      if (isOpen) {
+        item.classList.remove("is-open");
+        if (body) body.classList.remove("is-expanded");
+        if (btn) btn.setAttribute("aria-expanded", "false");
+        openState.delete(id);
+      } else {
+        item.classList.add("is-open");
+        if (body) body.classList.add("is-expanded");
+        if (btn) btn.setAttribute("aria-expanded", "true");
+        openState.add(id);
+      }
+      updateStatus();
+    }
+
+    function expandAll() {
+      document.querySelectorAll("[data-accordion-item]").forEach((item) => {
+        item.classList.add("is-open");
+        const body = document.getElementById(item.id + "-body");
+        const btn = item.querySelector(":scope > button");
+        if (body) body.classList.add("is-expanded");
+        if (btn) btn.setAttribute("aria-expanded", "true");
+        openState.add(item.id);
+      });
+      updateStatus();
+    }
+
+    function collapseAll() {
+      document.querySelectorAll("[data-accordion-item]").forEach((item) => {
+        item.classList.remove("is-open");
+        const body = document.getElementById(item.id + "-body");
+        const btn = item.querySelector(":scope > button");
+        if (body) body.classList.remove("is-expanded");
+        if (btn) btn.setAttribute("aria-expanded", "false");
+      });
+      openState.clear();
+      updateStatus();
+    }
+
+    (function () {
+      const btn = document.getElementById("btn-volver-arriba");
+      if (!btn) return;
+      window.addEventListener("scroll", function () {
+        if (window.scrollY > 240) {
+          btn.classList.remove("translate-y-4", "opacity-0", "pointer-events-none");
+          btn.classList.add("translate-y-0", "opacity-100");
+        } else {
+          btn.classList.add("translate-y-4", "opacity-0", "pointer-events-none");
+          btn.classList.remove("translate-y-0", "opacity-100");
+        }
+      }, { passive: true });
+    })();
+
+    setUILang(currentLang);
+  </script>
+</body>
+</html>

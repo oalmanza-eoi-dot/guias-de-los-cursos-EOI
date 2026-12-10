@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Programa de curs B1.2 — Any acadèmic 2026-27 (RUS)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --eoi-magenta: #B51748;
+      --eoi-magenta-dark: #8F1138;
+      --eoi-magenta-deeper: #6D0B2A;
+      --eoi-magenta-soft: #FBF3F6;
+      --eoi-magenta-border: #E6C7D1;
+    }
+
+    body {
+      background-color: #F7F6F7;
+      color: #1E293B;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .eoi-bg-primary { background-color: var(--eoi-magenta); }
+    .eoi-bg-primary:hover { background-color: var(--eoi-magenta-dark); }
+    .eoi-text-primary { color: var(--eoi-magenta); }
+    .eoi-text-deep { color: var(--eoi-magenta-deeper); }
+    .eoi-border-primary { border-color: var(--eoi-magenta); }
+    .eoi-border-soft { border-color: var(--eoi-magenta-border); }
+    .eoi-bg-soft { background-color: var(--eoi-magenta-soft); }
+
+    .chevron-icon {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .is-open > button .chevron-icon {
+      transform: rotate(180deg);
+    }
+
+    .accordion-collapse {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition:
+        grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.24s ease;
+    }
+    .accordion-collapse.is-expanded {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-enter {
+      animation: fadeSlideUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <div class="mx-auto w-full max-w-5xl flex-1 px-4 py-6 sm:px-6 lg:px-8">
+
+    <!-- Cabecera institucional -->
+    <header class="animate-enter rounded-2xl border eoi-border-soft bg-white p-5 shadow-sm sm:p-7">
+      <div class="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
+
+        <!-- Logotipo oficial -->
+        <div class="flex w-full shrink-0 items-center justify-center sm:w-52">
+          <img
+            src="../../eoicert.jpg"
+            alt="Logotipo Escola Oficial d'Idiomes de Barcelona"
+            style="max-height: 108px; max-width: 100%; width: auto; height: auto; object-fit: contain;"
+            onerror="this.style.display='none'; document.getElementById('logo-fallback').classList.remove('hidden');"
+          />
+          <div id="logo-fallback" class="hidden flex items-center gap-3 rounded-xl border eoi-border-soft eoi-bg-soft px-4 py-3">
+            <span class="flex h-11 w-11 items-center justify-center rounded-full eoi-bg-primary text-xl font-extrabold text-white">eoi</span>
+            <div class="text-left leading-tight">
+              <div class="text-xs font-bold uppercase tracking-wider eoi-text-primary">barcelona</div>
+              <div class="text-xs font-bold uppercase tracking-wider eoi-text-primary">drassanes</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Título y controles superiores -->
+        <div class="flex-1 sm:pl-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p class="text-xs font-bold uppercase tracking-widest eoi-text-primary">
+              ESCOLA OFICIAL D'IDIOMES · EOI BARCELONA DRASSANES
+            </p>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <a
+                href="../../"
+                class="inline-flex items-center gap-1.5 rounded-full border eoi-border-soft eoi-bg-soft px-3 py-1 text-xs font-bold eoi-text-primary transition hover:border-[#B51748] hover:bg-[#F5E1E7]"
+              >
+                <span>←</span>
+                <span id="back-link-text">Guies dels cursos</span>
+              </a>
+
+              <!-- Selector Català / Castellano -->
+              <div class="inline-flex rounded-full border border-slate-200 bg-slate-100/80 p-0.5" role="group" aria-label="Selector d'idioma">
+                <button
+                  type="button"
+                  id="lang-btn-ca"
+                  onclick="setUILang('ca')"
+                  class="rounded-full px-3 py-1 text-xs font-bold transition-all duration-200 eoi-bg-primary text-white shadow-xs"
+                >
+                  Català
+                </button>
+                <button
+                  type="button"
+                  id="lang-btn-es"
+                  onclick="setUILang('es')"
+                  class="rounded-full px-3 py-1 text-xs font-bold text-slate-600 transition-all duration-200 hover:text-[#B51748]"
+                >
+                  Castellano
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <h1 id="page-title" class="mt-2.5 text-2xl font-extrabold tracking-tight eoi-text-deep sm:text-3xl">
+            Programa de curs B1.2 — Any acadèmic 2026-27 (RUS)
+          </h1>
+          <p id="page-subtitle" class="mt-2 text-sm leading-relaxed text-slate-600">
+            Guia de referència del nivell B1.2 amb estructura desplegable per consultar els objectius, textos orals i escrits, continguts lingüístics, avaluació i calendari escolar.
+          </p>
+        </div>
+      </div>
+
+      <!-- Barra de controles de acordeón -->
+      <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200/80 pt-4">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onclick="expandAll()"
+            class="inline-flex items-center gap-2 rounded-xl eoi-bg-primary px-4 py-2 text-xs font-bold text-white shadow-xs transition active:scale-95 sm:text-sm"
+          >
+            <span>↕</span>
+            <span id="btn-expand-text">Desplega-ho tot</span>
+          </button>
+          <button
+            type="button"
+            onclick="collapseAll()"
+            class="inline-flex items-center gap-2 rounded-xl border eoi-border-soft bg-white px-4 py-2 text-xs font-bold eoi-text-deep transition hover:bg-[#FBF3F6] active:scale-95 sm:text-sm"
+          >
+            <span>⤒</span>
+            <span id="btn-collapse-text">Contreu-ho tot</span>
+          </button>
+        </div>
+        <p id="accordion-status" class="text-xs font-semibold eoi-text-primary">
+          Totes les seccions principals contretes
+        </p>
+      </div>
+    </header>
+
+    <!-- Secciones desplegables del programa -->
+    <main id="sections-container" class="mt-6 space-y-3.5">
+      <!-- Renderizado dinámico según idioma -->
+    </main>
+
+  </div>
+
+  <!-- Pie institucional -->
+  <footer class="mx-auto w-full max-w-5xl px-4 pb-8 pt-2 sm:px-6 lg:px-8">
+    <div class="rounded-2xl border eoi-border-soft bg-white px-5 py-4 text-center text-xs text-slate-600 shadow-xs">
+      <p class="font-bold eoi-text-deep">Escola Oficial d'Idiomes · EOI Barcelona Drassanes</p>
+      <p class="mt-1">
+        Av. Drassanes, 14 · 08001 Barcelona · Tel. 93 324 93 30 · Fax. 93 324 93 51 ·
+        <a href="https://www.eoibd.cat" target="_blank" rel="noopener noreferrer" class="font-semibold eoi-text-primary underline decoration-[#D49AA9] underline-offset-2 hover:opacity-80">www.eoibd.cat</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Botón flotante permanente para volver arriba -->
+  <button
+    id="btn-volver-arriba"
+    type="button"
+    aria-label="Volver arriba"
+    onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+    class="fixed bottom-5 right-5 z-50 translate-y-4 opacity-0 pointer-events-none flex items-center gap-1.5 rounded-full eoi-bg-primary px-4 py-2.5 text-sm font-bold text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#B51748]/40"
+  >
+    <span>↑</span>
+    <span id="btn-top-text">Amunt</span>
+  </button>
+
+  <script>
+    const COURSE_DATA = {"docTitle": {"ca": "Programa de curs B1.2 — Any acadèmic 2026-27 (RUS)", "es": "Programa de curso B1.2 — Año académico 2026-27 (RUSO)"}, "title": {"ca": "Programa de curs B1.2 — Any acadèmic 2026-27 (RUS)", "es": "Programa de curso B1.2 — Año académico 2026-27 (RUSO)"}, "subtitle": {"ca": "Guia de referència del nivell B1.2 amb estructura desplegable per consultar els objectius, textos orals i escrits, continguts lingüístics, avaluació i calendari escolar.", "es": "Guía de referencia del nivel B1.2 con estructura desplegable para consultar los objetivos, textos orales y escritos, contenidos lingüísticos, evaluación y calendario escolar."}, "sections": {"ca": [{"title": "Objectius", "html": "<ul class=\"space-y-2\"><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Utilitzar l’idioma com a mitjà de comunicació en situacions de la vida quotidiana, en situacions d’aprenentatge i com a mitjà d’expressió personal.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Presentar/-se i respondre a una presentació; saludar, respondre a una salutació; acceptar excuses; acomiadar-se, respondre a un acomiadament; convidar, acceptar o declinar una invitació; agrair, respondre a un agraïment; atreure l’atenció; demanar disculpes i perdó, perdonar; donar, acceptar i refusar excuses; donar la benvinguda; expressar aprovació; felicitar i respondre a una felicitació; interessar-se per algú o per quelcom, respondre a mostres d’interès; lamentar.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Afirmar, negar; anunciar (projectes, decisions…); comparar; descriure (canvis…); donar informació (sobre persones, llocs, fets, esdeveniments); expressar coneixement o desconeixement; expressar dubte; narrar un fet o esdeveniment passat.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Expressar una opinió; expressar acord i desacord; formular hipòtesis (sobre persones, coses, fets); valorar un fet (com a probable o improbable, com a aparent).</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Demanar consell i aconsellar, recomanar; demanar i donar instruccions; demanar i donar permís; donar ordres; demanar informació; demanar opinió; proposar, suggerir; recordar alguna cosa a una persona.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Expressar estats físics, de salut o d’ànim; admiració; decepció; simpatia, antipatia; alegria, felicitat, tristesa; desinterès i interès; indiferència; dubte; esperança; sorpresa; temor; tranquil·litat.</span></li></ul>"}, {"title": "Textos orals i textos escrits", "html": "<div class=\"grid grid-cols-1 gap-4 md:grid-cols-2\"><div class=\"rounded-xl border eoi-border-soft bg-[#FBF3F6]/70 p-4\"><h3 class=\"mb-2.5 text-xs font-extrabold uppercase tracking-wider eoi-text-deep sm:text-sm\">Textos orals</h3><ul class=\"space-y-2\"><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Converses de caràcter col·loquial sobre temes familiars, d’interès personal o relatius a la vida quotidiana (família, aficions, feina, viatges…).</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Converses telefòniques informals.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Descripció i narració de fets.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Explicacions argumentades senzilles sobre projectes, opinions, sentiments i estats d’ànim.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Fer d’intermediari/ària en transaccions i situacions socials per a amistats, família, convidats estrangers o per a la comprensió d’avisos (orals i escrits), menús, cartells, fulletons informatius.</span></li></ul></div><div class=\"rounded-xl border eoi-border-soft bg-[#FBF3F6]/70 p-4\"><h3 class=\"mb-2.5 text-xs font-extrabold uppercase tracking-wider eoi-text-deep sm:text-sm\">Textos escrits</h3><ul class=\"space-y-2\"><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Cartes personals per descriure experiències i impressions, fer projectes, suggeriments, donar i demanar consell, queixar-se, convidar, acceptar i refusar invitacions.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Textos de caràcter personal: diari, apunts, notes, pàgines personals a Internet; participació en xats, blogs.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Entendre novel·les curtes, textos de diaris o revistes sobre temes de la vida quotidiana; cançons, contes.</span></li></ul></div></div>"}, {"title": "Continguts lingüístics", "html": "<div class=\"space-y-3\"><div id=\"sub-ru-b12-lex\" data-accordion-item class=\"rounded-xl border eoi-border-soft bg-[#FBF3F6]/60 overflow-hidden\"><button type=\"button\" aria-expanded=\"false\" onclick=\"toggleAccordion('sub-ru-b12-lex')\" class=\"flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-[#FBF3F6]\"><span class=\"text-xs font-extrabold uppercase tracking-wider eoi-text-deep sm:text-sm\">Lèxic</span><svg class=\"chevron-icon h-4 w-4 shrink-0 eoi-text-primary\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2.5\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M19 9l-7 7-7-7\" /></svg></button><div id=\"sub-ru-b12-lex-body\" class=\"accordion-collapse\"><div class=\"accordion-inner\"><div class=\"border-t border-slate-200/80 bg-white px-4 py-4\"><ul class=\"space-y-2\"><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Lèxic relacionat amb els temes i els àmbits de la vida quotidiana: hàbits alimentaris (dieta, horaris, comportament a taula); horaris i hàbits de treball; vacances i festes; activitats de lleure.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Inici del discurs, introducció del tema: <em>Вы не скажете…? Вы не могли бы…? / Дорогая Наташа! Жили-были… Я расскажу / хотел бы рассказать. В тексте говорится / речь идёт…</em></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Reformulació. Paràfrasi i aclariments (<em>я думаю, мне кажется, то есть…</em>).</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Èmfasi (<em>даже, нет-нет; и…</em>).</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Enumeració, seqüenciació temporal (<em>снова, опять; во-первых, во-вторых…; в конце концов</em>). Exemplificació (<em>например</em>). Definicions (<em>другими словами, по-другому</em>).</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Contrast (<em>зато</em>).</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Conclusió del discurs: resum (<em>короче говоря, в двух словах</em>), indicació de tancament textual (<em>это всё, что я хотел сказать</em>).</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>El torn de paraula (<em>Вы согласны со мной? А что вы думаете?</em>).</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Demostració de la comprensió, petició d’aclariments (<em>ладно; повторите, пожалуйста; говорите, пожалуйста громче / медленнее</em>).</span></li></ul></div></div></div></div><div id=\"sub-ru-b12-gram\" data-accordion-item class=\"rounded-xl border eoi-border-soft bg-[#FBF3F6]/60 overflow-hidden\"><button type=\"button\" aria-expanded=\"false\" onclick=\"toggleAccordion('sub-ru-b12-gram')\" class=\"flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-[#FBF3F6]\"><span class=\"text-xs font-extrabold uppercase tracking-wider eoi-text-deep sm:text-sm\">Gramàtica</span><svg class=\"chevron-icon h-4 w-4 shrink-0 eoi-text-primary\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2.5\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M19 9l-7 7-7-7\" /></svg></button><div id=\"sub-ru-b12-gram-body\" class=\"accordion-collapse\"><div class=\"accordion-inner\"><div class=\"border-t border-slate-200/80 bg-white px-4 py-4\"><ul class=\"space-y-2\"><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><div class=\"flex-1\"><span><strong>El substantiu:</strong></span><ul class=\"mt-1.5 space-y-1.5 pl-2 border-l border-[#E6C7D1]\"><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Gènere, declinació i sistematització de singular i de plural.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Declinació dels noms propis russos i estrangers.</span></li></ul></div></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><div class=\"flex-1\"><span><strong>Els numerals:</strong></span><ul class=\"mt-1.5 space-y-1.5 pl-2 border-l border-[#E6C7D1]\"><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Classificació (cardinals, ordinals i col·lectius).</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Sistematització i ús.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Declinació.</span></li></ul></div></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><div class=\"flex-1\"><span><strong>El pronom:</strong></span><ul class=\"mt-1.5 space-y-1.5 pl-2 border-l border-[#E6C7D1]\"><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Declinació i ús.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>El pronom reflexiu <em>себя</em>.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Els pronoms demostratius <em>тот, та, то, те</em>.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Els relatius (<em>кто, что, какой…</em>).</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Els interrogatius (<em>который? сколько?…</em>).</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Pronoms negatius amb la partícula <em>ни</em> (<em>никто, ничто, никакой…</em>).</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Pronoms indefinits amb les partícules <em>-то, -нибудь</em>.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Pronoms determinatius <em>каждый, весь</em>.</span></li></ul></div></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><div class=\"flex-1\"><span><strong>L’adjectiu:</strong></span><ul class=\"mt-1.5 space-y-1.5 pl-2 border-l border-[#E6C7D1]\"><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Qualificatius, relatius.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Declinació i sistematització de singular i de plural.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Graus comparatiu i superlatiu.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Formació dels adjectius amb numerals (<em>двухкомнатная…</em>).</span></li></ul></div></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><div class=\"flex-1\"><span><strong>El verb:</strong></span><ul class=\"mt-1.5 space-y-1.5 pl-2 border-l border-[#E6C7D1]\"><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Tipus de verbs. Verbs reflexius i recíprocs.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Els verbs de moviment. Sistematització dels grups verbals: <em>идти – ходить; ехать – ездить…</em></span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Verbs de moviment amb prefixos. Sistematització i ús. Característiques bàsiques.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Verbs de moviment transitius dels grups <em>нести – носить; вести – водить…</em></span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Verbs que indiquen la posició de l’objecte a l’espai (<em>стоять – ставить – поставить…</em>).</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>L’aspecte verbal. Morfologia i ús dels verbs perfectius i imperfectius en el temps passat i futur d’indicatiu. Nocions bàsiques sobre el seu ús en l’imperatiu i l’infinitiu.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>El mode subjuntiu-condicional (acció suposada, desig, manament no categòric).</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Veu activa i passiva.</span></li></ul></div></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>El gerundi:</strong> formació i ús.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><div class=\"flex-1\"><span><strong>El participi:</strong></span><ul class=\"mt-1.5 space-y-1.5 pl-2 border-l border-[#E6C7D1]\"><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Els participis actius i passius del present i del passat. La seva formació.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Formes plenes i breus. Ús dels participis passius en forma breu.</span></li></ul></div></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><div class=\"flex-1\"><span><strong>L’adverbi:</strong></span><ul class=\"mt-1.5 space-y-1.5 pl-2 border-l border-[#E6C7D1]\"><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Tipus d’adverbis.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Adverbis predicatius (<em>нужно, можно, нельзя…</em>), pronominals (interrogatius, relatius, demostratius, negatius, indefinits), circumstancials, relatius, de quantitat i de grau.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Grau comparatiu de l’adverbi. Morfologia i ús.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Adverbis negatius amb la partícula <em>ни</em> (<em>нигде, никуда, никогда…</em>).</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Adverbis indefinits amb les partícules <em>-то, -нибудь</em> (<em>где-то, куда-нибудь, когда-нибудь…</em>).</span></li></ul></div></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><div class=\"flex-1\"><span><strong>Paraules auxiliars i oració:</strong></span><ul class=\"mt-1.5 space-y-1.5 pl-2 border-l border-[#E6C7D1]\"><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Les preposicions. Formes i les seves funcions (de temps, de lloc…).</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Conjuncions i partícules.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>L’oració: simple i composta (subordinades i coordinades). Estructures actives i passives. Discurs directe i indirecte.</span></li></ul></div></li></ul></div></div></div></div><div id=\"sub-ru-b12-ort\" data-accordion-item class=\"rounded-xl border eoi-border-soft bg-[#FBF3F6]/60 overflow-hidden\"><button type=\"button\" aria-expanded=\"false\" onclick=\"toggleAccordion('sub-ru-b12-ort')\" class=\"flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-[#FBF3F6]\"><span class=\"text-xs font-extrabold uppercase tracking-wider eoi-text-deep sm:text-sm\">Ortografia, aspectes gràfics i fonètica</span><svg class=\"chevron-icon h-4 w-4 shrink-0 eoi-text-primary\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2.5\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M19 9l-7 7-7-7\" /></svg></button><div id=\"sub-ru-b12-ort-body\" class=\"accordion-collapse\"><div class=\"accordion-inner\"><div class=\"border-t border-slate-200/80 bg-white px-4 py-4\"><ul class=\"space-y-2\"><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Regles bàsiques de l’ortografia russa. Els signes de puntuació (punt, coma, dos punts…).</span></li></ul></div></div></div></div></div>"}, {"title": "Avaluació i calendari escolar", "html": "<div class=\"space-y-5\"><div><h3 class=\"text-sm font-extrabold eoi-text-deep mb-2\">Consideracions generals</h3><p class=\"text-slate-700\">El nivell B1.2 és el segon dels dos cursos en què s’organitza el Nivell Intermedi B1 a Catalunya. L’avaluació d’aquest curs es basarà en l’assoliment de les competències descrites per al nivell Intermedi B1, segons consten al <a href=\"https://dogc.gencat.cat/ca/document-del-dogc/?documentId=923138\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"font-bold eoi-text-primary underline decoration-[#D49AA9] underline-offset-4 hover:opacity-80\">DECRET 45/2022, de 15 de març</a>, pel qual s’estableixen els currículums del nivell Intermedi (B1 i B2) i del nivell Avançat (C1 i C2) de diversos idiomes.</p></div><div><h3 class=\"text-sm font-extrabold eoi-text-deep mb-2\">Criteris i instruments que es valoraran durant l’avaluació contínua</h3><div class=\"space-y-2 text-slate-700\"><p>L’assoliment de les competències descrites per a cada curs s’avaluaran per mitjà de tasques orals o escrites basades en situacions reals d’ús de la llengua.</p><p>També es podran utilitzar altres instruments complementaris (com activitats de reflexió, proves breus o autoavaluacions) per obtenir una visió més completa de l’aprenentatge i garantir que el progrés sigui adequat.</p><p>Les rúbriques i criteris d’avaluació de cada tasca es donaran a conèixer abans de cada avaluació.</p></div></div><div class=\"rounded-xl border eoi-border-soft bg-[#FBF3F6]/70 p-4\"><h3 class=\"mb-2.5 text-xs font-extrabold uppercase tracking-wider eoi-text-deep sm:text-sm\">Proves finals de certificació</h3><div class=\"space-y-2 text-slate-700\"><p>La superació del curs de nivell B1.2 està supeditada a la superació de les proves de certificació que es faran a final de curs.</p><p>Les característiques i els criteris per a la superació d’aquesta prova es regeixen pel <a href=\"https://www.boe.es/buscar/doc.php?lang=ca&id=BOE-A-2019-317\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"font-bold eoi-text-primary underline decoration-[#D49AA9] underline-offset-4 hover:opacity-80\">Reial decret 1/2019, d’11 de gener</a>, i són obligatòries per a l’obtenció del certificat corresponent al nivell, i per a la promoció al curs següent.</p><p>Les dates de les proves escrites i orals corresponents a la certificació del nivell B1 es comunicaran amb la màxima antelació possible. <a href=\"https://educacio.gencat.cat/ca/serveis-tramits/proves/proves-lliures-obtencio-titols/convocat-ordinaria-idiomes/descripcio/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"font-bold eoi-text-primary underline decoration-[#D49AA9] underline-offset-4 hover:opacity-80\">Més informació sobre el calendari, característiques de les proves i publicació de resultats</a>.</p></div></div><div class=\"rounded-xl border eoi-border-soft eoi-bg-soft p-4\"><h3 class=\"text-sm font-extrabold eoi-text-deep\">Calendari escolar</h3><p class=\"mt-1 text-slate-700\">Podeu consultar o imprimir el calendari escolar <a href=\"https://www.eoibd.cat/calendari-escolar\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"font-bold eoi-text-primary underline decoration-[#D49AA9] underline-offset-4 hover:opacity-80\">aquí</a>.</p></div><div class=\"rounded-xl border border-amber-200 bg-amber-50/70 p-4\"><h3 class=\"text-sm font-extrabold text-amber-900 mb-2\">Observacions importants</h3><ol class=\"list-decimal space-y-2 pl-5 text-slate-700\"><li>Els departaments poden programar exàmens o proves d’assistència obligatòria en dates posteriors a l’últim dia de classe.</li><li>En cas de necessitat i per causes degudament justificades, l’Escola podrà modificar la data de finalització de les classes.</li></ol></div></div>"}], "es": [{"title": "Objetivos", "html": "<ul class=\"space-y-2\"><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Utilizar el idioma como medio de comunicación en situaciones de la vida cotidiana, en situaciones de aprendizaje y como medio de expresión personal.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Presentarse y responder a una presentación; saludar, responder a un saludo; aceptar excusas; despedirse, responder a una despedida; invitar, aceptar o declinar una invitación; agradecer, responder a un agradecimiento; atraer la atención; pedir disculpas y perdón, perdonar; dar, aceptar y rechazar excusas; dar la bienvenida; expresar aprobación; felicitar y responder a una felicitación; interesarse por alguien o por algo, responder a muestras de interés; lamentar.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Afirmar, negar; anunciar (proyectos, decisiones…); comparar; describir (cambios…); dar información (sobre personas, lugares, hechos, acontecimientos); expresar conocimiento o desconocimiento; expresar duda; narrar un hecho o acontecimiento pasado.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Expresar una opinión; expresar acuerdo y desacuerdo; formular hipótesis (sobre personas, cosas, hechos); valorar un hecho (como probable o improbable, como aparente).</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Pedir consejo y aconsejar, recomendar; pedir y dar instrucciones; pedir y dar permiso; dar órdenes; pedir información; pedir opinión; proponer, sugerir; recordar algo a una persona.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Expresar estados físicos, de salud o de ánimo; admiración; decepción; simpatía, antipatía; alegría, felicidad, tristeza; desinterés e interés; indiferencia; duda; esperanza; sorpresa; temor; tranquilidad.</span></li></ul>"}, {"title": "Textos orales y textos escritos", "html": "<div class=\"grid grid-cols-1 gap-4 md:grid-cols-2\"><div class=\"rounded-xl border eoi-border-soft bg-[#FBF3F6]/70 p-4\"><h3 class=\"mb-2.5 text-xs font-extrabold uppercase tracking-wider eoi-text-deep sm:text-sm\">Textos orales</h3><ul class=\"space-y-2\"><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Conversaciones de carácter coloquial sobre temas familiares, de interés personal o relativos a la vida cotidiana (familia, aficiones, trabajo, viajes…).</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Conversaciones telefónicas informales.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Descripción y narración de hechos.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Explicaciones argumentadas sencillas sobre proyectos, opiniones, sentimientos y estados de ánimo.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Hacer de intermediario/a en transacciones y situaciones sociales para amistades, familia, invitados extranjeros o para la comprensión de avisos (orales y escritos), menús, carteles, folletos informativos.</span></li></ul></div><div class=\"rounded-xl border eoi-border-soft bg-[#FBF3F6]/70 p-4\"><h3 class=\"mb-2.5 text-xs font-extrabold uppercase tracking-wider eoi-text-deep sm:text-sm\">Textos escritos</h3><ul class=\"space-y-2\"><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Cartas personales para describir experiencias e impresiones, hacer proyectos, sugerencias, dar y pedir consejo, quejarse, invitar, aceptar y rechazar invitaciones.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Textos de carácter personal: diario, apuntes, notas, páginas personales en Internet; participación en chats, blogs.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Entender novelas cortas, textos de diarios o revistas sobre temas de la vida cotidiana; canciones, cuentos.</span></li></ul></div></div>"}, {"title": "Contenidos lingüísticos", "html": "<div class=\"space-y-3\"><div id=\"sub-ru-b12-lex\" data-accordion-item class=\"rounded-xl border eoi-border-soft bg-[#FBF3F6]/60 overflow-hidden\"><button type=\"button\" aria-expanded=\"false\" onclick=\"toggleAccordion('sub-ru-b12-lex')\" class=\"flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-[#FBF3F6]\"><span class=\"text-xs font-extrabold uppercase tracking-wider eoi-text-deep sm:text-sm\">Léxico</span><svg class=\"chevron-icon h-4 w-4 shrink-0 eoi-text-primary\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2.5\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M19 9l-7 7-7-7\" /></svg></button><div id=\"sub-ru-b12-lex-body\" class=\"accordion-collapse\"><div class=\"accordion-inner\"><div class=\"border-t border-slate-200/80 bg-white px-4 py-4\"><ul class=\"space-y-2\"><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Léxico relacionado con los temas y los ámbitos de la vida cotidiana: hábitos alimentarios (dieta, horarios, comportamiento en la mesa); horarios y hábitos de trabajo; vacaciones y fiestas; actividades de ocio.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Inicio del discurso, introducción del tema: <em>Вы не скажете…? Вы не могли бы…? / Дорогая Наташа! Жили-были… Я расскажу / хотел бы рассказать. В тексте говорится / речь идёт…</em></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Reformulación. Paráfrasis y aclaraciones (<em>я думаю, мне кажется, то есть…</em>).</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Énfasis (<em>даже, нет-нет; и…</em>).</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Enumeración, secuenciación temporal (<em>снова, опять; во-первых, во-вторых…; в конце концов</em>). Ejemplificación (<em>например</em>). Definiciones (<em>другими словами, по-другому</em>).</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Contraste (<em>зато</em>).</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Conclusión del discurso: resumen (<em>короче говоря, в двух словах</em>), indicación de cierre textual (<em>это всё, что я хотел сказать</em>).</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>El turno de palabra (<em>Вы согласны со мной? А что вы думаете?</em>).</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Demostración de la comprensión, petición de aclaraciones (<em>ладно; повторите, пожалуйста; говорите, пожалуйста громче / медленнее</em>).</span></li></ul></div></div></div></div><div id=\"sub-ru-b12-gram\" data-accordion-item class=\"rounded-xl border eoi-border-soft bg-[#FBF3F6]/60 overflow-hidden\"><button type=\"button\" aria-expanded=\"false\" onclick=\"toggleAccordion('sub-ru-b12-gram')\" class=\"flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-[#FBF3F6]\"><span class=\"text-xs font-extrabold uppercase tracking-wider eoi-text-deep sm:text-sm\">Gramática</span><svg class=\"chevron-icon h-4 w-4 shrink-0 eoi-text-primary\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2.5\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M19 9l-7 7-7-7\" /></svg></button><div id=\"sub-ru-b12-gram-body\" class=\"accordion-collapse\"><div class=\"accordion-inner\"><div class=\"border-t border-slate-200/80 bg-white px-4 py-4\"><ul class=\"space-y-2\"><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><div class=\"flex-1\"><span><strong>El sustantivo:</strong></span><ul class=\"mt-1.5 space-y-1.5 pl-2 border-l border-[#E6C7D1]\"><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Género, declinación y sistematización de singular y de plural.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Declinación de los nombres propios rusos y extranjeros.</span></li></ul></div></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><div class=\"flex-1\"><span><strong>Los numerales:</strong></span><ul class=\"mt-1.5 space-y-1.5 pl-2 border-l border-[#E6C7D1]\"><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Clasificación (cardinales, ordinales y colectivos).</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Sistematización y uso.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Declinación.</span></li></ul></div></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><div class=\"flex-1\"><span><strong>El pronombre:</strong></span><ul class=\"mt-1.5 space-y-1.5 pl-2 border-l border-[#E6C7D1]\"><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Declinación y uso.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>El pronombre reflexivo <em>себя</em>.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Los pronombres demostrativos <em>тот, та, то, те</em>.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Los relativos (<em>кто, что, какой…</em>).</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Los interrogativos (<em>который? сколько?…</em>).</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Pronombres negativos con la partícula <em>ни</em> (<em>никто, ничто, никакой…</em>).</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Pronombres indefinidos con las partículas <em>-то, -нибудь</em>.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Pronombres determinativos <em>каждый, весь</em>.</span></li></ul></div></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><div class=\"flex-1\"><span><strong>El adjetivo:</strong></span><ul class=\"mt-1.5 space-y-1.5 pl-2 border-l border-[#E6C7D1]\"><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Calificativos, relativos.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Declinación y sistematización de singular y de plural.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Grados comparativo y superlativo.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Formación de los adjetivos con numerales (<em>двухкомнатная…</em>).</span></li></ul></div></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><div class=\"flex-1\"><span><strong>El verbo:</strong></span><ul class=\"mt-1.5 space-y-1.5 pl-2 border-l border-[#E6C7D1]\"><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Tipos de verbos. Verbos reflexivos y recíprocos.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Los verbos de movimiento. Sistematización de los grupos verbales: <em>идти – ходить; ехать – ездить…</em></span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Verbos de movimiento con prefijos. Sistematización y uso. Características básicas.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Verbos de movimiento transitivos de los grupos <em>нести – носить; вести – водить…</em></span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Verbos que indican la posición del objeto en el espacio (<em>стоять – ставить – поставить…</em>).</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>El aspecto verbal. Morfología y uso de los verbos perfectivos e imperfectivos en el tiempo pasado y futuro de indicativo. Nociones básicas sobre su uso en el imperativo y el infinitivo.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>El modo subjuntivo-condicional (acción supuesta, deseo, mandato no categórico).</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Voz activa y pasiva.</span></li></ul></div></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>El gerundio:</strong> formación y uso.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><div class=\"flex-1\"><span><strong>El participio:</strong></span><ul class=\"mt-1.5 space-y-1.5 pl-2 border-l border-[#E6C7D1]\"><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Los participios activos y pasivos del presente y del pasado. Su formación.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Formas llenas y breves. Uso de los participios pasivos en forma breve.</span></li></ul></div></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><div class=\"flex-1\"><span><strong>El adverbio:</strong></span><ul class=\"mt-1.5 space-y-1.5 pl-2 border-l border-[#E6C7D1]\"><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Tipos de adverbios.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Adverbios predicativos (<em>нужно, можно, нельзя…</em>), pronominales (interrogativos, relativos, demostrativos, negativos, indefinidos), circunstanciales, relativos, de cantidad y de grado.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Grado comparativo del adverbio. Morfología y uso.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Adverbios negativos con la partícula <em>ни</em> (<em>нигде, никуда, никогда…</em>).</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Adverbios indefinidos con las partículas <em>-то, -нибудь</em> (<em>где-то, куда-нибудь, когда-нибудь…</em>).</span></li></ul></div></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><div class=\"flex-1\"><span><strong>Palabras auxiliares y oración:</strong></span><ul class=\"mt-1.5 space-y-1.5 pl-2 border-l border-[#E6C7D1]\"><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Las preposiciones. Formas y sus funciones (de tiempo, de lugar…).</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Conjunciones y partículas.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>La oración: simple y compuesta (subordinadas y coordinadas). Estructuras activas y pasivas. Discurso directo y indirecto.</span></li></ul></div></li></ul></div></div></div></div><div id=\"sub-ru-b12-ort\" data-accordion-item class=\"rounded-xl border eoi-border-soft bg-[#FBF3F6]/60 overflow-hidden\"><button type=\"button\" aria-expanded=\"false\" onclick=\"toggleAccordion('sub-ru-b12-ort')\" class=\"flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-[#FBF3F6]\"><span class=\"text-xs font-extrabold uppercase tracking-wider eoi-text-deep sm:text-sm\">Ortografía, aspectos gráficos y fonética</span><svg class=\"chevron-icon h-4 w-4 shrink-0 eoi-text-primary\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2.5\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M19 9l-7 7-7-7\" /></svg></button><div id=\"sub-ru-b12-ort-body\" class=\"accordion-collapse\"><div class=\"accordion-inner\"><div class=\"border-t border-slate-200/80 bg-white px-4 py-4\"><ul class=\"space-y-2\"><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Reglas básicas de la ortografía rusa. Los signos de puntuación (punto, coma, dos puntos…).</span></li></ul></div></div></div></div></div>"}, {"title": "Evaluación y calendario escolar", "html": "<div class=\"space-y-5\"><div><h3 class=\"text-sm font-extrabold eoi-text-deep mb-2\">Consideraciones generales</h3><p class=\"text-slate-700\">El nivel B1.2 es el segundo de los dos cursos en que se organiza el Nivel Intermedio B1 en Cataluña. La evaluación de este curso se basará en la consecución de las competencias descritas para el nivel Intermedio B1, según constan en el <a href=\"https://dogc.gencat.cat/ca/document-del-dogc/?documentId=923138\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"font-bold eoi-text-primary underline decoration-[#D49AA9] underline-offset-4 hover:opacity-80\">DECRETO 45/2022, de 15 de marzo</a>, por el que se establecen los currículos del nivel Intermedio (B1 y B2) y del nivel Avanzado (C1 y C2) de diversos idiomas.</p></div><div><h3 class=\"text-sm font-extrabold eoi-text-deep mb-2\">Criterios e instrumentos que se valorarán durante la evaluación continua</h3><div class=\"space-y-2 text-slate-700\"><p>La adquisición de las competencias descritas para cada curso se evaluará mediante tareas orales o escritas basadas en situaciones reales de uso de la lengua.</p><p>También se podrán utilizar otros instrumentos complementarios (como actividades de reflexión, pruebas breves o autoevaluaciones) para obtener una visión más completa del aprendizaje y garantizar que el progreso sea adecuado.</p><p>Las rúbricas y criterios de evaluación de cada tarea se darán a conocer antes de cada evaluación.</p></div></div><div class=\"rounded-xl border eoi-border-soft bg-[#FBF3F6]/70 p-4\"><h3 class=\"mb-2.5 text-xs font-extrabold uppercase tracking-wider eoi-text-deep sm:text-sm\">Pruebas finales de certificación</h3><div class=\"space-y-2 text-slate-700\"><p>La superación del curso de nivel B1.2 está supeditada a la superación de las pruebas de certificación que se realizarán al final del curso.</p><p>Las características y los criterios para la superación de esta prueba se rigen por el <a href=\"https://www.boe.es/buscar/doc.php?lang=ca&id=BOE-A-2019-317\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"font-bold eoi-text-primary underline decoration-[#D49AA9] underline-offset-4 hover:opacity-80\">Real Decreto 1/2019, de 11 de enero</a>, y son obligatorias para la obtención del certificado correspondiente al nivel y para la promoción al curso siguiente.</p><p>Las fechas de las pruebas escritas y orales correspondientes a la certificación del nivel B1 se comunicarán con la máxima antelación posible. <a href=\"https://educacio.gencat.cat/ca/serveis-tramits/proves/proves-lliures-obtencio-titols/convocat-ordinaria-idiomes/descripcio/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"font-bold eoi-text-primary underline decoration-[#D49AA9] underline-offset-4 hover:opacity-80\">Más información sobre el calendario, características de las pruebas y publicación de resultados</a>.</p></div></div><div class=\"rounded-xl border eoi-border-soft eoi-bg-soft p-4\"><h3 class=\"text-sm font-extrabold eoi-text-deep\">Calendario escolar</h3><p class=\"mt-1 text-slate-700\">Podéis consultar o imprimir el calendario escolar <a href=\"https://www.eoibd.cat/calendari-escolar\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"font-bold eoi-text-primary underline decoration-[#D49AA9] underline-offset-4 hover:opacity-80\">aquí</a>.</p></div><div class=\"rounded-xl border border-amber-200 bg-amber-50/70 p-4\"><h3 class=\"text-sm font-extrabold text-amber-900 mb-2\">Observaciones importantes</h3><ol class=\"list-decimal space-y-2 pl-5 text-slate-700\"><li>Los departamentos pueden programar exámenes o pruebas de asistencia obligatoria en fechas posteriores al último día de clase.</li><li>En caso de necesidad y por causas debidamente justificadas, la Escuela podrá modificar la fecha de finalización de las clases.</li></ol></div></div>"}]}};
+
+    const UI_STRINGS = {
+      es: {
+        backLink: "Guías de los cursos",
+        expandAll: "Expandir todo",
+        collapseAll: "Contraer todo",
+        btnTop: "Arriba",
+        allCollapsed: "Todas las secciones principales contraídas",
+        allExpanded: "Todas las secciones desplegadas",
+        partialExpanded: (open, total) => `${open} de ${total} secciones desplegadas`
+      },
+      ca: {
+        backLink: "Guies dels cursos",
+        expandAll: "Desplega-ho tot",
+        collapseAll: "Contreu-ho tot",
+        btnTop: "Amunt",
+        allCollapsed: "Totes les seccions principals contretes",
+        allExpanded: "Totes les seccions desplegades",
+        partialExpanded: (open, total) => `${open} de ${total} seccions desplegades`
+      }
+    };
+
+    let currentLang = "ca";
+    try {
+      const saved = localStorage.getItem("eoi_ui_lang");
+      if (saved === "ca" || saved === "es") currentLang = saved;
+    } catch (e) {}
+
+    const openState = new Set();
+
+    function renderSections() {
+      const container = document.getElementById("sections-container");
+      const sections = COURSE_DATA.sections[currentLang];
+      container.innerHTML = sections
+        .map((sec, idx) => {
+          const num = idx + 1;
+          const id = `sec-${num}`;
+          const isOpen = openState.has(id);
+          return `
+            <section id="${id}" data-accordion-item data-main-section style="animation-delay: ${Math.min(idx * 45, 250)}ms" class="animate-enter rounded-2xl border eoi-border-soft bg-white shadow-xs overflow-hidden transition-shadow duration-200 hover:shadow-md ${isOpen ? "is-open" : ""}">
+              <button
+                type="button"
+                aria-expanded="${isOpen}"
+                onclick="toggleAccordion('${id}')"
+                class="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors duration-200 hover:bg-[#FBF3F6] sm:px-6"
+              >
+                <div class="flex items-center gap-3.5">
+                  <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg eoi-bg-primary text-sm font-extrabold text-white">
+                    ${num}
+                  </span>
+                  <h2 class="text-base font-extrabold tracking-tight text-slate-900 sm:text-lg">
+                    ${sec.title}
+                  </h2>
+                </div>
+                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F7ECEF] eoi-text-primary">
+                  <svg class="chevron-icon h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </span>
+              </button>
+              <div id="${id}-body" class="accordion-collapse ${isOpen ? "is-expanded" : ""}">
+                <div class="accordion-inner">
+                  <div class="border-t border-slate-200/80 px-5 py-5 text-sm leading-relaxed text-slate-700 sm:px-6">
+                    ${sec.html}
+                  </div>
+                </div>
+              </div>
+            </section>
+          `;
+        })
+        .join("");
+
+      openState.forEach((id) => {
+        if (id.startsWith("sub-")) {
+          const item = document.getElementById(id);
+          const body = document.getElementById(id + "-body");
+          const btn = item ? item.querySelector(":scope > button") : null;
+          if (item && body && btn) {
+            item.classList.add("is-open");
+            body.classList.add("is-expanded");
+            btn.setAttribute("aria-expanded", "true");
+          }
+        }
+      });
+
+      updateStatus();
+    }
+
+    function setUILang(lang) {
+      currentLang = lang;
+      try {
+        localStorage.setItem("eoi_ui_lang", lang);
+      } catch (e) {}
+
+      const ui = UI_STRINGS[lang];
+      document.documentElement.lang = lang;
+      document.title = COURSE_DATA.docTitle[lang];
+
+      const btnEs = document.getElementById("lang-btn-es");
+      const btnCa = document.getElementById("lang-btn-ca");
+      if (lang === "es") {
+        btnEs.className = "rounded-full px-3 py-1 text-xs font-bold transition-all duration-200 eoi-bg-primary text-white shadow-xs";
+        btnCa.className = "rounded-full px-3 py-1 text-xs font-bold text-slate-600 transition-all duration-200 hover:text-[#B51748]";
+      } else {
+        btnCa.className = "rounded-full px-3 py-1 text-xs font-bold transition-all duration-200 eoi-bg-primary text-white shadow-xs";
+        btnEs.className = "rounded-full px-3 py-1 text-xs font-bold text-slate-600 transition-all duration-200 hover:text-[#B51748]";
+      }
+
+      document.getElementById("back-link-text").textContent = ui.backLink;
+      document.getElementById("page-title").textContent = COURSE_DATA.title[lang];
+      document.getElementById("page-subtitle").textContent = COURSE_DATA.subtitle[lang];
+      document.getElementById("btn-expand-text").textContent = ui.expandAll;
+      document.getElementById("btn-collapse-text").textContent = ui.collapseAll;
+      document.getElementById("btn-top-text").textContent = ui.btnTop;
+
+      renderSections();
+    }
+
+    function updateStatus() {
+      const ui = UI_STRINGS[currentLang];
+      const mains = document.querySelectorAll("[data-main-section]");
+      let openCount = 0;
+      mains.forEach((el) => {
+        if (el.classList.contains("is-open")) openCount++;
+      });
+      const status = document.getElementById("accordion-status");
+      if (!status) return;
+      if (openCount === 0) {
+        status.textContent = ui.allCollapsed;
+      } else if (openCount === mains.length) {
+        status.textContent = ui.allExpanded;
+      } else {
+        status.textContent = ui.partialExpanded(openCount, mains.length);
+      }
+    }
+
+    function toggleAccordion(id) {
+      const item = document.getElementById(id);
+      if (!item) return;
+      const body = document.getElementById(id + "-body");
+      const btn = item.querySelector(":scope > button");
+      const isOpen = item.classList.contains("is-open");
+      if (isOpen) {
+        item.classList.remove("is-open");
+        if (body) body.classList.remove("is-expanded");
+        if (btn) btn.setAttribute("aria-expanded", "false");
+        openState.delete(id);
+      } else {
+        item.classList.add("is-open");
+        if (body) body.classList.add("is-expanded");
+        if (btn) btn.setAttribute("aria-expanded", "true");
+        openState.add(id);
+      }
+      updateStatus();
+    }
+
+    function expandAll() {
+      document.querySelectorAll("[data-accordion-item]").forEach((item) => {
+        item.classList.add("is-open");
+        const body = document.getElementById(item.id + "-body");
+        const btn = item.querySelector(":scope > button");
+        if (body) body.classList.add("is-expanded");
+        if (btn) btn.setAttribute("aria-expanded", "true");
+        openState.add(item.id);
+      });
+      updateStatus();
+    }
+
+    function collapseAll() {
+      document.querySelectorAll("[data-accordion-item]").forEach((item) => {
+        item.classList.remove("is-open");
+        const body = document.getElementById(item.id + "-body");
+        const btn = item.querySelector(":scope > button");
+        if (body) body.classList.remove("is-expanded");
+        if (btn) btn.setAttribute("aria-expanded", "false");
+      });
+      openState.clear();
+      updateStatus();
+    }
+
+    (function () {
+      const btn = document.getElementById("btn-volver-arriba");
+      if (!btn) return;
+      window.addEventListener("scroll", function () {
+        if (window.scrollY > 240) {
+          btn.classList.remove("translate-y-4", "opacity-0", "pointer-events-none");
+          btn.classList.add("translate-y-0", "opacity-100");
+        } else {
+          btn.classList.add("translate-y-4", "opacity-0", "pointer-events-none");
+          btn.classList.remove("translate-y-0", "opacity-100");
+        }
+      }, { passive: true });
+    })();
+
+    setUILang(currentLang);
+  </script>
+</body>
+</html>

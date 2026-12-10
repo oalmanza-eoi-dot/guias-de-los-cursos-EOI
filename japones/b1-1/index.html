@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Programa de curs B1.1 — Any acadèmic 2026-27 (JAPONÈS)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --eoi-magenta: #B51748;
+      --eoi-magenta-dark: #8F1138;
+      --eoi-magenta-deeper: #6D0B2A;
+      --eoi-magenta-soft: #FBF3F6;
+      --eoi-magenta-border: #E6C7D1;
+    }
+
+    body {
+      background-color: #F7F6F7;
+      color: #1E293B;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .eoi-bg-primary { background-color: var(--eoi-magenta); }
+    .eoi-bg-primary:hover { background-color: var(--eoi-magenta-dark); }
+    .eoi-text-primary { color: var(--eoi-magenta); }
+    .eoi-text-deep { color: var(--eoi-magenta-deeper); }
+    .eoi-border-primary { border-color: var(--eoi-magenta); }
+    .eoi-border-soft { border-color: var(--eoi-magenta-border); }
+    .eoi-bg-soft { background-color: var(--eoi-magenta-soft); }
+
+    .chevron-icon {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .is-open > button .chevron-icon {
+      transform: rotate(180deg);
+    }
+
+    .accordion-collapse {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition:
+        grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.24s ease;
+    }
+    .accordion-collapse.is-expanded {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-enter {
+      animation: fadeSlideUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <div class="mx-auto w-full max-w-5xl flex-1 px-4 py-6 sm:px-6 lg:px-8">
+
+    <!-- Cabecera institucional -->
+    <header class="animate-enter rounded-2xl border eoi-border-soft bg-white p-5 shadow-sm sm:p-7">
+      <div class="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
+
+        <!-- Logotipo oficial -->
+        <div class="flex w-full shrink-0 items-center justify-center sm:w-52">
+          <img
+            src="../../eoicert.jpg"
+            alt="Logotipo Escola Oficial d'Idiomes de Barcelona"
+            style="max-height: 108px; max-width: 100%; width: auto; height: auto; object-fit: contain;"
+            onerror="this.style.display='none'; document.getElementById('logo-fallback').classList.remove('hidden');"
+          />
+          <div id="logo-fallback" class="hidden flex items-center gap-3 rounded-xl border eoi-border-soft eoi-bg-soft px-4 py-3">
+            <span class="flex h-11 w-11 items-center justify-center rounded-full eoi-bg-primary text-xl font-extrabold text-white">eoi</span>
+            <div class="text-left leading-tight">
+              <div class="text-xs font-bold uppercase tracking-wider eoi-text-primary">barcelona</div>
+              <div class="text-xs font-bold uppercase tracking-wider eoi-text-primary">drassanes</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Título y controles superiores -->
+        <div class="flex-1 sm:pl-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p class="text-xs font-bold uppercase tracking-widest eoi-text-primary">
+              ESCOLA OFICIAL D'IDIOMES · EOI BARCELONA DRASSANES
+            </p>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <a
+                href="../../"
+                class="inline-flex items-center gap-1.5 rounded-full border eoi-border-soft eoi-bg-soft px-3 py-1 text-xs font-bold eoi-text-primary transition hover:border-[#B51748] hover:bg-[#F5E1E7]"
+              >
+                <span>←</span>
+                <span id="back-link-text">Guies dels cursos</span>
+              </a>
+
+              <!-- Selector Català / Castellano -->
+              <div class="inline-flex rounded-full border border-slate-200 bg-slate-100/80 p-0.5" role="group" aria-label="Selector d'idioma">
+                <button
+                  type="button"
+                  id="lang-btn-ca"
+                  onclick="setUILang('ca')"
+                  class="rounded-full px-3 py-1 text-xs font-bold transition-all duration-200 eoi-bg-primary text-white shadow-xs"
+                >
+                  Català
+                </button>
+                <button
+                  type="button"
+                  id="lang-btn-es"
+                  onclick="setUILang('es')"
+                  class="rounded-full px-3 py-1 text-xs font-bold text-slate-600 transition-all duration-200 hover:text-[#B51748]"
+                >
+                  Castellano
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <h1 id="page-title" class="mt-2.5 text-2xl font-extrabold tracking-tight eoi-text-deep sm:text-3xl">
+            Programa de curs B1.1 — Any acadèmic 2026-27 (JAPONÈS)
+          </h1>
+          <p id="page-subtitle" class="mt-2 text-sm leading-relaxed text-slate-600">
+            Guia de referència del nivell B1.1 amb estructura desplegable per consultar els objectius del curs, textos orals i escrits, continguts lingüístics i d’escriptura, avaluació i calendari escolar.
+          </p>
+        </div>
+      </div>
+
+      <!-- Barra de controles de acordeón -->
+      <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200/80 pt-4">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onclick="expandAll()"
+            class="inline-flex items-center gap-2 rounded-xl eoi-bg-primary px-4 py-2 text-xs font-bold text-white shadow-xs transition active:scale-95 sm:text-sm"
+          >
+            <span>↕</span>
+            <span id="btn-expand-text">Desplega-ho tot</span>
+          </button>
+          <button
+            type="button"
+            onclick="collapseAll()"
+            class="inline-flex items-center gap-2 rounded-xl border eoi-border-soft bg-white px-4 py-2 text-xs font-bold eoi-text-deep transition hover:bg-[#FBF3F6] active:scale-95 sm:text-sm"
+          >
+            <span>⤒</span>
+            <span id="btn-collapse-text">Contreu-ho tot</span>
+          </button>
+        </div>
+        <p id="accordion-status" class="text-xs font-semibold eoi-text-primary">
+          Totes les seccions principals contretes
+        </p>
+      </div>
+    </header>
+
+    <!-- Secciones desplegables del programa -->
+    <main id="sections-container" class="mt-6 space-y-3.5">
+      <!-- Renderizado dinámico según idioma -->
+    </main>
+
+  </div>
+
+  <!-- Pie institucional -->
+  <footer class="mx-auto w-full max-w-5xl px-4 pb-8 pt-2 sm:px-6 lg:px-8">
+    <div class="rounded-2xl border eoi-border-soft bg-white px-5 py-4 text-center text-xs text-slate-600 shadow-xs">
+      <p class="font-bold eoi-text-deep">Escola Oficial d'Idiomes · EOI Barcelona Drassanes</p>
+      <p class="mt-1">
+        Av. Drassanes, 14 · 08001 Barcelona · Tel. 93 324 93 30 · Fax. 93 324 93 51 ·
+        <a href="https://www.eoibd.cat" target="_blank" rel="noopener noreferrer" class="font-semibold eoi-text-primary underline decoration-[#D49AA9] underline-offset-2 hover:opacity-80">www.eoibd.cat</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Botón flotante permanente para volver arriba -->
+  <button
+    id="btn-volver-arriba"
+    type="button"
+    aria-label="Volver arriba"
+    onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+    class="fixed bottom-5 right-5 z-50 translate-y-4 opacity-0 pointer-events-none flex items-center gap-1.5 rounded-full eoi-bg-primary px-4 py-2.5 text-sm font-bold text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#B51748]/40"
+  >
+    <span>↑</span>
+    <span id="btn-top-text">Amunt</span>
+  </button>
+
+  <script>
+    const COURSE_DATA = {"docTitle": {"ca": "Programa de curs B1.1 — Any acadèmic 2026-27 (JAPONÈS)", "es": "Programa de curso B1.1 — Año académico 2026-27 (JAPONÉS)"}, "title": {"ca": "Programa de curs B1.1 — Any acadèmic 2026-27 (JAPONÈS)", "es": "Programa de curso B1.1 — Año académico 2026-27 (JAPONÉS)"}, "subtitle": {"ca": "Guia de referència del nivell B1.1 amb estructura desplegable per consultar els objectius del curs, textos orals i escrits, continguts lingüístics i d’escriptura, avaluació i calendari escolar.", "es": "Guía de referencia del nivel B1.1 con estructura desplegable para consultar los objetivos del curso, textos orales y escritos, contenidos lingüísticos y de escritura, evaluación y calendario escolar."}, "sections": {"ca": [{"title": "Objectius del curs", "html": "<ul class=\"space-y-2\"><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Iniciar i mantenir converses i intervenir en discussions en llengua estàndard, sobre temes generals o d’interès personal o relatius a la vida quotidiana (per exemple: família, aficions, viatges i fets quotidians) o relacionats amb la seva feina, respectant les convencions socials.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Comprendre el missatge general, les idees principals i els detalls fàcilment identificables en textos orals, sobre temes generals, en llenguatge estàndard articulat amb claredat i a velocitat normal.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Escriure textos, de tipologia diversa i en diferents suports, ben cohesionats sobre fets i esdeveniments que tractin una varietat de temes generals o d’interès personal, adequant el lèxic i les estructures al tema i a la situació comunicativa.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Comprendre les idees principals, expressades en un llenguatge molt habitual i quotidià, i localitzar informació específica en textos de diversa longitud i tipologia sobre temes generals, i identificar-ne la intenció comunicativa.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Mediar de forma bàsica entre parlants de la llengua meta o de diferents llengües en situacions de caràcter habitual en què es produeixen intercanvis senzills d’informació relacionats amb assumptes quotidians o d’interès personal.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Identificar les característiques principals de la llengua objecte d’aprenentatge per contrast i comparació amb la llengua materna o altres llengües.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Optimitzar les oportunitats d’exposició i interacció amb la nova llengua i reconèixer el valor afegit que aporten les tecnologies digitals als processos comunicatius i col·laboratius en l’aprenentatge de llengües.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Ampliar les estratègies comunicatives i d’aprenentatge adquirides en el nivell anterior.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Analitzar les pròpies necessitats comunicatives, controlar el propi procés d’aprenentatge de la llengua i avaluar els objectius assolits.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Prendre consciència que l’aprenentatge d’una llengua demana voluntat i dedicació, i requereix un treball constant i sistemàtic.</span></li></ul>"}, {"title": "Textos orals i textos escrits", "html": "<div class=\"grid grid-cols-1 gap-4 md:grid-cols-2\"><div class=\"rounded-xl border eoi-border-soft bg-[#FBF3F6]/70 p-4\"><h3 class=\"mb-2.5 text-xs font-extrabold uppercase tracking-wider eoi-text-deep sm:text-sm\">Textos orals</h3><ul class=\"space-y-2\"><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Expressió i interacció oral:</strong> converses sobre temes d’interès personal o relatius a la vida quotidiana; descripcions, narracions i valoracions de fets; explicacions argumentades senzilles sobre temes de la vida quotidiana.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Comprensió oral:</strong> documents d’àudio i audiovisuals de situacions habituals de la vida quotidiana. Fragments de dibuixos animats i pel·lícules.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Mediació oral:</strong> transmissió d’informació específica. Reformulació d’un text per a un mateix o bé per a una altra persona.</span></li></ul></div><div class=\"rounded-xl border eoi-border-soft bg-[#FBF3F6]/70 p-4\"><h3 class=\"mb-2.5 text-xs font-extrabold uppercase tracking-wider eoi-text-deep sm:text-sm\">Textos escrits</h3><ul class=\"space-y-2\"><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Expressió i interacció escrita:</strong> cartes i correus electrònics informals i semiformals; escrits personals, valoracions, històries, anècdotes; participació en xats i altres mitjans que ens ofereix Internet.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Comprensió escrita:</strong> cartes senzilles, correus electrònics, diversa tipologia de textos sobre temes relatius a la vida quotidiana, diccionaris i gramàtiques.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Mediació escrita:</strong> transmissió d’informació específica. Reformulació d’un text per a un mateix o bé per a una altra persona.</span></li></ul></div></div>"}, {"title": "Continguts lingüístics i d’escriptura", "html": "<div class=\"space-y-3\"><div id=\"sub-ja-b11-lex\" data-accordion-item class=\"rounded-xl border eoi-border-soft bg-[#FBF3F6]/60 overflow-hidden\"><button type=\"button\" aria-expanded=\"false\" onclick=\"toggleAccordion('sub-ja-b11-lex')\" class=\"flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-[#FBF3F6]\"><span class=\"text-xs font-extrabold uppercase tracking-wider eoi-text-deep sm:text-sm\">Lèxic</span><svg class=\"chevron-icon h-4 w-4 shrink-0 eoi-text-primary\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2.5\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M19 9l-7 7-7-7\" /></svg></button><div id=\"sub-ja-b11-lex-body\" class=\"accordion-collapse\"><div class=\"accordion-inner\"><div class=\"border-t border-slate-200/80 bg-white px-4 py-4\"><ul class=\"space-y-2\"><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Repertoris lèxics relacionats amb els àmbits de la vida quotidiana: la feina, l’escola, la família, el lleure, etc.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Distribució del lèxic segons el seu origen.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><div class=\"flex-1\"><span>L’aglutinació:</span><ul class=\"mt-1.5 space-y-1.5 pl-2 border-l border-[#E6C7D1]\"><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Formació de paraules compostes, prefixos i sufixos, addició de verbs auxiliars.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Formació d’adverbis a partir d’un adjectiu.</span></li></ul></div></li></ul></div></div></div></div><div id=\"sub-ja-b11-gram\" data-accordion-item class=\"rounded-xl border eoi-border-soft bg-[#FBF3F6]/60 overflow-hidden\"><button type=\"button\" aria-expanded=\"false\" onclick=\"toggleAccordion('sub-ja-b11-gram')\" class=\"flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-[#FBF3F6]\"><span class=\"text-xs font-extrabold uppercase tracking-wider eoi-text-deep sm:text-sm\">Gramàtica</span><svg class=\"chevron-icon h-4 w-4 shrink-0 eoi-text-primary\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2.5\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M19 9l-7 7-7-7\" /></svg></button><div id=\"sub-ja-b11-gram-body\" class=\"accordion-collapse\"><div class=\"accordion-inner\"><div class=\"border-t border-slate-200/80 bg-white px-4 py-4\"><ul class=\"space-y-2\"><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><div class=\"flex-1\"><span>El substantiu:</span><ul class=\"mt-1.5 space-y-1.5 pl-2 border-l border-[#E6C7D1]\"><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Noms formals (<em>keishiki-meishi</em>): l’ús de <em>toki</em>.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><div class=\"flex-1\"><span>La nominalització:</span><ul class=\"mt-1.5 space-y-1.5 pl-2 border-l border-[#E6C7D1]\"><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>L’ús del <em>no</em>.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>L’ús del <em>koto</em>.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>El sufix <em>-kata</em>.</span></li></ul></div></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>El canvi: substantiu + <em>ni naru</em>.</span></li></ul></div></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><div class=\"flex-1\"><span>L’adjectiu:</span><ul class=\"mt-1.5 space-y-1.5 pl-2 border-l border-[#E6C7D1]\"><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Adjectius auxiliars: l’ús de <em>-yasui</em> i <em>-nikui</em>, l’ús de <em>-hoshii</em>.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><div class=\"flex-1\"><span>Complementació dels adjectius <em>-i / -na</em> mitjançant l’addició d’estructures modals:</span><ul class=\"mt-1.5 space-y-1.5 pl-2 border-l border-[#E6C7D1]\"><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Obligació (<em>nakereba naranai</em>).</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Falta de necessitat (<em>nakutemo ii desu</em>).</span></li></ul></div></li></ul></div></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><div class=\"flex-1\"><span>El verb:</span><ul class=\"mt-1.5 space-y-1.5 pl-2 border-l border-[#E6C7D1]\"><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Tipus de verbs: verbs transitius i intransitius; el verb auxiliar <em>-sugiru</em>; els auxiliars direccionals <em>-te iku / kuru</em>; verbs que expressen canvi (<em>henka-dooshi</em>): <em>naru</em>.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><div class=\"flex-1\"><span>Temps i aspecte:</span><ul class=\"mt-1.5 space-y-1.5 pl-2 border-l border-[#E6C7D1]\"><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Verb en la forma <em>-te + oku</em>.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Verb en la forma <em>-te + aru</em>.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Verb en la forma <em>-te + shimau</em>.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Forma <em>-te + iru</em> per expressar estat.</span></li></ul></div></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><div class=\"flex-1\"><span>El mode verbal:</span><ul class=\"mt-1.5 space-y-1.5 pl-2 border-l border-[#E6C7D1]\"><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Voluntat: forma <em>-tai + to omou / omotte iru</em>; mode volitiu <em>-yoo + to omou / omotte iru</em>.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>La condició: forma <em>-tara</em>.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>L’obligació: <em>-nakereba naranai / ikenai; -nakutewa naranai / ikenai</em>.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>La falta de necessitat: <em>-nakutemo ii</em>.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Prohibició: forma <em>-te + wa ikenai</em>.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Potencialitat: la forma potencial <em>kanookei</em>.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Deducció i conjectura: l’ús de <em>yoo da</em>, l’ús de <em>kamoshirenai</em>.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Transmissió: l’ús de <em>soo da</em> (<em>denbun</em>).</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Suggeriment: <em>-tara doo desu ka</em>.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Oferiment: <em>-mashoo ka</em>.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Consell: <em>-ta hoo ga ii / -nai hoo ga ii</em>.</span></li></ul></div></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><div class=\"flex-1\"><span>La veu verbal:</span><ul class=\"mt-1.5 space-y-1.5 pl-2 border-l border-[#E6C7D1]\"><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span><em>Yarimorai</em>.</span></li></ul></div></li></ul></div></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Característiques de l’emissor i del receptor: el formal (<em>teineigo</em>), l’informal (<em>kihontai / futsuukei</em>), formes masculines i femenines.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><div class=\"flex-1\"><span>La partícula: usos i posició de les partícules:</span><ul class=\"mt-1.5 space-y-1.5 pl-2 border-l border-[#E6C7D1]\"><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Ús emfàtic de la partícula <em>mo</em>.</span></li></ul></div></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>L’adverbi: <em>hajimete, mazu, mousugu, moshi, zettaini…</em></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><div class=\"flex-1\"><span>L’oració simple:</span><ul class=\"mt-1.5 space-y-1.5 pl-2 border-l border-[#E6C7D1]\"><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>L’oració declarativa afirmativa i negativa.</span></li></ul></div></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><div class=\"flex-1\"><span>L’oració composta:</span><ul class=\"mt-1.5 space-y-1.5 pl-2 border-l border-[#E6C7D1]\"><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>L’oració de relatiu.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><div class=\"flex-1\"><span>La subordinació:</span><ul class=\"mt-1.5 space-y-1.5 pl-2 border-l border-[#E6C7D1]\"><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Subordinades temporals: <em>-toki, -te kara, -mae ni, -ta ato de</em>.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Subordinades condicionals: <em>-tara</em>.</span></li></ul></div></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><div class=\"flex-1\"><span>La coordinació:</span><ul class=\"mt-1.5 space-y-1.5 pl-2 border-l border-[#E6C7D1]\"><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Oracions conjuntives: <em>-shi, -nagara</em>, forma <em>-naide</em> del verb.</span></li></ul></div></li></ul></div></li></ul></div></div></div></div><div id=\"sub-ja-b11-ort\" data-accordion-item class=\"rounded-xl border eoi-border-soft bg-[#FBF3F6]/60 overflow-hidden\"><button type=\"button\" aria-expanded=\"false\" onclick=\"toggleAccordion('sub-ja-b11-ort')\" class=\"flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-[#FBF3F6]\"><span class=\"text-xs font-extrabold uppercase tracking-wider eoi-text-deep sm:text-sm\">Ortografia i aspectes gràfics</span><svg class=\"chevron-icon h-4 w-4 shrink-0 eoi-text-primary\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2.5\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M19 9l-7 7-7-7\" /></svg></button><div id=\"sub-ja-b11-ort-body\" class=\"accordion-collapse\"><div class=\"accordion-inner\"><div class=\"border-t border-slate-200/80 bg-white px-4 py-4\"><ul class=\"space-y-2\"><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Els caràcters xinesos (<em>kanji</em>). El seu ús. L’aprenentatge de caràcters xinesos.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Els radicals. La seva posició.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>La lectura xinesa (<em>on-yomi</em>) i la japonesa (<em>kun-yomi</em>) dels caràcters.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>La cal·ligrafia. Ordre dels traços.</span></li></ul></div></div></div></div></div>"}, {"title": "Avaluació i calendari escolar", "html": "<div class=\"space-y-5\"><div><h3 class=\"text-sm font-extrabold eoi-text-deep mb-2\">Consideracions generals</h3><div class=\"space-y-2 text-slate-700\"><p>El nivell Intermedi B1 a Catalunya s’organitza en dos cursos, i el nivell B1.1 correspon al primer d’aquests dos cursos.</p><p>L’avaluació es basarà en l’assoliment inicial de les competències descrites per al nivell Intermedi B1, segons consten al <a href=\"https://dogc.gencat.cat/ca/document-del-dogc/?documentId=923138\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"font-bold eoi-text-primary underline decoration-[#D49AA9] underline-offset-4 hover:opacity-80\">DECRET 45/2022, de 15 de març</a>, pel qual s’estableixen els currículums del nivell Intermedi (B1 i B2) i del nivell Avançat (C1 i C2) de diversos idiomes.</p></div></div><div><h3 class=\"text-sm font-extrabold eoi-text-deep mb-2\">Criteris i instruments que es valoraran durant l’avaluació contínua</h3><div class=\"space-y-2 text-slate-700\"><p>L’assoliment de les competències descrites per a cada curs s’avaluaran per mitjà de tasques orals o escrites basades en situacions reals d’ús de la llengua.</p><p>També es podran utilitzar altres instruments complementaris (com activitats de reflexió, proves breus o autoavaluacions) per obtenir una visió més completa de l’aprenentatge i garantir que el progrés sigui adequat.</p><p>Les rúbriques i criteris d’avaluació de cada tasca es donaran a conèixer abans de cada avaluació.</p><p>A través de l’avaluació d’aquestes tasques escrites i orals, es determinarà l’assoliment dels continguts mínims del curs i s’emetrà una qualificació final d’<strong>APTE</strong> o <strong>NO APTE</strong>.</p></div></div><div class=\"rounded-xl border eoi-border-soft bg-[#FBF3F6]/70 p-4\"><h3 class=\"mb-2.5 text-xs font-extrabold uppercase tracking-wider eoi-text-deep sm:text-sm\">Examen de convocatòria única i qualificacions</h3><div class=\"space-y-2 text-slate-700\"><p><strong>Examen de convocatòria única:</strong> En cas d’absència perllongada, o assistència irregular al curs, quan no hagi estat possible obtenir una qualificació a través de les tasques avaluatives, l’avaluació es farà a través d’un examen de convocatòria única en acabar el curs.</p><p><strong>Qualificacions:</strong> Les qualificacions finals poden ser: <strong>APTE/A</strong>, <strong>NO APTE/A</strong> o <strong>NP</strong> (No presentat). Es donarà a l’alumne informació sobre el nivell assolit en les diferents habilitats i subcompetències.</p></div></div><div class=\"rounded-xl border eoi-border-soft eoi-bg-soft p-4\"><h3 class=\"text-sm font-extrabold eoi-text-deep\">Calendari escolar</h3><p class=\"mt-1 text-slate-700\">Podeu consultar o imprimir el calendari escolar <a href=\"https://www.eoibd.cat/calendari-escolar\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"font-bold eoi-text-primary underline decoration-[#D49AA9] underline-offset-4 hover:opacity-80\">aquí</a>.</p></div><div class=\"rounded-xl border border-amber-200 bg-amber-50/70 p-4\"><h3 class=\"text-sm font-extrabold text-amber-900 mb-2\">Observacions importants</h3><ol class=\"list-decimal space-y-2 pl-5 text-slate-700\"><li>Els departaments poden programar exàmens o proves d’assistència obligatòria en dates posteriors a l’últim dia de classe.</li><li>En cas de necessitat i per causes degudament justificades, l’Escola podrà modificar la data de finalització de les classes.</li></ol></div></div>"}], "es": [{"title": "Objetivos del curso", "html": "<ul class=\"space-y-2\"><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Iniciar y mantener conversaciones e intervenir en discusiones en lengua estándar, sobre temas generales o de interés personal o relativos a la vida cotidiana (por ejemplo: familia, aficiones, viajes y hechos cotidianos) o relacionados con su trabajo, respetando las convenciones sociales.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Comprender el mensaje general, las ideas principales y los detalles fácilmente identificables en textos orales, sobre temas generales, en lenguaje estándar articulado con claridad y a velocidad normal.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Escribir textos, de tipología diversa y en diferentes soportes, bien cohesionados sobre hechos y acontecimientos que traten una variedad de temas generales o de interés personal, adecuando el léxico y las estructuras al tema y a la situación comunicativa.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Comprender las ideas principales, expresadas en un lenguaje muy habitual y cotidiano, y localizar información específica en textos de diversa longitud y tipología sobre temas generales, e identificar su intención comunicativa.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Mediar de forma básica entre hablantes de la lengua meta o de diferentes lenguas en situaciones de carácter habitual en las que se producen intercambios sencillos de información relacionados con asuntos cotidianos o de interés personal.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Identificar las características principales de la lengua objeto de aprendizaje por contraste y comparación con la lengua materna u otras lenguas.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Optimizar las oportunidades de exposición e interacción con la nueva lengua y reconocer el valor añadido que aportan las tecnologías digitales a los procesos comunicativos y colaborativos en el aprendizaje de lenguas.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Ampliar las estrategias comunicativas y de aprendizaje adquiridas en el nivel anterior.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Analizar las propias necesidades comunicativas, controlar el propio proceso de aprendizaje de la lengua y evaluar los objetivos alcanzados.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Tomar conciencia de que el aprendizaje de una lengua exige voluntad y dedicación, y requiere un trabajo constante y sistemático.</span></li></ul>"}, {"title": "Textos orales y textos escritos", "html": "<div class=\"grid grid-cols-1 gap-4 md:grid-cols-2\"><div class=\"rounded-xl border eoi-border-soft bg-[#FBF3F6]/70 p-4\"><h3 class=\"mb-2.5 text-xs font-extrabold uppercase tracking-wider eoi-text-deep sm:text-sm\">Textos orales</h3><ul class=\"space-y-2\"><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Expresión e interacción oral:</strong> conversaciones sobre temas de interés personal o relativos a la vida cotidiana; descripciones, narraciones y valoraciones de hechos; explicaciones argumentadas sencillas sobre temas de la vida cotidiana.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Comprensión oral:</strong> documentos de audio y audiovisuales de situaciones habituales de la vida cotidiana. Fragmentos de dibujos animados y películas.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Mediación oral:</strong> transmisión de información específica. Reformulación de un texto para uno mismo o bien para otra persona.</span></li></ul></div><div class=\"rounded-xl border eoi-border-soft bg-[#FBF3F6]/70 p-4\"><h3 class=\"mb-2.5 text-xs font-extrabold uppercase tracking-wider eoi-text-deep sm:text-sm\">Textos escritos</h3><ul class=\"space-y-2\"><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Expresión e interacción escrita:</strong> cartas y correos electrónicos informales y semiformales; escritos personales, valoraciones, historias, anécdotas; participación en chats y otros medios que ofrece Internet.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Comprensión escrita:</strong> cartas sencillas, correos electrónicos, diversa tipología de textos sobre temas relativos a la vida cotidiana, diccionarios y gramáticas.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span><strong>Mediación escrita:</strong> transmisión de información específica. Reformulación de un texto para uno mismo o bien para otra persona.</span></li></ul></div></div>"}, {"title": "Contenidos lingüísticos y de escritura", "html": "<div class=\"space-y-3\"><div id=\"sub-ja-b11-lex\" data-accordion-item class=\"rounded-xl border eoi-border-soft bg-[#FBF3F6]/60 overflow-hidden\"><button type=\"button\" aria-expanded=\"false\" onclick=\"toggleAccordion('sub-ja-b11-lex')\" class=\"flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-[#FBF3F6]\"><span class=\"text-xs font-extrabold uppercase tracking-wider eoi-text-deep sm:text-sm\">Léxico</span><svg class=\"chevron-icon h-4 w-4 shrink-0 eoi-text-primary\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2.5\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M19 9l-7 7-7-7\" /></svg></button><div id=\"sub-ja-b11-lex-body\" class=\"accordion-collapse\"><div class=\"accordion-inner\"><div class=\"border-t border-slate-200/80 bg-white px-4 py-4\"><ul class=\"space-y-2\"><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Repertorios léxicos relacionados con los ámbitos de la vida cotidiana: el trabajo, la escuela, la familia, el ocio, etc.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Distribución del léxico según su origen.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><div class=\"flex-1\"><span>La aglutinación:</span><ul class=\"mt-1.5 space-y-1.5 pl-2 border-l border-[#E6C7D1]\"><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Formación de palabras compuestas, prefijos y sufijos, adición de verbos auxiliares.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Formación de adverbios a partir de un adjetivo.</span></li></ul></div></li></ul></div></div></div></div><div id=\"sub-ja-b11-gram\" data-accordion-item class=\"rounded-xl border eoi-border-soft bg-[#FBF3F6]/60 overflow-hidden\"><button type=\"button\" aria-expanded=\"false\" onclick=\"toggleAccordion('sub-ja-b11-gram')\" class=\"flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-[#FBF3F6]\"><span class=\"text-xs font-extrabold uppercase tracking-wider eoi-text-deep sm:text-sm\">Gramática</span><svg class=\"chevron-icon h-4 w-4 shrink-0 eoi-text-primary\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2.5\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M19 9l-7 7-7-7\" /></svg></button><div id=\"sub-ja-b11-gram-body\" class=\"accordion-collapse\"><div class=\"accordion-inner\"><div class=\"border-t border-slate-200/80 bg-white px-4 py-4\"><ul class=\"space-y-2\"><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><div class=\"flex-1\"><span>El sustantivo:</span><ul class=\"mt-1.5 space-y-1.5 pl-2 border-l border-[#E6C7D1]\"><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Nombres formales (<em>keishiki-meishi</em>): el uso de <em>toki</em>.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><div class=\"flex-1\"><span>La nominalización:</span><ul class=\"mt-1.5 space-y-1.5 pl-2 border-l border-[#E6C7D1]\"><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>El uso del <em>no</em>.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>El uso del <em>koto</em>.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>El sufijo <em>-kata</em>.</span></li></ul></div></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>El cambio: sustantivo + <em>ni naru</em>.</span></li></ul></div></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><div class=\"flex-1\"><span>El adjetivo:</span><ul class=\"mt-1.5 space-y-1.5 pl-2 border-l border-[#E6C7D1]\"><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Adjetivos auxiliares: el uso de <em>-yasui</em> y <em>-nikui</em>, el uso de <em>-hoshii</em>.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><div class=\"flex-1\"><span>Complementación de los adjetivos <em>-i / -na</em> mediante la adición de estructuras modales:</span><ul class=\"mt-1.5 space-y-1.5 pl-2 border-l border-[#E6C7D1]\"><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Obligación (<em>nakereba naranai</em>).</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Falta de necesidad (<em>nakutemo ii desu</em>).</span></li></ul></div></li></ul></div></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><div class=\"flex-1\"><span>El verbo:</span><ul class=\"mt-1.5 space-y-1.5 pl-2 border-l border-[#E6C7D1]\"><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Tipos de verbos: verbos transitivos e intransitivos; el verbo auxiliar <em>-sugiru</em>; los auxiliares direccionales <em>-te iku / kuru</em>; verbos que expresan cambio (<em>henka-dooshi</em>): <em>naru</em>.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><div class=\"flex-1\"><span>Tiempo y aspecto:</span><ul class=\"mt-1.5 space-y-1.5 pl-2 border-l border-[#E6C7D1]\"><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Verbo en la forma <em>-te + oku</em>.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Verbo en la forma <em>-te + aru</em>.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Verbo en la forma <em>-te + shimau</em>.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Forma <em>-te + iru</em> para expresar estado.</span></li></ul></div></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><div class=\"flex-1\"><span>El modo verbal:</span><ul class=\"mt-1.5 space-y-1.5 pl-2 border-l border-[#E6C7D1]\"><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Voluntad: forma <em>-tai + to omou / omotte iru</em>; modo volitivo <em>-yoo + to omou / omotte iru</em>.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>La condición: forma <em>-tara</em>.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>La obligación: <em>-nakereba naranai / ikenai; -nakutewa naranai / ikenai</em>.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>La falta de necesidad: <em>-nakutemo ii</em>.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Prohibición: forma <em>-te + wa ikenai</em>.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Potencialidad: la forma potencial <em>kanookei</em>.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Deducción y conjetura: el uso de <em>yoo da</em>, el uso de <em>kamoshirenai</em>.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Transmisión: el uso de <em>soo da</em> (<em>denbun</em>).</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Sugerencia: <em>-tara doo desu ka</em>.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Ofrecimiento: <em>-mashoo ka</em>.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Consejo: <em>-ta hoo ga ii / -nai hoo ga ii</em>.</span></li></ul></div></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><div class=\"flex-1\"><span>La voz verbal:</span><ul class=\"mt-1.5 space-y-1.5 pl-2 border-l border-[#E6C7D1]\"><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span><em>Yarimorai</em>.</span></li></ul></div></li></ul></div></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Características del emisor y del receptor: el formal (<em>teineigo</em>), el informal (<em>kihontai / futsuukei</em>), formas masculinas y femeninas.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><div class=\"flex-1\"><span>La partícula: usos y posición de las partículas:</span><ul class=\"mt-1.5 space-y-1.5 pl-2 border-l border-[#E6C7D1]\"><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Uso enfático de la partícula <em>mo</em>.</span></li></ul></div></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>El adverbio: <em>hajimete, mazu, mousugu, moshi, zettaini…</em></span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><div class=\"flex-1\"><span>La oración simple:</span><ul class=\"mt-1.5 space-y-1.5 pl-2 border-l border-[#E6C7D1]\"><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>La oración declarativa afirmativa y negativa.</span></li></ul></div></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><div class=\"flex-1\"><span>La oración compuesta:</span><ul class=\"mt-1.5 space-y-1.5 pl-2 border-l border-[#E6C7D1]\"><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>La oración de relativo.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><div class=\"flex-1\"><span>La subordinación:</span><ul class=\"mt-1.5 space-y-1.5 pl-2 border-l border-[#E6C7D1]\"><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Subordinadas temporales: <em>-toki, -te kara, -mae ni, -ta ato de</em>.</span></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Subordinadas condicionales: <em>-tara</em>.</span></li></ul></div></li><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><div class=\"flex-1\"><span>La coordinación:</span><ul class=\"mt-1.5 space-y-1.5 pl-2 border-l border-[#E6C7D1]\"><li class=\"flex items-start gap-2\"><span class=\"mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400\"></span><span>Oraciones copulativas: <em>-shi, -nagara</em>, forma <em>-naide</em> del verbo.</span></li></ul></div></li></ul></div></li></ul></div></div></div></div><div id=\"sub-ja-b11-ort\" data-accordion-item class=\"rounded-xl border eoi-border-soft bg-[#FBF3F6]/60 overflow-hidden\"><button type=\"button\" aria-expanded=\"false\" onclick=\"toggleAccordion('sub-ja-b11-ort')\" class=\"flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-[#FBF3F6]\"><span class=\"text-xs font-extrabold uppercase tracking-wider eoi-text-deep sm:text-sm\">Ortografía y aspectos gráficos</span><svg class=\"chevron-icon h-4 w-4 shrink-0 eoi-text-primary\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2.5\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M19 9l-7 7-7-7\" /></svg></button><div id=\"sub-ja-b11-ort-body\" class=\"accordion-collapse\"><div class=\"accordion-inner\"><div class=\"border-t border-slate-200/80 bg-white px-4 py-4\"><ul class=\"space-y-2\"><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Los caracteres chinos (<em>kanji</em>). Su uso. El aprendizaje de caracteres chinos.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>Los radicales. Su posición.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>La lectura china (<em>on-yomi</em>) y la japonesa (<em>kun-yomi</em>) de los caracteres.</span></li><li class=\"flex items-start gap-2.5\"><span class=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full eoi-bg-primary\"></span><span>La caligrafía. Orden de los trazos.</span></li></ul></div></div></div></div></div>"}, {"title": "Evaluación y calendario escolar", "html": "<div class=\"space-y-5\"><div><h3 class=\"text-sm font-extrabold eoi-text-deep mb-2\">Consideraciones generales</h3><div class=\"space-y-2 text-slate-700\"><p>El nivel Intermedio B1 en Cataluña se organiza en dos cursos, y el nivel B1.1 corresponde al primero de estos dos cursos.</p><p>La evaluación se basará en la consecución inicial de las competencias descritas para el nivel Intermedio B1, según constan en el <a href=\"https://dogc.gencat.cat/ca/document-del-dogc/?documentId=923138\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"font-bold eoi-text-primary underline decoration-[#D49AA9] underline-offset-4 hover:opacity-80\">DECRETO 45/2022, de 15 de marzo</a>, por el que se establecen los currículos del nivel Intermedio (B1 y B2) y del nivel Avanzado (C1 y C2) de diversos idiomas.</p></div></div><div><h3 class=\"text-sm font-extrabold eoi-text-deep mb-2\">Criterios e instrumentos que se valorarán durante la evaluación continua</h3><div class=\"space-y-2 text-slate-700\"><p>La adquisición de las competencias descritas para cada curso se evaluará mediante tareas orales o escritas basadas en situaciones reales de uso de la lengua.</p><p>También se podrán utilizar otros instrumentos complementarios (como actividades de reflexión, pruebas breves o autoevaluaciones) para obtener una visión más completa del aprendizaje y garantizar que el progreso sea adecuado.</p><p>Las rúbricas y criterios de evaluación de cada tarea se darán a conocer antes de cada evaluación.</p><p>A través de la evaluación de estas tareas escritas y orales, se determinará la consecución de los contenidos mínimos del curso y se emitirá una calificación final de <strong>APTO/A</strong> o <strong>NO APTO/A</strong>.</p></div></div><div class=\"rounded-xl border eoi-border-soft bg-[#FBF3F6]/70 p-4\"><h3 class=\"mb-2.5 text-xs font-extrabold uppercase tracking-wider eoi-text-deep sm:text-sm\">Examen de convocatoria única y calificaciones</h3><div class=\"space-y-2 text-slate-700\"><p><strong>Examen de convocatoria única:</strong> En caso de ausencia prolongada o asistencia irregular al curso, cuando no haya sido posible obtener una calificación a través de las tareas evaluativas, la evaluación se realizará mediante un examen de convocatoria única al finalizar el curso.</p><p><strong>Calificaciones:</strong> Las calificaciones finales pueden ser: <strong>APTO/A</strong>, <strong>NO APTO/A</strong> o <strong>NP</strong> (No presentado). Se facilitará al alumnado información sobre el nivel alcanzado en las diferentes habilidades y subcompetencias.</p></div></div><div class=\"rounded-xl border eoi-border-soft eoi-bg-soft p-4\"><h3 class=\"text-sm font-extrabold eoi-text-deep\">Calendario escolar</h3><p class=\"mt-1 text-slate-700\">Podéis consultar o imprimir el calendario escolar <a href=\"https://www.eoibd.cat/calendari-escolar\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"font-bold eoi-text-primary underline decoration-[#D49AA9] underline-offset-4 hover:opacity-80\">aquí</a>.</p></div><div class=\"rounded-xl border border-amber-200 bg-amber-50/70 p-4\"><h3 class=\"text-sm font-extrabold text-amber-900 mb-2\">Observaciones importantes</h3><ol class=\"list-decimal space-y-2 pl-5 text-slate-700\"><li>Los departamentos pueden programar exámenes o pruebas de asistencia obligatoria en fechas posteriores al último día de clase.</li><li>En caso de necesidad y por causas debidamente justificadas, la Escuela podrá modificar la fecha de finalización de las clases.</li></ol></div></div>"}]}};
+
+    const UI_STRINGS = {
+      es: {
+        backLink: "Guías de los cursos",
+        expandAll: "Expandir todo",
+        collapseAll: "Contraer todo",
+        btnTop: "Arriba",
+        allCollapsed: "Todas las secciones principales contraídas",
+        allExpanded: "Todas las secciones desplegadas",
+        partialExpanded: (open, total) => `${open} de ${total} secciones desplegadas`
+      },
+      ca: {
+        backLink: "Guies dels cursos",
+        expandAll: "Desplega-ho tot",
+        collapseAll: "Contreu-ho tot",
+        btnTop: "Amunt",
+        allCollapsed: "Totes les seccions principals contretes",
+        allExpanded: "Totes les seccions desplegades",
+        partialExpanded: (open, total) => `${open} de ${total} seccions desplegades`
+      }
+    };
+
+    let currentLang = "ca";
+    try {
+      const saved = localStorage.getItem("eoi_ui_lang");
+      if (saved === "ca" || saved === "es") currentLang = saved;
+    } catch (e) {}
+
+    const openState = new Set();
+
+    function renderSections() {
+      const container = document.getElementById("sections-container");
+      const sections = COURSE_DATA.sections[currentLang];
+      container.innerHTML = sections
+        .map((sec, idx) => {
+          const num = idx + 1;
+          const id = `sec-${num}`;
+          const isOpen = openState.has(id);
+          return `
+            <section id="${id}" data-accordion-item data-main-section style="animation-delay: ${Math.min(idx * 45, 250)}ms" class="animate-enter rounded-2xl border eoi-border-soft bg-white shadow-xs overflow-hidden transition-shadow duration-200 hover:shadow-md ${isOpen ? "is-open" : ""}">
+              <button
+                type="button"
+                aria-expanded="${isOpen}"
+                onclick="toggleAccordion('${id}')"
+                class="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors duration-200 hover:bg-[#FBF3F6] sm:px-6"
+              >
+                <div class="flex items-center gap-3.5">
+                  <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg eoi-bg-primary text-sm font-extrabold text-white">
+                    ${num}
+                  </span>
+                  <h2 class="text-base font-extrabold tracking-tight text-slate-900 sm:text-lg">
+                    ${sec.title}
+                  </h2>
+                </div>
+                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F7ECEF] eoi-text-primary">
+                  <svg class="chevron-icon h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </span>
+              </button>
+              <div id="${id}-body" class="accordion-collapse ${isOpen ? "is-expanded" : ""}">
+                <div class="accordion-inner">
+                  <div class="border-t border-slate-200/80 px-5 py-5 text-sm leading-relaxed text-slate-700 sm:px-6">
+                    ${sec.html}
+                  </div>
+                </div>
+              </div>
+            </section>
+          `;
+        })
+        .join("");
+
+      openState.forEach((id) => {
+        if (id.startsWith("sub-")) {
+          const item = document.getElementById(id);
+          const body = document.getElementById(id + "-body");
+          const btn = item ? item.querySelector(":scope > button") : null;
+          if (item && body && btn) {
+            item.classList.add("is-open");
+            body.classList.add("is-expanded");
+            btn.setAttribute("aria-expanded", "true");
+          }
+        }
+      });
+
+      updateStatus();
+    }
+
+    function setUILang(lang) {
+      currentLang = lang;
+      try {
+        localStorage.setItem("eoi_ui_lang", lang);
+      } catch (e) {}
+
+      const ui = UI_STRINGS[lang];
+      document.documentElement.lang = lang;
+      document.title = COURSE_DATA.docTitle[lang];
+
+      const btnEs = document.getElementById("lang-btn-es");
+      const btnCa = document.getElementById("lang-btn-ca");
+      if (lang === "es") {
+        btnEs.className = "rounded-full px-3 py-1 text-xs font-bold transition-all duration-200 eoi-bg-primary text-white shadow-xs";
+        btnCa.className = "rounded-full px-3 py-1 text-xs font-bold text-slate-600 transition-all duration-200 hover:text-[#B51748]";
+      } else {
+        btnCa.className = "rounded-full px-3 py-1 text-xs font-bold transition-all duration-200 eoi-bg-primary text-white shadow-xs";
+        btnEs.className = "rounded-full px-3 py-1 text-xs font-bold text-slate-600 transition-all duration-200 hover:text-[#B51748]";
+      }
+
+      document.getElementById("back-link-text").textContent = ui.backLink;
+      document.getElementById("page-title").textContent = COURSE_DATA.title[lang];
+      document.getElementById("page-subtitle").textContent = COURSE_DATA.subtitle[lang];
+      document.getElementById("btn-expand-text").textContent = ui.expandAll;
+      document.getElementById("btn-collapse-text").textContent = ui.collapseAll;
+      document.getElementById("btn-top-text").textContent = ui.btnTop;
+
+      renderSections();
+    }
+
+    function updateStatus() {
+      const ui = UI_STRINGS[currentLang];
+      const mains = document.querySelectorAll("[data-main-section]");
+      let openCount = 0;
+      mains.forEach((el) => {
+        if (el.classList.contains("is-open")) openCount++;
+      });
+      const status = document.getElementById("accordion-status");
+      if (!status) return;
+      if (openCount === 0) {
+        status.textContent = ui.allCollapsed;
+      } else if (openCount === mains.length) {
+        status.textContent = ui.allExpanded;
+      } else {
+        status.textContent = ui.partialExpanded(openCount, mains.length);
+      }
+    }
+
+    function toggleAccordion(id) {
+      const item = document.getElementById(id);
+      if (!item) return;
+      const body = document.getElementById(id + "-body");
+      const btn = item.querySelector(":scope > button");
+      const isOpen = item.classList.contains("is-open");
+      if (isOpen) {
+        item.classList.remove("is-open");
+        if (body) body.classList.remove("is-expanded");
+        if (btn) btn.setAttribute("aria-expanded", "false");
+        openState.delete(id);
+      } else {
+        item.classList.add("is-open");
+        if (body) body.classList.add("is-expanded");
+        if (btn) btn.setAttribute("aria-expanded", "true");
+        openState.add(id);
+      }
+      updateStatus();
+    }
+
+    function expandAll() {
+      document.querySelectorAll("[data-accordion-item]").forEach((item) => {
+        item.classList.add("is-open");
+        const body = document.getElementById(item.id + "-body");
+        const btn = item.querySelector(":scope > button");
+        if (body) body.classList.add("is-expanded");
+        if (btn) btn.setAttribute("aria-expanded", "true");
+        openState.add(item.id);
+      });
+      updateStatus();
+    }
+
+    function collapseAll() {
+      document.querySelectorAll("[data-accordion-item]").forEach((item) => {
+        item.classList.remove("is-open");
+        const body = document.getElementById(item.id + "-body");
+        const btn = item.querySelector(":scope > button");
+        if (body) body.classList.remove("is-expanded");
+        if (btn) btn.setAttribute("aria-expanded", "false");
+      });
+      openState.clear();
+      updateStatus();
+    }
+
+    (function () {
+      const btn = document.getElementById("btn-volver-arriba");
+      if (!btn) return;
+      window.addEventListener("scroll", function () {
+        if (window.scrollY > 240) {
+          btn.classList.remove("translate-y-4", "opacity-0", "pointer-events-none");
+          btn.classList.add("translate-y-0", "opacity-100");
+        } else {
+          btn.classList.add("translate-y-4", "opacity-0", "pointer-events-none");
+          btn.classList.remove("translate-y-0", "opacity-100");
+        }
+      }, { passive: true });
+    })();
+
+    setUILang(currentLang);
+  </script>
+</body>
+</html>
