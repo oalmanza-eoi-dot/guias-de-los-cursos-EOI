@@ -540,7 +540,7 @@
           { label: "A2", code: "A2", slug: "a2" },
           { label: "B1.1", code: "B1.1", slug: "b1-1" },
           { label: "B1.2", code: "B1.2", slug: "b1-2" },
-          { label: "B2.1", code: "B2.1", slug: "b2-1" },
+          { label: "B2.1", code: "B2.1", slug: "b2-1", inConstruction: true },
           { label: "B2.2", code: "B2.2", slug: "b2-2" }
         ]
       }
@@ -658,8 +658,8 @@
         groupsWord: (n) => n === 1 ? "1 grupo" : `${n} grupos`,
         openProgramHint: "Selecciona un nivel para abrir su programa de curso:",
         publishedTag: "Disponible",
-        inConstructionTag: "En construcció",
         inConstructionTag: "En construcción",
+
         colLevel: "Nivel",
         colSchedule: "Horario",
         colDates: "Fechas",
@@ -931,15 +931,28 @@
 
         const levelsHtml = matchingLevels
           .map((lvl) => {
+            if (lvl.inConstruction) {
+              return `
+                <span
+                  aria-disabled="true"
+                  title="${t.inConstructionTag}"
+                  class="flex cursor-not-allowed items-center justify-between rounded-lg border border-slate-200 bg-slate-100/80 px-3.5 py-2.5 text-sm font-bold text-slate-400 select-none"
+                >
+                  <span class="flex items-center">
+                    <span>${lvl.label}</span>
+                    <span class="ml-2 rounded-full border border-amber-300/80 bg-amber-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-amber-800">${t.inConstructionTag}</span>
+                  </span>
+                  <span class="text-xs font-semibold opacity-50">—</span>
+                </span>
+              `;
+            }
             const href = `./${lang.slug}/${lvl.slug}/`;
             const statusIndicator = lvl.published
               ? `<span class="ml-2 relative flex h-2.5 w-2.5 shrink-0" title="${t.publishedTag}" aria-label="${t.publishedTag}">
                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500 ring-1 ring-white/70"></span>
                  </span>`
-              : lvl.inConstruction
-                ? `<span class="ml-2 rounded-full border border-amber-300/80 bg-amber-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-amber-800">${t.inConstructionTag}</span>`
-                : "";
+              : "";
             return `
               <a
                 href="${href}"
