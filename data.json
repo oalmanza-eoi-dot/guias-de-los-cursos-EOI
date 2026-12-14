@@ -567,12 +567,14 @@
         {
           "label": "A1",
           "code": "A1",
-          "slug": "a1"
+          "slug": "a1",
+          "published": true
         },
         {
           "label": "A2",
           "code": "A2",
-          "slug": "a2"
+          "slug": "a2",
+          "published": true
         },
         {
           "label": "B1.1",
