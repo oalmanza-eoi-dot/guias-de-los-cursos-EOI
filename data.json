@@ -1,5 +1,12 @@
 {
-  "_auth": null,
+  "_auth": {
+    "owner": "oalmanza-eoi-dot",
+    "repo": "guias-de-los-cursos-EOI",
+    "branch": "main",
+    "salt": "7n0mfHdmJHg4U5io7rDKrw==",
+    "iv": "VLPyrcBg+BX2Bhf5",
+    "ciphertext": "yvUx6tkUXuVuhATKomCsj/8KSDWpecMRqrFHPi4jIDZm/eEPJ8PZtypAL12w5uAzV3Mf8gWKItFYarwkPDIryO9GXp4UH3lLQHtWQO+Nr3JUCiK4MDim3TQafwFuSEXYTc2nYvj4Vugie210gA=="
+  },
   "officialLanguages": [
     {
       "id": "DE",
