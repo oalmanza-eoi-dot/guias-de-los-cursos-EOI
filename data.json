@@ -577,12 +577,14 @@
         {
           "label": "B1.1",
           "code": "B1.1",
-          "slug": "b1-1"
+          "slug": "b1-1",
+          "published": true
         },
         {
           "label": "B1.2",
           "code": "B1.2",
-          "slug": "b1-2"
+          "slug": "b1-2",
+          "published": true
         },
         {
           "label": "B2.1",
