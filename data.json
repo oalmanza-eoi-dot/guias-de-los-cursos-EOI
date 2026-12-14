@@ -1,0 +1,903 @@
+{
+  "_auth": null,
+  "officialLanguages": [
+    {
+      "id": "DE",
+      "slug": "alemany",
+      "name": {
+        "es": "Alemán",
+        "ca": "Alemany"
+      },
+      "levels": [
+        {
+          "label": "A1",
+          "code": "A1",
+          "slug": "a1",
+          "inConstruction": true
+        },
+        {
+          "label": "A2",
+          "code": "A2",
+          "slug": "a2",
+          "inConstruction": true
+        },
+        {
+          "label": "B1",
+          "code": "B1",
+          "slug": "b1",
+          "inConstruction": true
+        },
+        {
+          "label": "B2.1",
+          "code": "B2.1",
+          "slug": "b2-1",
+          "inConstruction": true
+        },
+        {
+          "label": "B2.2",
+          "code": "B2.2",
+          "slug": "b2-2",
+          "inConstruction": true
+        },
+        {
+          "label": "C1",
+          "code": "C1",
+          "slug": "c1",
+          "inConstruction": true
+        }
+      ]
+    },
+    {
+      "id": "EN",
+      "slug": "angles",
+      "name": {
+        "es": "Inglés",
+        "ca": "Anglès"
+      },
+      "levels": [
+        {
+          "label": "A1",
+          "code": "A1",
+          "slug": "a1",
+          "published": true
+        },
+        {
+          "label": "A2",
+          "code": "A2",
+          "slug": "a2",
+          "published": true
+        },
+        {
+          "label": "B1",
+          "code": "B1",
+          "slug": "b1",
+          "published": true
+        },
+        {
+          "label": "B2.1",
+          "code": "B2.1",
+          "slug": "b2-1",
+          "published": true
+        },
+        {
+          "label": "B2.2",
+          "code": "B2.2",
+          "slug": "b2-2",
+          "published": true
+        },
+        {
+          "label": "C1",
+          "code": "C1",
+          "slug": "c1",
+          "published": true
+        },
+        {
+          "label": "C2.1",
+          "code": "C2.1",
+          "slug": "c2-1",
+          "published": true
+        },
+        {
+          "label": "C2.2",
+          "code": "C2.2",
+          "slug": "c2-2",
+          "published": true
+        }
+      ]
+    },
+    {
+      "id": "AR",
+      "slug": "arab",
+      "name": {
+        "es": "Árabe",
+        "ca": "Àrab"
+      },
+      "levels": [
+        {
+          "label": "A1",
+          "code": "A1",
+          "slug": "a1",
+          "published": true
+        },
+        {
+          "label": "A2",
+          "code": "A2",
+          "slug": "a2",
+          "published": true
+        },
+        {
+          "label": "B1.1",
+          "code": "B1.1",
+          "slug": "b1-1",
+          "published": true
+        },
+        {
+          "label": "B1.2",
+          "code": "B1.2",
+          "slug": "b1-2",
+          "published": true
+        },
+        {
+          "label": "B2.1",
+          "code": "B2.1",
+          "slug": "b2-1",
+          "published": true
+        },
+        {
+          "label": "B2.2",
+          "code": "B2.2",
+          "slug": "b2-2",
+          "published": true
+        }
+      ]
+    },
+    {
+      "id": "CA",
+      "slug": "catala",
+      "name": {
+        "es": "Catalán",
+        "ca": "Català"
+      },
+      "levels": [
+        {
+          "label": "A1",
+          "code": "A1",
+          "slug": "a1",
+          "published": true
+        },
+        {
+          "label": "A2",
+          "code": "A2",
+          "slug": "a2",
+          "published": true
+        },
+        {
+          "label": "B1",
+          "code": "B1",
+          "slug": "b1",
+          "published": true
+        },
+        {
+          "label": "B2",
+          "code": "B2",
+          "slug": "b2",
+          "published": true
+        },
+        {
+          "label": "C1",
+          "code": "C1",
+          "slug": "c1",
+          "published": true
+        },
+        {
+          "label": "C2",
+          "code": "C2",
+          "slug": "c2",
+          "published": true
+        }
+      ]
+    },
+    {
+      "id": "KO",
+      "slug": "corea",
+      "name": {
+        "es": "Coreano",
+        "ca": "Coreà"
+      },
+      "levels": [
+        {
+          "label": "A1",
+          "code": "A1",
+          "slug": "a1",
+          "published": true
+        },
+        {
+          "label": "A2",
+          "code": "A2",
+          "slug": "a2",
+          "published": true
+        },
+        {
+          "label": "B1.1",
+          "code": "B1.1",
+          "slug": "b1-1",
+          "published": true
+        },
+        {
+          "label": "B1.2",
+          "code": "B1.2",
+          "slug": "b1-2",
+          "published": true
+        }
+      ]
+    },
+    {
+      "id": "ES",
+      "slug": "espanyol",
+      "name": {
+        "es": "Español",
+        "ca": "Espanyol"
+      },
+      "levels": [
+        {
+          "label": "A1",
+          "code": "A1",
+          "slug": "a1",
+          "published": true
+        },
+        {
+          "label": "A2",
+          "code": "A2",
+          "slug": "a2",
+          "published": true
+        },
+        {
+          "label": "B1",
+          "code": "B1",
+          "slug": "b1",
+          "published": true
+        },
+        {
+          "label": "B2.1",
+          "code": "B2.1",
+          "slug": "b2-1",
+          "published": true
+        },
+        {
+          "label": "B2.2",
+          "code": "B2.2",
+          "slug": "b2-2",
+          "published": true
+        }
+      ]
+    },
+    {
+      "id": "EU",
+      "slug": "euscar",
+      "name": {
+        "es": "Euskera",
+        "ca": "Èuscar"
+      },
+      "levels": [
+        {
+          "label": "A1",
+          "code": "A1",
+          "slug": "a1",
+          "published": true
+        },
+        {
+          "label": "A2",
+          "code": "A2",
+          "slug": "a2",
+          "published": true
+        },
+        {
+          "label": "B1",
+          "code": "B1",
+          "slug": "b1",
+          "published": true
+        },
+        {
+          "label": "B2.1",
+          "code": "B2.1",
+          "slug": "b2-1",
+          "published": true
+        },
+        {
+          "label": "B2.2",
+          "code": "B2.2",
+          "slug": "b2-2",
+          "published": true
+        }
+      ]
+    },
+    {
+      "id": "FR",
+      "slug": "frances",
+      "name": {
+        "es": "Francés",
+        "ca": "Francès"
+      },
+      "levels": [
+        {
+          "label": "A1",
+          "code": "A1",
+          "slug": "a1",
+          "published": true
+        },
+        {
+          "label": "A2",
+          "code": "A2",
+          "slug": "a2",
+          "published": true
+        },
+        {
+          "label": "B1",
+          "code": "B1",
+          "slug": "b1",
+          "published": true
+        },
+        {
+          "label": "B2.1",
+          "code": "B2.1",
+          "slug": "b2-1",
+          "published": true
+        },
+        {
+          "label": "B2.2",
+          "code": "B2.2",
+          "slug": "b2-2",
+          "published": true
+        },
+        {
+          "label": "C1",
+          "code": "C1",
+          "slug": "c1",
+          "published": true
+        }
+      ]
+    },
+    {
+      "id": "EL",
+      "slug": "grec",
+      "name": {
+        "es": "Griego",
+        "ca": "Grec"
+      },
+      "levels": [
+        {
+          "label": "A1",
+          "code": "A1",
+          "slug": "a1"
+        },
+        {
+          "label": "A2",
+          "code": "A2",
+          "slug": "a2"
+        },
+        {
+          "label": "B1",
+          "code": "B1",
+          "slug": "b1"
+        },
+        {
+          "label": "B2.1",
+          "code": "B2.1",
+          "slug": "b2-1"
+        },
+        {
+          "label": "B2.2",
+          "code": "B2.2",
+          "slug": "b2-2"
+        }
+      ]
+    },
+    {
+      "id": "IT",
+      "slug": "italia",
+      "name": {
+        "es": "Italiano",
+        "ca": "Italià"
+      },
+      "levels": [
+        {
+          "label": "A1",
+          "code": "A1",
+          "slug": "a1"
+        },
+        {
+          "label": "A2",
+          "code": "A2",
+          "slug": "a2"
+        },
+        {
+          "label": "B1",
+          "code": "B1",
+          "slug": "b1"
+        },
+        {
+          "label": "B2.1",
+          "code": "B2.1",
+          "slug": "b2-1"
+        },
+        {
+          "label": "B2.2",
+          "code": "B2.2",
+          "slug": "b2-2"
+        },
+        {
+          "label": "C1",
+          "code": "C1",
+          "slug": "c1"
+        }
+      ]
+    },
+    {
+      "id": "JA",
+      "slug": "japones",
+      "name": {
+        "es": "Japonés",
+        "ca": "Japonès"
+      },
+      "levels": [
+        {
+          "label": "A1",
+          "code": "A1",
+          "slug": "a1"
+        },
+        {
+          "label": "A2",
+          "code": "A2",
+          "slug": "a2"
+        },
+        {
+          "label": "B1.1",
+          "code": "B1.1",
+          "slug": "b1-1"
+        },
+        {
+          "label": "B1.2",
+          "code": "B1.2",
+          "slug": "b1-2"
+        },
+        {
+          "label": "B2.1",
+          "code": "B2.1",
+          "slug": "b2-1"
+        },
+        {
+          "label": "B2.2",
+          "code": "B2.2",
+          "slug": "b2-2"
+        }
+      ]
+    },
+    {
+      "id": "NL",
+      "slug": "neerlandes",
+      "name": {
+        "es": "Neerlandés",
+        "ca": "Neerlandès"
+      },
+      "levels": [
+        {
+          "label": "A1",
+          "code": "A1",
+          "slug": "a1"
+        },
+        {
+          "label": "A2",
+          "code": "A2",
+          "slug": "a2"
+        },
+        {
+          "label": "B1",
+          "code": "B1",
+          "slug": "b1"
+        },
+        {
+          "label": "B2.1",
+          "code": "B2.1",
+          "slug": "b2-1"
+        },
+        {
+          "label": "B2.2",
+          "code": "B2.2",
+          "slug": "b2-2"
+        }
+      ]
+    },
+    {
+      "id": "PT",
+      "slug": "portugues",
+      "name": {
+        "es": "Portugués",
+        "ca": "Portuguès"
+      },
+      "levels": [
+        {
+          "label": "A1",
+          "code": "A1",
+          "slug": "a1"
+        },
+        {
+          "label": "A2",
+          "code": "A2",
+          "slug": "a2"
+        },
+        {
+          "label": "B1",
+          "code": "B1",
+          "slug": "b1"
+        },
+        {
+          "label": "B2.1",
+          "code": "B2.1",
+          "slug": "b2-1"
+        },
+        {
+          "label": "B2.2",
+          "code": "B2.2",
+          "slug": "b2-2"
+        }
+      ]
+    },
+    {
+      "id": "RU",
+      "slug": "rus",
+      "name": {
+        "es": "Ruso",
+        "ca": "Rus"
+      },
+      "levels": [
+        {
+          "label": "A1",
+          "code": "A1",
+          "slug": "a1"
+        },
+        {
+          "label": "A2",
+          "code": "A2",
+          "slug": "a2"
+        },
+        {
+          "label": "B1.1",
+          "code": "B1.1",
+          "slug": "b1-1"
+        },
+        {
+          "label": "B1.2",
+          "code": "B1.2",
+          "slug": "b1-2"
+        },
+        {
+          "label": "B2.1",
+          "code": "B2.1",
+          "slug": "b2-1"
+        },
+        {
+          "label": "B2.2",
+          "code": "B2.2",
+          "slug": "b2-2"
+        }
+      ]
+    },
+    {
+      "id": "ZH",
+      "slug": "xines",
+      "name": {
+        "es": "Chino",
+        "ca": "Xinès"
+      },
+      "levels": [
+        {
+          "label": "A1",
+          "code": "A1",
+          "slug": "a1"
+        },
+        {
+          "label": "A2",
+          "code": "A2",
+          "slug": "a2"
+        },
+        {
+          "label": "B1.1",
+          "code": "B1.1",
+          "slug": "b1-1"
+        },
+        {
+          "label": "B1.2",
+          "code": "B1.2",
+          "slug": "b1-2"
+        },
+        {
+          "label": "B2.1",
+          "code": "B2.1",
+          "slug": "b2-1",
+          "inConstruction": true
+        },
+        {
+          "label": "B2.2",
+          "code": "B2.2",
+          "slug": "b2-2"
+        }
+      ]
+    }
+  ],
+  "specificOffer": [
+    {
+      "id": "DA",
+      "name": {
+        "es": "Danés",
+        "ca": "Danès"
+      },
+      "groups": [
+        {
+          "level": "A1.1",
+          "schedule": "Dijous, 18.30 - 20.30 h",
+          "dates": "15/10/26 - 03/06/27",
+          "teacher": "Lea Beliaeva"
+        }
+      ]
+    },
+    {
+      "id": "ARY",
+      "name": {
+        "es": "Dariya",
+        "ca": "Dàrija"
+      },
+      "groups": [
+        {
+          "level": "1.1",
+          "schedule": "Divendres, 16.00 - 18.00 h",
+          "dates": "16/10/26 - 04/06/27",
+          "teacher": "Nadia Belkouch"
+        },
+        {
+          "level": "1.2",
+          "schedule": "",
+          "dates": "",
+          "teacher": ""
+        },
+        {
+          "level": "2.1",
+          "schedule": "Dijous, 18.30 - 20.30 h",
+          "dates": "15/10/26 - 03/06/27",
+          "teacher": "Nadia Belkouch"
+        },
+        {
+          "level": "3.1",
+          "schedule": "",
+          "dates": "",
+          "teacher": ""
+        }
+      ]
+    },
+    {
+      "id": "GL",
+      "name": {
+        "es": "Gallego",
+        "ca": "Gallec"
+      },
+      "groups": [
+        {
+          "level": "A1",
+          "schedule": "Dijous, 18.30 - 20.30 h",
+          "dates": "22/10/26 - 10/06/27",
+          "teacher": "Jaume Silvestre"
+        },
+        {
+          "level": "A2",
+          "schedule": "Dijous, 18.30 - 20.30 h",
+          "scheduleChange": true,
+          "dates": "22/10/26 - 10/06/27",
+          "datesChange": true,
+          "teacher": "Jaume Silvestre"
+        },
+        {
+          "level": "B1",
+          "schedule": "",
+          "dates": "",
+          "teacher": ""
+        }
+      ]
+    },
+    {
+      "id": "HE",
+      "name": {
+        "es": "Hebreo",
+        "ca": "Hebreu"
+      },
+      "groups": [
+        {
+          "level": "1.1",
+          "schedule": "Dimarts, 16.00 - 18.00 h",
+          "dates": "13/10/26 - 15/06/27",
+          "teacher": "Òscar Ayala"
+        },
+        {
+          "level": "1.2",
+          "schedule": "Dijous, 16.00 - 18.00 h",
+          "dates": "15/10/26 - 03/06/27",
+          "teacher": "Òscar Ayala"
+        },
+        {
+          "level": "2.1",
+          "schedule": "",
+          "dates": "",
+          "teacher": ""
+        },
+        {
+          "level": "3.1",
+          "schedule": "Dimarts, 18.30 - 20.30 h",
+          "dates": "13/10/26 - 15/06/27",
+          "teacher": "Òscar Ayala"
+        }
+      ]
+    },
+    {
+      "id": "LSC",
+      "name": {
+        "es": "Lengua de signos catalana",
+        "ca": "Llengua de signes catalana"
+      },
+      "groups": [
+        {
+          "level": "A1.1",
+          "schedule": "Dijous, 16.30 - 18.30 h",
+          "dates": "22/10/26 - 10/06/27",
+          "datesChange": true,
+          "teacher": "Santiago Frigola"
+        },
+        {
+          "level": "A1.2",
+          "schedule": "",
+          "dates": "",
+          "teacher": ""
+        },
+        {
+          "level": "A2.1",
+          "schedule": "Divendres, 16.00 - 18.00 h",
+          "dates": "23/10/26 - 11/06/27",
+          "datesChange": true,
+          "teacher": "Santiago Frigola"
+        },
+        {
+          "level": "B1.2",
+          "schedule": "Dimecres, 18.30 - 20.30 h",
+          "scheduleChange": true,
+          "dates": "21/10/26 - 09/06/27",
+          "datesChange": true,
+          "teacher": "Santiago Frigola"
+        }
+      ]
+    },
+    {
+      "id": "FA",
+      "name": {
+        "es": "Persa",
+        "ca": "Persa"
+      },
+      "groups": [
+        {
+          "level": "1.1",
+          "schedule": "Divendres, 18.00 - 20.00 h",
+          "dates": "16/10/26 - 04/06/27",
+          "teacher": "Najibullah Afghan"
+        }
+      ]
+    },
+    {
+      "id": "PL",
+      "name": {
+        "es": "Polaco",
+        "ca": "Polonès"
+      },
+      "groups": [
+        {
+          "level": "A1.1",
+          "schedule": "Divendres, 18.00 - 20.00 h",
+          "dates": "16/10/26 - 04/06/27",
+          "teacher": "Agnieszka Wozniak"
+        },
+        {
+          "level": "A1.2",
+          "schedule": "Dijous, 18.30 - 20.30 h",
+          "dates": "15/10/26 - 03/06/27",
+          "teacher": "Paula Arnas"
+        },
+        {
+          "level": "A2.1",
+          "schedule": "Divendres, 18.00 - 20.00 h",
+          "scheduleChange": true,
+          "dates": "16/10/26 - 04/06/27",
+          "datesChange": true,
+          "teacher": "Filip Ramesh Mitra"
+        },
+        {
+          "level": "A2.2",
+          "schedule": "Dijous, 18.30 - 20.30 h",
+          "scheduleChange": true,
+          "dates": "15/10/26 - 03/06/27",
+          "datesChange": true,
+          "teacher": "Agnieszka Wozniak"
+        }
+      ]
+    },
+    {
+      "id": "QU",
+      "name": {
+        "es": "Quechua",
+        "ca": "Quítxua"
+      },
+      "groups": [
+        {
+          "level": "1.1",
+          "schedule": "",
+          "dates": "",
+          "teacher": ""
+        }
+      ]
+    },
+    {
+      "id": "SV",
+      "name": {
+        "es": "Sueco",
+        "ca": "Suec"
+      },
+      "groups": [
+        {
+          "level": "A1.1",
+          "schedule": "Dijous, 16.15 - 18.15 h",
+          "dates": "15/10/26 - 03/06/27",
+          "teacher": "Linnea Rutström"
+        },
+        {
+          "level": "B1.1",
+          "schedule": "Dijous, 18.30 - 20.30 h",
+          "dates": "15/10/26 - 03/06/27",
+          "teacher": "Linnea Rutström"
+        }
+      ]
+    },
+    {
+      "id": "TR",
+      "name": {
+        "es": "Turco",
+        "ca": "Turc"
+      },
+      "groups": [
+        {
+          "level": "1.1",
+          "schedule": "Dijous, 16.15 - 18.15 h",
+          "dates": "15/10/26 - 03/06/27",
+          "teacher": "Tarkan Fenercioglu"
+        },
+        {
+          "level": "1.2",
+          "schedule": "Dilluns, 18.30 - 20.30 h",
+          "dates": "19/10/26 - 28/06/27",
+          "teacher": "Tarkan Fenercioglu"
+        },
+        {
+          "level": "2.1",
+          "schedule": "Dilluns, 16.15 - 18.15 h",
+          "dates": "19/10/26 - 28/06/27",
+          "teacher": "Tarkan Fenercioglu"
+        },
+        {
+          "level": "3.1",
+          "schedule": "Divendres, 18.00 - 20.00 h",
+          "dates": "16/10/26 - 04/06/27",
+          "teacher": "Tarkan Fenercioglu"
+        },
+        {
+          "level": "3.2",
+          "schedule": "Divendres, 16.00 - 18.00 h",
+          "dates": "16/10/26 - 04/06/27",
+          "teacher": "Tarkan Fenercioglu"
+        }
+      ]
+    }
+  ]
+}

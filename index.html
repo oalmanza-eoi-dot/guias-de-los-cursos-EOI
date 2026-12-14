@@ -37,7 +37,7 @@
       transform: rotate(180deg);
     }
 
-    /* Acordeón fluido basado en CSS Grid (sin cortes bruscos) */
+    /* Acordeón fluido basado en CSS Grid */
     .accordion-collapse {
       display: grid;
       grid-template-rows: 0fr;
@@ -59,7 +59,6 @@
       overflow: hidden;
     }
 
-    /* Animación de entrada inicial y cascada suave al abrir bloques */
     @keyframes fadeSlideUp {
       from {
         opacity: 0;
@@ -85,7 +84,6 @@
       animation: fadeSlideUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    /* Micro-interacción sutil en botones de nivel */
     .level-pill {
       transition:
         transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
@@ -99,14 +97,6 @@
     }
     .level-pill:active {
       transform: scale(0.98);
-    }
-
-    mark.search-hl {
-      background-color: #F6DCE4;
-      color: #6D0B2A;
-      padding: 0 3px;
-      border-radius: 4px;
-      font-weight: 600;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -180,10 +170,10 @@
         </div>
       </div>
 
-      <!-- Barra de búsqueda con lupa (texto plano o ID de idioma) -->
+      <!-- Barra de búsqueda con lupa -->
       <div class="mt-6 border-t border-slate-200/80 pt-5">
         <label for="search-input" id="search-label" class="block text-xs font-bold uppercase tracking-wider eoi-text-primary mb-2">
-          Buscar por idioma, nivel, docente o ID de idioma (ej. ES, EN, DE, B2.2, LSC, Nadia...)
+          Cerca per idioma, nivell, docent o ID d'idioma (ex. ES, EN, DE, B2.2, LSC, Nadia...)
         </label>
         <div class="relative flex items-center">
           <span class="pointer-events-none absolute left-4 eoi-text-primary" aria-hidden="true">
@@ -195,7 +185,7 @@
             id="search-input"
             type="text"
             autocomplete="off"
-            placeholder="Escribe un idioma, código ID (DE, EN, ES, AR, JA...) o nivel..."
+            placeholder="Escriu un idioma, codi ID (DE, EN, ES, AR, JA...) o nivell..."
             oninput="handleSearch(this.value)"
             class="w-full rounded-xl border-2 eoi-border-soft bg-white py-3 pl-12 pr-24 text-sm font-medium text-slate-800 placeholder-slate-400 transition-all duration-200 focus:border-[#B51748] focus:outline-none focus:ring-2 focus:ring-[#B51748]/20"
           />
@@ -205,24 +195,24 @@
             onclick="clearSearch()"
             class="hidden absolute right-3 rounded-lg bg-[#F5E1E7] px-2.5 py-1 text-xs font-bold text-[#8F1138] transition hover:bg-[#ECCCD6] active:scale-95"
           >
-            Limpiar
+            Neteja
           </button>
         </div>
 
         <!-- Estado de búsqueda / estado inicial -->
         <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-          <span id="search-status">Secciones contraídas por defecto. Haz clic en un bloque para desplegarlo o usa el buscador.</span>
-          <span class="font-semibold text-[#8F1138]">Curso 2026-27</span>
+          <span id="search-status">Seccions contretes per defecte. Fes clic en un bloc per desplegar-lo o fes servir el cercador.</span>
+          <span class="font-semibold text-[#8F1138]">Curs 2026-27</span>
         </div>
       </div>
     </header>
 
     <!-- Mensaje cuando no hay resultados -->
     <div id="no-results" class="hidden card-stagger mt-6 rounded-2xl border eoi-border-soft bg-white p-8 text-center shadow-sm">
-      <p id="no-results-title" class="text-base font-bold eoi-text-deep">No se han encontrado coincidencias</p>
-      <p id="no-results-desc" class="mt-1 text-sm text-slate-600">Prueba con otro nombre de idioma, nivel (ej. A1, B2.2) o código ID (ej. EN, FR, TR).</p>
+      <p id="no-results-title" class="text-base font-bold eoi-text-deep">No s'han trobat coincidències</p>
+      <p id="no-results-desc" class="mt-1 text-sm text-slate-600">Prova amb un altre nom d'idioma, nivell (ex. A1, B2.2) o codi ID (ex. EN, FR, TR).</p>
       <button type="button" onclick="clearSearch()" id="no-results-btn" class="mt-4 rounded-xl eoi-bg-primary px-4 py-2 text-xs font-bold text-white transition active:scale-95">
-        Mostrar todo
+        Mostra-ho tot
       </button>
     </div>
 
@@ -244,14 +234,14 @@
           <div>
             <div class="flex flex-wrap items-center gap-2.5">
               <h2 id="idiomas-heading" class="text-xl font-extrabold tracking-tight eoi-text-deep sm:text-2xl">
-                Idiomas
+                Idiomes
               </h2>
               <span id="idiomas-badge" class="rounded-full eoi-bg-soft border eoi-border-soft px-3 py-0.5 text-xs font-bold eoi-text-primary">
-                15 idiomas
+                15 idiomes
               </span>
             </div>
             <p id="idiomas-sub" class="mt-0.5 text-xs text-slate-500 sm:text-sm">
-              Despliega para ver todos los idiomas oficiales y acceder al programa de cada nivel.
+              Desplega per veure tots els idiomes oficials i accedir al programa de cada nivell.
             </p>
           </div>
         </div>
@@ -263,13 +253,10 @@
         </span>
       </button>
 
-      <!-- Contenedor desplegable animado de los 15 idiomas -->
       <div id="body-idiomas" class="accordion-collapse giant-collapse">
         <div class="accordion-inner">
           <div class="border-t border-slate-200/80 bg-[#F9F6F7] p-4 sm:p-6">
-            <div id="idiomas-grid" class="grid grid-cols-1 items-start gap-3 md:grid-cols-2">
-              <!-- Renderizado dinámico por JS -->
-            </div>
+            <div id="idiomas-grid" class="grid grid-cols-1 items-start gap-3 md:grid-cols-2"></div>
           </div>
         </div>
       </div>
@@ -296,11 +283,11 @@
                 Oferta específica
               </h2>
               <span id="oferta-badge" class="rounded-full eoi-bg-soft border eoi-border-soft px-3 py-0.5 text-xs font-bold eoi-text-primary">
-                10 idiomas
+                10 idiomes
               </span>
             </div>
             <p id="oferta-sub" class="mt-0.5 text-xs text-slate-500 sm:text-sm">
-              Cursos de oferta específica con niveles, horarios, fechas y profesorado asignado (2026-27).
+              Cursos d'oferta específica amb nivells, horaris, dates i professorat assignat (2026-27).
             </p>
           </div>
         </div>
@@ -312,16 +299,13 @@
         </span>
       </button>
 
-      <!-- Contenedor desplegable animado de Oferta específica -->
       <div id="body-oferta" class="accordion-collapse giant-collapse">
         <div class="accordion-inner">
           <div class="border-t border-slate-200/80 bg-[#F9F6F7] p-4 sm:p-6">
             <div id="oferta-note" class="mb-4 rounded-xl border eoi-border-soft bg-white px-4 py-3 text-xs leading-relaxed text-slate-600 sm:text-sm">
-              Estos idiomas forman parte de la <strong>Oferta específica</strong> y no disponen de un programa de curso curricular independiente; aquí puedes consultar sus grupos, horarios, fechas y profesorado.
+              Aquests idiomes formen part de l'<strong>Oferta específica</strong> i no disposen d'un programa de curs curricular independent; aquí pots consultar els seus grups, horaris, dates i professorat.
             </div>
-            <div id="oferta-list" class="space-y-3">
-              <!-- Renderizado dinámico por JS -->
-            </div>
+            <div id="oferta-list" class="space-y-3"></div>
           </div>
         </div>
       </div>
@@ -329,14 +313,25 @@
 
   </div>
 
-  <!-- Pie institucional -->
+  <!-- Pie institucional con acceso discreto de administración -->
   <footer class="mx-auto w-full max-w-5xl px-4 pb-8 pt-2 sm:px-6 lg:px-8">
     <div class="rounded-2xl border eoi-border-soft bg-white px-5 py-4 text-center text-xs text-slate-600 shadow-xs">
       <p class="font-bold eoi-text-deep">Escola Oficial d'Idiomes · EOI Barcelona Drassanes</p>
       <p class="mt-1">
-        Av. Drassanes, 14 · 08001 Barcelona · Tel. 93 324 93 30 · Fax 93 324 93 51 ·
+        Av. Drassanes, 14 · 08001 Barcelona · Tel. 93 324 93 30 · Fax. 93 324 93 51 ·
         <a href="https://www.eoibd.cat" target="_blank" rel="noopener noreferrer" class="font-semibold eoi-text-primary underline decoration-[#D49AA9] underline-offset-2 hover:opacity-80">www.eoibd.cat</a>
       </p>
+      <div class="mt-3 border-t border-slate-100 pt-2.5 flex items-center justify-center">
+        <button
+          type="button"
+          id="admin-trigger-btn"
+          onclick="openAdminModal()"
+          class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[11px] font-semibold text-slate-500 transition hover:border-[#B51748] hover:bg-[#FBF3F6] hover:text-[#8F1138]"
+        >
+          <span id="admin-trigger-icon">🔒</span>
+          <span id="admin-trigger-text">Gestió</span>
+        </button>
+      </div>
     </div>
   </footer>
 
@@ -346,297 +341,54 @@
     type="button"
     aria-label="Volver arriba"
     onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
-    class="fixed bottom-5 right-5 z-50 translate-y-4 opacity-0 pointer-events-none flex items-center gap-1.5 rounded-full eoi-bg-primary px-4 py-2.5 text-sm font-bold text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#B51748]/40"
+    class="fixed bottom-5 right-5 z-40 translate-y-4 opacity-0 pointer-events-none flex items-center gap-1.5 rounded-full eoi-bg-primary px-4 py-2.5 text-sm font-bold text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#B51748]/40"
   >
     <span>↑</span>
     <span id="btn-top-text">Amunt</span>
   </button>
 
-  <script>
-    const OFFICIAL_LANGUAGES = [
-      {
-        id: "DE",
-        slug: "alemany",
-        name: { es: "Alemán", ca: "Alemany" },
-        levels: [
-          { label: "A1", code: "A1", slug: "a1", inConstruction: true },
-          { label: "A2", code: "A2", slug: "a2", inConstruction: true },
-          { label: "B1", code: "B1", slug: "b1", inConstruction: true },
-          { label: "B2.1", code: "B2.1", slug: "b2-1", inConstruction: true },
-          { label: "B2.2", code: "B2.2", slug: "b2-2", inConstruction: true },
-          { label: "C1", code: "C1", slug: "c1", inConstruction: true }
-        ]
-      },
-      {
-        id: "EN",
-        slug: "angles",
-        name: { es: "Inglés", ca: "Anglès" },
-        levels: [
-          { label: "A1", code: "A1", slug: "a1", published: true },
-          { label: "A2", code: "A2", slug: "a2", published: true },
-          { label: "B1", code: "B1", slug: "b1", published: true },
-          { label: "B2.1", code: "B2.1", slug: "b2-1", published: true },
-          { label: "B2.2", code: "B2.2", slug: "b2-2", published: true },
-          { label: "C1", code: "C1", slug: "c1", published: true },
-          { label: "C2.1", code: "C2.1", slug: "c2-1", published: true },
-          { label: "C2.2", code: "C2.2", slug: "c2-2", published: true }
-        ]
-      },
-      {
-        id: "AR",
-        slug: "arab",
-        name: { es: "Árabe", ca: "Àrab" },
-        levels: [
-          { label: "A1", code: "A1", slug: "a1", published: true },
-          { label: "A2", code: "A2", slug: "a2", published: true },
-          { label: "B1.1", code: "B1.1", slug: "b1-1", published: true },
-          { label: "B1.2", code: "B1.2", slug: "b1-2", published: true },
-          { label: "B2.1", code: "B2.1", slug: "b2-1", published: true },
-          { label: "B2.2", code: "B2.2", slug: "b2-2", published: true }
-        ]
-      },
-      {
-        id: "CA",
-        slug: "catala",
-        name: { es: "Catalán", ca: "Català" },
-        levels: [
-          { label: "A1", code: "A1", slug: "a1", published: true },
-          { label: "A2", code: "A2", slug: "a2", published: true },
-          { label: "B1", code: "B1", slug: "b1", published: true },
-          { label: "B2", code: "B2", slug: "b2", published: true },
-          { label: "C1", code: "C1", slug: "c1", published: true },
-          { label: "C2", code: "C2", slug: "c2", published: true }
-        ]
-      },
-      {
-        id: "KO",
-        slug: "corea",
-        name: { es: "Coreano", ca: "Coreà" },
-        levels: [
-          { label: "A1", code: "A1", slug: "a1", published: true },
-          { label: "A2", code: "A2", slug: "a2", published: true },
-          { label: "B1.1", code: "B1.1", slug: "b1-1", published: true },
-          { label: "B1.2", code: "B1.2", slug: "b1-2", published: true }
-        ]
-      },
-      {
-        id: "ES",
-        slug: "espanyol",
-        name: { es: "Español", ca: "Espanyol" },
-        levels: [
-          { label: "A1", code: "A1", slug: "a1", published: true },
-          { label: "A2", code: "A2", slug: "a2", published: true },
-          { label: "B1", code: "B1", slug: "b1", published: true },
-          { label: "B2.1", code: "B2.1", slug: "b2-1", published: true },
-          { label: "B2.2", code: "B2.2", slug: "b2-2", published: true }
-        ]
-      },
-      {
-        id: "EU",
-        slug: "euscar",
-        name: { es: "Euskera", ca: "Èuscar" },
-        levels: [
-          { label: "A1", code: "A1", slug: "a1", published: true },
-          { label: "A2", code: "A2", slug: "a2", published: true },
-          { label: "B1", code: "B1", slug: "b1", published: true },
-          { label: "B2.1", code: "B2.1", slug: "b2-1", published: true },
-          { label: "B2.2", code: "B2.2", slug: "b2-2", published: true }
-        ]
-      },
-      {
-        id: "FR",
-        slug: "frances",
-        name: { es: "Francés", ca: "Francès" },
-        levels: [
-          { label: "A1", code: "A1", slug: "a1", published: true },
-          { label: "A2", code: "A2", slug: "a2", published: true },
-          { label: "B1", code: "B1", slug: "b1", published: true },
-          { label: "B2.1", code: "B2.1", slug: "b2-1", published: true },
-          { label: "B2.2", code: "B2.2", slug: "b2-2", published: true },
-          { label: "C1", code: "C1", slug: "c1", published: true }
-        ]
-      },
-      {
-        id: "GR",
-        slug: "grec",
-        name: { es: "Griego", ca: "Grec" },
-        levels: [
-          { label: "A1", code: "A1", slug: "a1", published: true },
-          { label: "A2", code: "A2", slug: "a2", published: true },
-          { label: "B1", code: "B1", slug: "b1", published: true },
-          { label: "B2.1", code: "B2.1", slug: "b2-1", published: true },
-          { label: "B2.2", code: "B2.2", slug: "b2-2", published: true }
-        ]
-      },
-      {
-        id: "IT",
-        slug: "italia",
-        name: { es: "Italiano", ca: "Italià" },
-        levels: [
-          { label: "A1", code: "A1", slug: "a1", published: true },
-          { label: "A2", code: "A2", slug: "a2", published: true },
-          { label: "B1", code: "B1", slug: "b1", published: true },
-          { label: "B2.1", code: "B2.1", slug: "b2-1", published: true },
-          { label: "B2.2", code: "B2.2", slug: "b2-2", published: true },
-          { label: "C1", code: "C1", slug: "c1", published: true }
-        ]
-      },
-      {
-        id: "JA",
-        slug: "japones",
-        name: { es: "Japonés", ca: "Japonès" },
-        levels: [
-          { label: "A1", code: "A1", slug: "a1", published: true },
-          { label: "A2", code: "A2", slug: "a2", published: true },
-          { label: "B1.1", code: "B1.1", slug: "b1-1", published: true },
-          { label: "B1.2", code: "B1.2", slug: "b1-2", published: true },
-          { label: "B2.1", code: "B2.1", slug: "b2-1", published: true },
-          { label: "B2.2", code: "B2.2", slug: "b2-2", published: true }
-        ]
-      },
-      {
-        id: "NL",
-        slug: "neerlandes",
-        name: { es: "Neerlandés", ca: "Neerlandès" },
-        levels: [
-          { label: "A1", code: "A1", slug: "a1", published: true },
-          { label: "A2", code: "A2", slug: "a2", published: true },
-          { label: "B1", code: "B1", slug: "b1", published: true },
-          { label: "B2.1", code: "B2.1", slug: "b2-1", published: true },
-          { label: "B2.2", code: "B2.2", slug: "b2-2", published: true }
-        ]
-      },
-      {
-        id: "PT",
-        slug: "portugues",
-        name: { es: "Portugués", ca: "Portuguès" },
-        levels: [
-          { label: "A1", code: "A1", slug: "a1", published: true },
-          { label: "A2", code: "A2", slug: "a2", published: true },
-          { label: "B1", code: "B1", slug: "b1", published: true },
-          { label: "B2.1", code: "B2.1", slug: "b2-1", published: true },
-          { label: "B2.2", code: "B2.2", slug: "b2-2", published: true }
-        ]
-      },
-      {
-        id: "RU",
-        slug: "rus",
-        name: { es: "Ruso", ca: "Rus" },
-        levels: [
-          { label: "A1", code: "A1", slug: "a1", published: true },
-          { label: "A2", code: "A2", slug: "a2", published: true },
-          { label: "B1.1", code: "B1.1", slug: "b1-1", published: true },
-          { label: "B1.2", code: "B1.2", slug: "b1-2", published: true },
-          { label: "B2.1", code: "B2.1", slug: "b2-1", published: true },
-          { label: "B2.2", code: "B2.2", slug: "b2-2", published: true }
-        ]
-      },
-      {
-        id: "ZH",
-        slug: "xines",
-        name: { es: "Chino", ca: "Xinès" },
-        levels: [
-          { label: "A1", code: "A1", slug: "a1", published: true },
-          { label: "A2", code: "A2", slug: "a2", published: true },
-          { label: "B1.1", code: "B1.1", slug: "b1-1", published: true },
-          { label: "B1.2", code: "B1.2", slug: "b1-2", published: true },
-          { label: "B2.1", code: "B2.1", slug: "b2-1", inConstruction: true },
-          { label: "B2.2", code: "B2.2", slug: "b2-2", published: true }
-        ]
-      }
-    ];
+  <!-- MODAL DE ADMINISTRACIÓN (Setup inicial / Login / Editor Visual) -->
+  <div
+    id="admin-modal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-3 backdrop-blur-xs sm:p-5"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border eoi-border-soft bg-white shadow-2xl">
+      <!-- Cabecera del Modal -->
+      <div class="flex items-center justify-between border-b border-slate-200 bg-[#FBF3F6] px-5 py-4 sm:px-6">
+        <div class="flex items-center gap-2.5">
+          <span class="flex h-9 w-9 items-center justify-center rounded-xl eoi-bg-primary text-sm font-bold text-white">⚙</span>
+          <div>
+            <h2 id="modal-title" class="text-base font-extrabold eoi-text-deep sm:text-lg">Panell de gestió</h2>
+            <p id="modal-subtitle" class="text-xs text-slate-500">Edició de professorat, horaris i estats dels cursos</p>
+          </div>
+        </div>
+        <button
+          type="button"
+          onclick="closeAdminModal()"
+          class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-600 transition hover:bg-slate-100"
+        >
+          ✕
+        </button>
+      </div>
 
-    const SPECIFIC_OFFER = [
-      {
-        id: "DA",
-        name: { es: "Danés", ca: "Danès" },
-        groups: [
-          { level: "A1.1", schedule: "Dijous, 18.30 - 20.30 h", dates: "15/10/26 - 03/06/27", teacher: "Lea Beliaeva" }
-        ]
-      },
-      {
-        id: "ARY",
-        name: { es: "Dariya", ca: "Dàrija" },
-        groups: [
-          { level: "1.1", schedule: "Divendres, 16.00 - 18.00 h", dates: "16/10/26 - 04/06/27", teacher: "Nadia Belkouch" },
-          { level: "1.2", schedule: "", dates: "", teacher: "" },
-          { level: "2.1", schedule: "Dijous, 18.30 - 20.30 h", dates: "15/10/26 - 03/06/27", teacher: "Nadia Belkouch" },
-          { level: "3.1", schedule: "", dates: "", teacher: "" }
-        ]
-      },
-      {
-        id: "GL",
-        name: { es: "Gallego", ca: "Gallec" },
-        groups: [
-          { level: "A1", schedule: "Dijous, 18.30 - 20.30 h", dates: "22/10/26 - 10/06/27", teacher: "Jaume Silvestre" },
-          { level: "A2", schedule: "Dijous, 18.30 - 20.30 h", scheduleChange: true, dates: "22/10/26 - 10/06/27", datesChange: true, teacher: "Jaume Silvestre" },
-          { level: "B1", schedule: "", dates: "", teacher: "" }
-        ]
-      },
-      {
-        id: "HE",
-        name: { es: "Hebreo", ca: "Hebreu" },
-        groups: [
-          { level: "1.1", schedule: "Dimarts, 16.00 - 18.00 h", dates: "13/10/26 - 15/06/27", teacher: "Òscar Ayala" },
-          { level: "1.2", schedule: "Dijous, 16.00 - 18.00 h", dates: "15/10/26 - 03/06/27", teacher: "Òscar Ayala" },
-          { level: "2.1", schedule: "", dates: "", teacher: "" },
-          { level: "3.1", schedule: "Dimarts, 18.30 - 20.30 h", dates: "13/10/26 - 15/06/27", teacher: "Òscar Ayala" }
-        ]
-      },
-      {
-        id: "LSC",
-        name: { es: "Lengua de signos catalana", ca: "Llengua de signes catalana" },
-        groups: [
-          { level: "A1.1", schedule: "Dijous, 16.30 - 18.30 h", dates: "22/10/26 - 10/06/27", datesChange: true, teacher: "Santiago Frigola" },
-          { level: "A1.2", schedule: "", dates: "", teacher: "" },
-          { level: "A2.1", schedule: "Divendres, 16.00 - 18.00 h", dates: "23/10/26 - 11/06/27", datesChange: true, teacher: "Santiago Frigola" },
-          { level: "B1.2", schedule: "Dimecres, 18.30 - 20.30 h", scheduleChange: true, dates: "21/10/26 - 09/06/27", datesChange: true, teacher: "Santiago Frigola" }
-        ]
-      },
-      {
-        id: "FA",
-        name: { es: "Persa", ca: "Persa" },
-        groups: [
-          { level: "1.1", schedule: "Divendres, 18.00 - 20.00 h", dates: "16/10/26 - 04/06/27", teacher: "Najibullah Afghan" }
-        ]
-      },
-      {
-        id: "PL",
-        name: { es: "Polaco", ca: "Polonès" },
-        groups: [
-          { level: "A1.1", schedule: "Divendres, 18.00 - 20.00 h", dates: "16/10/26 - 04/06/27", teacher: "Agnieszka Wozniak" },
-          { level: "A1.2", schedule: "Dijous, 18.30 - 20.30 h", dates: "15/10/26 - 03/06/27", teacher: "Paula Arnas" },
-          { level: "A2.1", schedule: "Divendres, 18.00 - 20.00 h", scheduleChange: true, dates: "16/10/26 - 04/06/27", datesChange: true, teacher: "Filip Ramesh Mitra" },
-          { level: "A2.2", schedule: "Dijous, 18.30 - 20.30 h", scheduleChange: true, dates: "15/10/26 - 03/06/27", datesChange: true, teacher: "Agnieszka Wozniak" }
-        ]
-      },
-      {
-        id: "QU",
-        name: { es: "Quechua", ca: "Quítxua" },
-        groups: [
-          { level: "1.1", schedule: "", dates: "", teacher: "" }
-        ]
-      },
-      {
-        id: "SV",
-        name: { es: "Sueco", ca: "Suec" },
-        groups: [
-          { level: "A1.1", schedule: "Dijous, 16.15 - 18.15 h", dates: "15/10/26 - 03/06/27", teacher: "Linnea Rutström" },
-          { level: "B1.1", schedule: "Dijous, 18.30 - 20.30 h", dates: "15/10/26 - 03/06/27", teacher: "Linnea Rutström" }
-        ]
-      },
-      {
-        id: "TR",
-        name: { es: "Turco", ca: "Turc" },
-        groups: [
-          { level: "1.1", schedule: "Dijous, 16.15 - 18.15 h", dates: "15/10/26 - 03/06/27", teacher: "Tarkan Fenercioglu" },
-          { level: "1.2", schedule: "Dilluns, 18.30 - 20.30 h", dates: "19/10/26 - 28/06/27", teacher: "Tarkan Fenercioglu" },
-          { level: "2.1", schedule: "Dilluns, 16.15 - 18.15 h", dates: "19/10/26 - 28/06/27", teacher: "Tarkan Fenercioglu" },
-          { level: "3.1", schedule: "Divendres, 18.00 - 20.00 h", dates: "16/10/26 - 04/06/27", teacher: "Tarkan Fenercioglu" },
-          { level: "3.2", schedule: "Divendres, 16.00 - 18.00 h", dates: "16/10/26 - 04/06/27", teacher: "Tarkan Fenercioglu" }
-        ]
-      }
-    ];
+      <!-- Cuerpo dinámico del Modal -->
+      <div id="admin-modal-body" class="flex-1 overflow-y-auto p-5 sm:p-6"></div>
+
+      <!-- Pie dinámico del Modal -->
+      <div id="admin-modal-footer" class="hidden border-t border-slate-200 bg-slate-50 px-5 py-3.5 sm:px-6"></div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_DATA = {"officialLanguages": [{"id": "DE", "slug": "alemany", "name": {"es": "Alemán", "ca": "Alemany"}, "levels": [{"label": "A1", "code": "A1", "slug": "a1", "inConstruction": true}, {"label": "A2", "code": "A2", "slug": "a2", "inConstruction": true}, {"label": "B1", "code": "B1", "slug": "b1", "inConstruction": true}, {"label": "B2.1", "code": "B2.1", "slug": "b2-1", "inConstruction": true}, {"label": "B2.2", "code": "B2.2", "slug": "b2-2", "inConstruction": true}, {"label": "C1", "code": "C1", "slug": "c1", "inConstruction": true}]}, {"id": "EN", "slug": "angles", "name": {"es": "Inglés", "ca": "Anglès"}, "levels": [{"label": "A1", "code": "A1", "slug": "a1", "published": true}, {"label": "A2", "code": "A2", "slug": "a2", "published": true}, {"label": "B1", "code": "B1", "slug": "b1", "published": true}, {"label": "B2.1", "code": "B2.1", "slug": "b2-1", "published": true}, {"label": "B2.2", "code": "B2.2", "slug": "b2-2", "published": true}, {"label": "C1", "code": "C1", "slug": "c1", "published": true}, {"label": "C2.1", "code": "C2.1", "slug": "c2-1", "published": true}, {"label": "C2.2", "code": "C2.2", "slug": "c2-2", "published": true}]}, {"id": "AR", "slug": "arab", "name": {"es": "Árabe", "ca": "Àrab"}, "levels": [{"label": "A1", "code": "A1", "slug": "a1", "published": true}, {"label": "A2", "code": "A2", "slug": "a2", "published": true}, {"label": "B1.1", "code": "B1.1", "slug": "b1-1", "published": true}, {"label": "B1.2", "code": "B1.2", "slug": "b1-2", "published": true}, {"label": "B2.1", "code": "B2.1", "slug": "b2-1", "published": true}, {"label": "B2.2", "code": "B2.2", "slug": "b2-2", "published": true}]}, {"id": "CA", "slug": "catala", "name": {"es": "Catalán", "ca": "Català"}, "levels": [{"label": "A1", "code": "A1", "slug": "a1", "published": true}, {"label": "A2", "code": "A2", "slug": "a2", "published": true}, {"label": "B1", "code": "B1", "slug": "b1", "published": true}, {"label": "B2", "code": "B2", "slug": "b2", "published": true}, {"label": "C1", "code": "C1", "slug": "c1", "published": true}, {"label": "C2", "code": "C2", "slug": "c2", "published": true}]}, {"id": "KO", "slug": "corea", "name": {"es": "Coreano", "ca": "Coreà"}, "levels": [{"label": "A1", "code": "A1", "slug": "a1", "published": true}, {"label": "A2", "code": "A2", "slug": "a2", "published": true}, {"label": "B1.1", "code": "B1.1", "slug": "b1-1", "published": true}, {"label": "B1.2", "code": "B1.2", "slug": "b1-2", "published": true}]}, {"id": "ES", "slug": "espanyol", "name": {"es": "Español", "ca": "Espanyol"}, "levels": [{"label": "A1", "code": "A1", "slug": "a1", "published": true}, {"label": "A2", "code": "A2", "slug": "a2", "published": true}, {"label": "B1", "code": "B1", "slug": "b1", "published": true}, {"label": "B2.1", "code": "B2.1", "slug": "b2-1", "published": true}, {"label": "B2.2", "code": "B2.2", "slug": "b2-2", "published": true}]}, {"id": "EU", "slug": "euscar", "name": {"es": "Euskera", "ca": "Èuscar"}, "levels": [{"label": "A1", "code": "A1", "slug": "a1", "published": true}, {"label": "A2", "code": "A2", "slug": "a2", "published": true}, {"label": "B1", "code": "B1", "slug": "b1", "published": true}, {"label": "B2.1", "code": "B2.1", "slug": "b2-1", "published": true}, {"label": "B2.2", "code": "B2.2", "slug": "b2-2", "published": true}]}, {"id": "FR", "slug": "frances", "name": {"es": "Francés", "ca": "Francès"}, "levels": [{"label": "A1", "code": "A1", "slug": "a1", "published": true}, {"label": "A2", "code": "A2", "slug": "a2", "published": true}, {"label": "B1", "code": "B1", "slug": "b1", "published": true}, {"label": "B2.1", "code": "B2.1", "slug": "b2-1", "published": true}, {"label": "B2.2", "code": "B2.2", "slug": "b2-2", "published": true}, {"label": "C1", "code": "C1", "slug": "c1", "published": true}]}, {"id": "EL", "slug": "grec", "name": {"es": "Griego", "ca": "Grec"}, "levels": [{"label": "A1", "code": "A1", "slug": "a1"}, {"label": "A2", "code": "A2", "slug": "a2"}, {"label": "B1", "code": "B1", "slug": "b1"}, {"label": "B2.1", "code": "B2.1", "slug": "b2-1"}, {"label": "B2.2", "code": "B2.2", "slug": "b2-2"}]}, {"id": "IT", "slug": "italia", "name": {"es": "Italiano", "ca": "Italià"}, "levels": [{"label": "A1", "code": "A1", "slug": "a1"}, {"label": "A2", "code": "A2", "slug": "a2"}, {"label": "B1", "code": "B1", "slug": "b1"}, {"label": "B2.1", "code": "B2.1", "slug": "b2-1"}, {"label": "B2.2", "code": "B2.2", "slug": "b2-2"}, {"label": "C1", "code": "C1", "slug": "c1"}]}, {"id": "JA", "slug": "japones", "name": {"es": "Japonés", "ca": "Japonès"}, "levels": [{"label": "A1", "code": "A1", "slug": "a1"}, {"label": "A2", "code": "A2", "slug": "a2"}, {"label": "B1.1", "code": "B1.1", "slug": "b1-1"}, {"label": "B1.2", "code": "B1.2", "slug": "b1-2"}, {"label": "B2.1", "code": "B2.1", "slug": "b2-1"}, {"label": "B2.2", "code": "B2.2", "slug": "b2-2"}]}, {"id": "NL", "slug": "neerlandes", "name": {"es": "Neerlandés", "ca": "Neerlandès"}, "levels": [{"label": "A1", "code": "A1", "slug": "a1"}, {"label": "A2", "code": "A2", "slug": "a2"}, {"label": "B1", "code": "B1", "slug": "b1"}, {"label": "B2.1", "code": "B2.1", "slug": "b2-1"}, {"label": "B2.2", "code": "B2.2", "slug": "b2-2"}]}, {"id": "PT", "slug": "portugues", "name": {"es": "Portugués", "ca": "Portuguès"}, "levels": [{"label": "A1", "code": "A1", "slug": "a1"}, {"label": "A2", "code": "A2", "slug": "a2"}, {"label": "B1", "code": "B1", "slug": "b1"}, {"label": "B2.1", "code": "B2.1", "slug": "b2-1"}, {"label": "B2.2", "code": "B2.2", "slug": "b2-2"}]}, {"id": "RU", "slug": "rus", "name": {"es": "Ruso", "ca": "Rus"}, "levels": [{"label": "A1", "code": "A1", "slug": "a1"}, {"label": "A2", "code": "A2", "slug": "a2"}, {"label": "B1.1", "code": "B1.1", "slug": "b1-1"}, {"label": "B1.2", "code": "B1.2", "slug": "b1-2"}, {"label": "B2.1", "code": "B2.1", "slug": "b2-1"}, {"label": "B2.2", "code": "B2.2", "slug": "b2-2"}]}, {"id": "ZH", "slug": "xines", "name": {"es": "Chino", "ca": "Xinès"}, "levels": [{"label": "A1", "code": "A1", "slug": "a1"}, {"label": "A2", "code": "A2", "slug": "a2"}, {"label": "B1.1", "code": "B1.1", "slug": "b1-1"}, {"label": "B1.2", "code": "B1.2", "slug": "b1-2"}, {"label": "B2.1", "code": "B2.1", "slug": "b2-1", "inConstruction": true}, {"label": "B2.2", "code": "B2.2", "slug": "b2-2"}]}], "specificOffer": [{"id": "DA", "name": {"es": "Danés", "ca": "Danès"}, "groups": [{"level": "A1.1", "schedule": "Dijous, 18.30 - 20.30 h", "dates": "15/10/26 - 03/06/27", "teacher": "Lea Beliaeva"}]}, {"id": "ARY", "name": {"es": "Dariya", "ca": "Dàrija"}, "groups": [{"level": "1.1", "schedule": "Divendres, 16.00 - 18.00 h", "dates": "16/10/26 - 04/06/27", "teacher": "Nadia Belkouch"}, {"level": "1.2", "schedule": "", "dates": "", "teacher": ""}, {"level": "2.1", "schedule": "Dijous, 18.30 - 20.30 h", "dates": "15/10/26 - 03/06/27", "teacher": "Nadia Belkouch"}, {"level": "3.1", "schedule": "", "dates": "", "teacher": ""}]}, {"id": "GL", "name": {"es": "Gallego", "ca": "Gallec"}, "groups": [{"level": "A1", "schedule": "Dijous, 18.30 - 20.30 h", "dates": "22/10/26 - 10/06/27", "teacher": "Jaume Silvestre"}, {"level": "A2", "schedule": "Dijous, 18.30 - 20.30 h", "scheduleChange": true, "dates": "22/10/26 - 10/06/27", "datesChange": true, "teacher": "Jaume Silvestre"}, {"level": "B1", "schedule": "", "dates": "", "teacher": ""}]}, {"id": "HE", "name": {"es": "Hebreo", "ca": "Hebreu"}, "groups": [{"level": "1.1", "schedule": "Dimarts, 16.00 - 18.00 h", "dates": "13/10/26 - 15/06/27", "teacher": "Òscar Ayala"}, {"level": "1.2", "schedule": "Dijous, 16.00 - 18.00 h", "dates": "15/10/26 - 03/06/27", "teacher": "Òscar Ayala"}, {"level": "2.1", "schedule": "", "dates": "", "teacher": ""}, {"level": "3.1", "schedule": "Dimarts, 18.30 - 20.30 h", "dates": "13/10/26 - 15/06/27", "teacher": "Òscar Ayala"}]}, {"id": "LSC", "name": {"es": "Lengua de signos catalana", "ca": "Llengua de signes catalana"}, "groups": [{"level": "A1.1", "schedule": "Dijous, 16.30 - 18.30 h", "dates": "22/10/26 - 10/06/27", "datesChange": true, "teacher": "Santiago Frigola"}, {"level": "A1.2", "schedule": "", "dates": "", "teacher": ""}, {"level": "A2.1", "schedule": "Divendres, 16.00 - 18.00 h", "dates": "23/10/26 - 11/06/27", "datesChange": true, "teacher": "Santiago Frigola"}, {"level": "B1.2", "schedule": "Dimecres, 18.30 - 20.30 h", "scheduleChange": true, "dates": "21/10/26 - 09/06/27", "datesChange": true, "teacher": "Santiago Frigola"}]}, {"id": "FA", "name": {"es": "Persa", "ca": "Persa"}, "groups": [{"level": "1.1", "schedule": "Divendres, 18.00 - 20.00 h", "dates": "16/10/26 - 04/06/27", "teacher": "Najibullah Afghan"}]}, {"id": "PL", "name": {"es": "Polaco", "ca": "Polonès"}, "groups": [{"level": "A1.1", "schedule": "Divendres, 18.00 - 20.00 h", "dates": "16/10/26 - 04/06/27", "teacher": "Agnieszka Wozniak"}, {"level": "A1.2", "schedule": "Dijous, 18.30 - 20.30 h", "dates": "15/10/26 - 03/06/27", "teacher": "Paula Arnas"}, {"level": "A2.1", "schedule": "Divendres, 18.00 - 20.00 h", "scheduleChange": true, "dates": "16/10/26 - 04/06/27", "datesChange": true, "teacher": "Filip Ramesh Mitra"}, {"level": "A2.2", "schedule": "Dijous, 18.30 - 20.30 h", "scheduleChange": true, "dates": "15/10/26 - 03/06/27", "datesChange": true, "teacher": "Agnieszka Wozniak"}]}, {"id": "QU", "name": {"es": "Quechua", "ca": "Quítxua"}, "groups": [{"level": "1.1", "schedule": "", "dates": "", "teacher": ""}]}, {"id": "SV", "name": {"es": "Sueco", "ca": "Suec"}, "groups": [{"level": "A1.1", "schedule": "Dijous, 16.15 - 18.15 h", "dates": "15/10/26 - 03/06/27", "teacher": "Linnea Rutström"}, {"level": "B1.1", "schedule": "Dijous, 18.30 - 20.30 h", "dates": "15/10/26 - 03/06/27", "teacher": "Linnea Rutström"}]}, {"id": "TR", "name": {"es": "Turco", "ca": "Turc"}, "groups": [{"level": "1.1", "schedule": "Dijous, 16.15 - 18.15 h", "dates": "15/10/26 - 03/06/27", "teacher": "Tarkan Fenercioglu"}, {"level": "1.2", "schedule": "Dilluns, 18.30 - 20.30 h", "dates": "19/10/26 - 28/06/27", "teacher": "Tarkan Fenercioglu"}, {"level": "2.1", "schedule": "Dilluns, 16.15 - 18.15 h", "dates": "19/10/26 - 28/06/27", "teacher": "Tarkan Fenercioglu"}, {"level": "3.1", "schedule": "Divendres, 18.00 - 20.00 h", "dates": "16/10/26 - 04/06/27", "teacher": "Tarkan Fenercioglu"}, {"level": "3.2", "schedule": "Divendres, 16.00 - 18.00 h", "dates": "16/10/26 - 04/06/27", "teacher": "Tarkan Fenercioglu"}]}]};
+
+    let appData = {
+      _auth: null,
+      officialLanguages: JSON.parse(JSON.stringify(DEFAULT_DATA.officialLanguages)),
+      specificOffer: JSON.parse(JSON.stringify(DEFAULT_DATA.specificOffer))
+    };
 
     const I18N = {
       es: {
@@ -648,10 +400,10 @@
         clearBtn: "Limpiar",
         defaultStatus: "Secciones contraídas por defecto. Haz clic en un bloque para desplegarlo o usa el buscador.",
         idiomasHeading: "Idiomas",
-        idiomasBadge: "15 idiomas",
+        idiomasBadge: (n) => `${n} idiomas`,
         idiomasSub: "Despliega para ver todos los idiomas oficiales y acceder al programa de cada nivel.",
         ofertaHeading: "Oferta específica",
-        ofertaBadge: "10 idiomas",
+        ofertaBadge: (n) => `${n} idiomas`,
         ofertaSub: "Cursos de oferta específica con niveles, horarios, fechas y profesorado asignado (2026-27).",
         ofertaNote: "Estos idiomas forman parte de la <strong>Oferta específica</strong> y no disponen de un programa de curso curricular independiente; aquí puedes consultar sus grupos, horarios, fechas y profesorado.",
         levelsWord: (n) => `${n} niveles`,
@@ -659,7 +411,6 @@
         openProgramHint: "Selecciona un nivel para abrir su programa de curso:",
         publishedTag: "Disponible",
         inConstructionTag: "En construcción",
-
         colLevel: "Nivel",
         colSchedule: "Horario",
         colDates: "Fechas",
@@ -671,7 +422,60 @@
         noResultsTitle: "No se han encontrado coincidencias",
         noResultsDesc: "Prueba con otro nombre de idioma, nivel (ej. A1, B2.2) o código ID (ej. EN, FR, TR).",
         noResultsBtn: "Mostrar todo",
-        resultsCount: (n) => n === 1 ? "1 coincidencia encontrada" : `${n} coincidencias encontradas`
+        resultsCount: (n) => n === 1 ? "1 coincidencia encontrada" : `${n} coincidencias encontradas`,
+        adminTriggerClosed: "Gestión",
+        adminTriggerOpen: "Panel abierto",
+        modalTitle: "Panel de gestión",
+        modalSubtitle: "Edición de profesorado, horarios y estados de los cursos (GitHub Pages)",
+        setupHeading: "Configuración inicial (1 sola vez)",
+        setupDesc: "Introduce los datos de tu repositorio de GitHub y elige una contraseña. El token quedará cifrado con AES-256 en <code>data.json</code> y a partir de ahora solo se pedirá la contraseña.",
+        lblOwner: "Usuario u organización de GitHub",
+        lblRepo: "Nombre del repositorio",
+        lblBranch: "Rama (Branch)",
+        lblToken: "GitHub Fine-Grained Token (permiso Contents: Read & Write)",
+        lblNewPass: "Elige la contraseña de administración (mín. 6 caracteres)",
+        btnActivateSetup: "Activar y guardar configuración en GitHub",
+        loginHeading: "Acceso de gestión",
+        loginDesc: "Introduce la contraseña para editar horarios, profesorado o disponibilidad de cursos.",
+        lblPassword: "Contraseña de administración",
+        btnLogin: "Entrar al editor",
+        errWrongPass: "Contraseña incorrecta.",
+        errFillFields: "Completa todos los campos obligatorios (contraseña mínimo 6 caracteres).",
+        errGithubApi: "Error al conectar con GitHub. Revisa el usuario, repositorio, rama o permisos del token.",
+        tabSpecific: "Oferta específica (Profesores y Horarios)",
+        tabOfficial: "Idiomas oficiales (Estados)",
+        tabSecurity: "Seguridad y Copia",
+        selectLangLabel: "Selecciona el idioma a editar:",
+        btnAddLang: "+ Nuevo idioma",
+        btnDeleteLang: "Eliminar idioma",
+        confirmDeleteLang: "¿Seguro que quieres eliminar este idioma y todos sus grupos?",
+        lblLangId: "Código ID",
+        lblLangNameCa: "Nombre (Català)",
+        lblLangNameEs: "Nombre (Castellano)",
+        lblGroupLevel: "Nivel / Grupo",
+        lblGroupTeacher: "Profesorado",
+        lblGroupSchedule: "Horario",
+        lblGroupDates: "Fechas",
+        chkScheduleChange: "Marcar CANVI D'HORARI",
+        chkDatesChange: "Marcar CANVI DE DATES",
+        btnDeleteGroup: "Eliminar grupo",
+        btnAddGroup: "+ Añadir nuevo grupo",
+        stateStandard: "Normal (enlace activo)",
+        statePublished: "Disponible (punto verde)",
+        stateConstruction: "En construcción (deshabilitado)",
+        secChangePassTitle: "Cambiar contraseña o actualizar token de GitHub",
+        secChangePassDesc: "Si quieres cambiar la contraseña o renovar un token caducado, rellena los campos siguientes y pulsa Actualizar credenciales.",
+        lblNewTokenOpt: "Token de GitHub (déjalo en blanco para mantener el actual)",
+        lblUpdatePass: "Nueva contraseña (mín. 6 caracteres)",
+        btnUpdateCreds: "Actualizar credenciales y guardar en GitHub",
+        backupTitle: "Copia de seguridad local",
+        backupDesc: "Descarga el archivo <code>data.json</code> actual por si quieres guardarlo en tu equipo.",
+        btnDownloadBackup: "Descargar data.json",
+        btnLogout: "Cerrar sesión",
+        btnSavePublish: "Guardar y publicar cambios",
+        savingMsg: "Guardando y publicando en GitHub...",
+        savedOkMsg: "¡Cambios publicados correctamente! GitHub Pages tardará ~30–60 segundos en mostrarlos a todos los usuarios.",
+        unsavedHint: "Recuerda pulsar «Guardar y publicar cambios» para subir tus ediciones."
       },
       ca: {
         docTitle: "Guies dels cursos — EOI Barcelona Drassanes",
@@ -682,16 +486,17 @@
         clearBtn: "Neteja",
         defaultStatus: "Seccions contretes per defecte. Fes clic en un bloc per desplegar-lo o fes servir el cercador.",
         idiomasHeading: "Idiomes",
-        idiomasBadge: "15 idiomes",
+        idiomasBadge: (n) => `${n} idiomes`,
         idiomasSub: "Desplega per veure tots els idiomes oficials i accedir al programa de cada nivell.",
         ofertaHeading: "Oferta específica",
-        ofertaBadge: "10 idiomes",
+        ofertaBadge: (n) => `${n} idiomes`,
         ofertaSub: "Cursos d'oferta específica amb nivells, horaris, dates i professorat assignat (2026-27).",
         ofertaNote: "Aquests idiomes formen part de l'<strong>Oferta específica</strong> i no disposen d'un programa de curs curricular independent; aquí pots consultar els seus grups, horaris, dates i professorat.",
         levelsWord: (n) => `${n} nivells`,
         groupsWord: (n) => n === 1 ? "1 grup" : `${n} grups`,
         openProgramHint: "Selecciona un nivell per obrir el seu programa de curs:",
         publishedTag: "Disponible",
+        inConstructionTag: "En construcció",
         colLevel: "Nivell",
         colSchedule: "Horari",
         colDates: "Dates",
@@ -703,7 +508,60 @@
         noResultsTitle: "No s'han trobat coincidències",
         noResultsDesc: "Prova amb un altre nom d'idioma, nivell (ex. A1, B2.2) o codi ID (ex. EN, FR, TR).",
         noResultsBtn: "Mostra-ho tot",
-        resultsCount: (n) => n === 1 ? "1 coincidència trobada" : `${n} coincidències trobades`
+        resultsCount: (n) => n === 1 ? "1 coincidència trobada" : `${n} coincidències trobades`,
+        adminTriggerClosed: "Gestió",
+        adminTriggerOpen: "Panell obert",
+        modalTitle: "Panell de gestió",
+        modalSubtitle: "Edició de professorat, horaris i estats dels cursos (GitHub Pages)",
+        setupHeading: "Configuració inicial (1 sol cop)",
+        setupDesc: "Introdueix les dades del teu repositori de GitHub i tria una contrasenya. El token quedarà xifrat amb AES-256 dins de <code>data.json</code> i a partir d'ara només es demanarà la contrasenya.",
+        lblOwner: "Usuari o organització de GitHub",
+        lblRepo: "Nom del repositori",
+        lblBranch: "Branca (Branch)",
+        lblToken: "GitHub Fine-Grained Token (permís Contents: Read & Write)",
+        lblNewPass: "Tria la contrasenya d'administració (mín. 6 caràcters)",
+        btnActivateSetup: "Activar i desar configuració a GitHub",
+        loginHeading: "Accés de gestió",
+        loginDesc: "Introdueix la contrasenya per editar horaris, professorat o disponibilitat de cursos.",
+        lblPassword: "Contrasenya d'administració",
+        btnLogin: "Entrar a l'editor",
+        errWrongPass: "Contrasenya incorrecta.",
+        errFillFields: "Omple tots els camps obligatoris (contrasenya mínim 6 caràcters).",
+        errGithubApi: "Error en connectar amb GitHub. Revisa l'usuari, repositori, branca o permisos del token.",
+        tabSpecific: "Oferta específica (Professors i Horaris)",
+        tabOfficial: "Idiomes oficials (Estats)",
+        tabSecurity: "Seguretat i Còpia",
+        selectLangLabel: "Selecciona l'idioma a editar:",
+        btnAddLang: "+ Nou idioma",
+        btnDeleteLang: "Eliminar idioma",
+        confirmDeleteLang: "Segur que vols eliminar aquest idioma i tots els seus grups?",
+        lblLangId: "Codi ID",
+        lblLangNameCa: "Nom (Català)",
+        lblLangNameEs: "Nom (Castellano)",
+        lblGroupLevel: "Nivell / Grup",
+        lblGroupTeacher: "Professorat",
+        lblGroupSchedule: "Horari",
+        lblGroupDates: "Dates",
+        chkScheduleChange: "Marcar CANVI D'HORARI",
+        chkDatesChange: "Marcar CANVI DE DATES",
+        btnDeleteGroup: "Eliminar grup",
+        btnAddGroup: "+ Afegir nou grup",
+        stateStandard: "Normal (enllaç actiu)",
+        statePublished: "Disponible (punt verd)",
+        stateConstruction: "En construcció (deshabilitat)",
+        secChangePassTitle: "Canviar contrasenya o actualitzar token de GitHub",
+        secChangePassDesc: "Si vols canviar la contrasenya o renovar un token caducat, omple els camps següents i prem Actualitzar credencials.",
+        lblNewTokenOpt: "Token de GitHub (deixa-ho en blanc per mantenir l'actual)",
+        lblUpdatePass: "Nova contrasenya (mín. 6 caràcters)",
+        btnUpdateCreds: "Actualitzar credencials i desar a GitHub",
+        backupTitle: "Còpia de seguretat local",
+        backupDesc: "Descarrega l'arxiu <code>data.json</code> actual per si vols guardar-lo al teu ordinador.",
+        btnDownloadBackup: "Descarregar data.json",
+        btnLogout: "Tancar sessió",
+        btnSavePublish: "Desar i publicar canvis",
+        savingMsg: "Desant i publicant a GitHub...",
+        savedOkMsg: "Canvis publicats correctament! GitHub Pages trigarà ~30–60 segons a mostrar-los a tots els usuaris.",
+        unsavedHint: "Recorda prémer «Desar i publicar canvis» per pujar les teves edicions."
       }
     };
 
@@ -718,13 +576,161 @@
     const openOferta = new Set();
     let giantOpen = { idiomas: false, oferta: false };
 
+    let adminSession = null;
+    let activeEditorTab = "specific";
+    let selectedSpecificIdx = 0;
+    let selectedOfficialIdx = 0;
+    let draftData = null;
+
+    try {
+      const savedSess = sessionStorage.getItem("eoi_admin_session");
+      if (savedSess) adminSession = JSON.parse(savedSess);
+    } catch (e) {}
+
     function normalizeText(str) {
       return (str || "")
         .toString()
         .toLowerCase()
         .normalize("NFD")
-        .replace(/[̀-ͯ]/g, "")
+        .replace(/[\u0300-\u036f]/g, "")
         .trim();
+    }
+
+    function escapeHtml(str) {
+      return (str || "")
+        .toString()
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    async function loadLiveData() {
+      try {
+        const res = await fetch(`./data.json?t=${Date.now()}`, { cache: "no-store" });
+        if (res.ok) {
+          const parsed = await res.json();
+          if (parsed && Array.isArray(parsed.officialLanguages) && Array.isArray(parsed.specificOffer)) {
+            appData = parsed;
+            renderAll(false);
+          }
+        }
+      } catch (e) {}
+    }
+
+    function bufToB64(buf) {
+      const bytes = new Uint8Array(buf);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+
+    function b64ToBuf(b64) {
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes.buffer;
+    }
+
+    async function deriveAesKey(password, saltBuf) {
+      const enc = new TextEncoder();
+      const baseKey = await crypto.subtle.importKey(
+        "raw",
+        enc.encode(password),
+        "PBKDF2",
+        false,
+        ["deriveKey"]
+      );
+      return crypto.subtle.deriveKey(
+        {
+          name: "PBKDF2",
+          salt: saltBuf,
+          iterations: 150000,
+          hash: "SHA-256"
+        },
+        baseKey,
+        { name: "AES-GCM", length: 256 },
+        false,
+        ["encrypt", "decrypt"]
+      );
+    }
+
+    async function encryptToken(token, password) {
+      const salt = crypto.getRandomValues(new Uint8Array(16));
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const key = await deriveAesKey(password, salt.buffer);
+      const enc = new TextEncoder();
+      const cipherBuf = await crypto.subtle.encrypt(
+        { name: "AES-GCM", iv },
+        key,
+        enc.encode(token)
+      );
+      return {
+        salt: bufToB64(salt.buffer),
+        iv: bufToB64(iv.buffer),
+        ciphertext: bufToB64(cipherBuf)
+      };
+    }
+
+    async function decryptToken(authObj, password) {
+      const saltBuf = b64ToBuf(authObj.salt);
+      const ivBuf = b64ToBuf(authObj.iv);
+      const cipherBuf = b64ToBuf(authObj.ciphertext);
+      const key = await deriveAesKey(password, saltBuf);
+      const plainBuf = await crypto.subtle.decrypt(
+        { name: "AES-GCM", iv: new Uint8Array(ivBuf) },
+        key,
+        cipherBuf
+      );
+      return new TextDecoder().decode(plainBuf);
+    }
+
+    function utf8ToB64(str) {
+      return btoa(unescape(encodeURIComponent(str)));
+    }
+
+    async function commitDataJsonToGithub(session, payloadObj, commitMessage) {
+      const { owner, repo, branch, token } = session;
+      const apiBase = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/data.json`;
+      const headers = {
+        "Accept": "application/vnd.github+json",
+        "Authorization": `Bearer ${token}`,
+        "X-GitHub-Api-Version": "2022-11-28",
+        "Content-Type": "application/json"
+      };
+
+      let sha = null;
+      const getRes = await fetch(`${apiBase}?ref=${encodeURIComponent(branch)}`, {
+        headers,
+        cache: "no-store"
+      });
+
+      if (getRes.ok) {
+        const fileInfo = await getRes.json();
+        sha = fileInfo.sha;
+      } else if (getRes.status !== 404) {
+        throw new Error(`GitHub GET ${getRes.status}`);
+      }
+
+      const body = {
+        message: commitMessage,
+        content: utf8ToB64(JSON.stringify(payloadObj, null, 2)),
+        branch
+      };
+      if (sha) body.sha = sha;
+
+      const putRes = await fetch(apiBase, {
+        method: "PUT",
+        headers,
+        body: JSON.stringify(body)
+      });
+
+      if (!putRes.ok) {
+        const errText = await putRes.text();
+        throw new Error(`GitHub PUT ${putRes.status}: ${errText}`);
+      }
+
+      return await putRes.json();
     }
 
     function setUILang(lang) {
@@ -753,10 +759,8 @@
       document.getElementById("search-input").placeholder = t.searchPlaceholder;
       document.getElementById("clear-search-btn").textContent = t.clearBtn;
       document.getElementById("idiomas-heading").textContent = t.idiomasHeading;
-      document.getElementById("idiomas-badge").textContent = t.idiomasBadge;
       document.getElementById("idiomas-sub").textContent = t.idiomasSub;
       document.getElementById("oferta-heading").textContent = t.ofertaHeading;
-      document.getElementById("oferta-badge").textContent = t.ofertaBadge;
       document.getElementById("oferta-sub").textContent = t.ofertaSub;
       document.getElementById("oferta-note").innerHTML = t.ofertaNote;
       document.getElementById("btn-top-text").textContent = t.btnTop;
@@ -764,7 +768,25 @@
       document.getElementById("no-results-desc").textContent = t.noResultsDesc;
       document.getElementById("no-results-btn").textContent = t.noResultsBtn;
 
+      updateAdminTriggerUI();
       renderAll(false);
+
+      if (!document.getElementById("admin-modal").classList.contains("hidden")) {
+        renderAdminModal();
+      }
+    }
+
+    function updateAdminTriggerUI() {
+      const t = I18N[currentLang];
+      const icon = document.getElementById("admin-trigger-icon");
+      const text = document.getElementById("admin-trigger-text");
+      if (adminSession) {
+        icon.textContent = "🔓";
+        text.textContent = t.adminTriggerOpen;
+      } else {
+        icon.textContent = "🔒";
+        text.textContent = t.adminTriggerClosed;
+      }
     }
 
     function toggleGiantSection(key) {
@@ -798,11 +820,8 @@
 
     function toggleLangCard(id) {
       const willOpen = !openLanguages.has(id);
-      if (willOpen) {
-        openLanguages.add(id);
-      } else {
-        openLanguages.delete(id);
-      }
+      if (willOpen) openLanguages.add(id);
+      else openLanguages.delete(id);
 
       const card = document.getElementById(`lang-card-${id}`);
       const collapse = document.getElementById(`lang-collapse-${id}`);
@@ -827,11 +846,8 @@
 
     function toggleOfertaCard(id) {
       const willOpen = !openOferta.has(id);
-      if (willOpen) {
-        openOferta.add(id);
-      } else {
-        openOferta.delete(id);
-      }
+      if (willOpen) openOferta.add(id);
+      else openOferta.delete(id);
 
       const card = document.getElementById(`oferta-card-${id}`);
       const collapse = document.getElementById(`oferta-collapse-${id}`);
@@ -857,17 +873,13 @@
     function handleSearch(val) {
       searchQuery = val;
       const clearBtn = document.getElementById("clear-search-btn");
-      if (val.trim().length > 0) {
-        clearBtn.classList.remove("hidden");
-      } else {
-        clearBtn.classList.add("hidden");
-      }
+      if (val.trim().length > 0) clearBtn.classList.remove("hidden");
+      else clearBtn.classList.add("hidden");
       renderAll(true);
     }
 
     function clearSearch() {
-      const input = document.getElementById("search-input");
-      input.value = "";
+      document.getElementById("search-input").value = "";
       searchQuery = "";
       document.getElementById("clear-search-btn").classList.add("hidden");
       openLanguages.clear();
@@ -885,11 +897,13 @@
       const grid = document.getElementById("idiomas-grid");
       grid.innerHTML = "";
 
+      document.getElementById("idiomas-badge").textContent = t.idiomasBadge(appData.officialLanguages.length);
+
       let matchedCount = 0;
 
-      OFFICIAL_LANGUAGES.forEach((lang) => {
-        const namePrimary = lang.name[currentLang];
-        const nameAlt = lang.name[currentLang === "es" ? "ca" : "es"];
+      appData.officialLanguages.forEach((lang) => {
+        const namePrimary = lang.name[currentLang] || lang.name.ca || lang.name.es;
+        const nameAlt = lang.name[currentLang === "es" ? "ca" : "es"] || "";
         const idNorm = normalizeText(lang.id);
         const nameEsNorm = normalizeText(lang.name.es);
         const nameCaNorm = normalizeText(lang.name.ca);
@@ -909,9 +923,7 @@
           );
         });
 
-        if (q && !langDirectMatch && matchingLevels.length === 0) {
-          return;
-        }
+        if (q && !langDirectMatch && matchingLevels.length === 0) return;
 
         const idx = matchedCount;
         matchedCount++;
@@ -920,9 +932,7 @@
         const card = document.createElement("div");
         card.id = `lang-card-${lang.id}`;
         card.setAttribute("data-stagger-card", "true");
-        if (stagger) {
-          card.style.animationDelay = `${Math.min(idx * 22, 260)}ms`;
-        }
+        if (stagger) card.style.animationDelay = `${Math.min(idx * 22, 260)}ms`;
         card.className = `${stagger ? "card-stagger " : ""}rounded-xl border bg-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md ${
           isExpanded
             ? "border-[#B51748] shadow-sm is-open"
@@ -939,7 +949,7 @@
                   class="flex cursor-not-allowed items-center justify-between rounded-lg border border-slate-200 bg-slate-100/80 px-3.5 py-2.5 text-sm font-bold text-slate-400 select-none"
                 >
                   <span class="flex items-center">
-                    <span>${lvl.label}</span>
+                    <span>${escapeHtml(lvl.label)}</span>
                     <span class="ml-2 rounded-full border border-amber-300/80 bg-amber-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-amber-800">${t.inConstructionTag}</span>
                   </span>
                   <span class="text-xs font-semibold opacity-50">—</span>
@@ -959,7 +969,7 @@
                 class="level-pill group flex items-center justify-between rounded-lg border eoi-border-soft bg-[#FBF3F6] px-3.5 py-2.5 text-sm font-bold eoi-text-deep hover:border-[#B51748] hover:bg-[#B51748] hover:text-white hover:shadow-xs"
               >
                 <span class="flex items-center">
-                  <span>${lvl.label}</span>
+                  <span>${escapeHtml(lvl.label)}}</span>
                   ${statusIndicator}
                 </span>
                 <span class="text-xs font-semibold opacity-75 transition-transform duration-200 group-hover:translate-x-1 group-hover:opacity-100">→</span>
@@ -977,11 +987,11 @@
           >
             <div class="flex items-center gap-3">
               <span class="inline-flex h-9 w-10 shrink-0 items-center justify-center rounded-lg eoi-bg-soft border eoi-border-soft text-xs font-extrabold tracking-wider eoi-text-primary">
-                ${lang.id}
+                ${escapeHtml(lang.id)}
               </span>
               <div>
-                <div class="text-base font-extrabold text-slate-900">${namePrimary}</div>
-                <div class="text-xs text-slate-500">${nameAlt} · ${t.levelsWord(lang.levels.length)}</div>
+                <div class="text-base font-extrabold text-slate-900">${escapeHtml(namePrimary)}</div>
+                <div class="text-xs text-slate-500">${escapeHtml(nameAlt)} · ${t.levelsWord(lang.levels.length)}</div>
               </div>
             </div>
             <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F7ECEF] eoi-text-primary">
@@ -1014,11 +1024,13 @@
       const list = document.getElementById("oferta-list");
       list.innerHTML = "";
 
+      document.getElementById("oferta-badge").textContent = t.ofertaBadge(appData.specificOffer.length);
+
       let matchedCount = 0;
 
-      SPECIFIC_OFFER.forEach((item) => {
-        const namePrimary = item.name[currentLang];
-        const nameAlt = item.name[currentLang === "es" ? "ca" : "es"];
+      appData.specificOffer.forEach((item) => {
+        const namePrimary = item.name[currentLang] || item.name.ca || item.name.es;
+        const nameAlt = item.name[currentLang === "es" ? "ca" : "es"] || "";
         const idNorm = normalizeText(item.id);
         const nameEsNorm = normalizeText(item.name.es);
         const nameCaNorm = normalizeText(item.name.ca);
@@ -1040,9 +1052,7 @@
           );
         });
 
-        if (q && !langDirectMatch && matchingGroups.length === 0) {
-          return;
-        }
+        if (q && !langDirectMatch && matchingGroups.length === 0) return;
 
         const idx = matchedCount;
         matchedCount++;
@@ -1051,20 +1061,20 @@
         const rowsHtml = matchingGroups
           .map((g) => {
             const schedCell = g.schedule
-              ? `${g.scheduleChange ? `<span class="mb-1 inline-block rounded bg-[#F5E1E7] px-1.5 py-0.5 text-[10px] font-extrabold text-[#8F1138]">${t.scheduleChangeTag}</span><br/>` : ""}${g.schedule}`
+              ? `${g.scheduleChange ? `<span class="mb-1 inline-block rounded bg-[#F5E1E7] px-1.5 py-0.5 text-[10px] font-extrabold text-[#8F1138]">${t.scheduleChangeTag}</span><br/>` : ""}${escapeHtml(g.schedule)}`
               : `<span class="text-slate-400 italic">${t.unassigned}</span>`;
 
             const datesCell = g.dates
-              ? `${g.datesChange ? `<span class="mb-1 inline-block rounded bg-[#F5E1E7] px-1.5 py-0.5 text-[10px] font-extrabold text-[#8F1138]">${t.datesChangeTag}</span><br/>` : ""}${g.dates}`
+              ? `${g.datesChange ? `<span class="mb-1 inline-block rounded bg-[#F5E1E7] px-1.5 py-0.5 text-[10px] font-extrabold text-[#8F1138]">${t.datesChangeTag}</span><br/>` : ""}${escapeHtml(g.dates)}`
               : `<span class="text-slate-400 italic">—</span>`;
 
             const teacherCell = g.teacher
-              ? g.teacher
+              ? escapeHtml(g.teacher)
               : `<span class="text-slate-400 italic">—</span>`;
 
             return `
               <tr class="border-t border-slate-200/70 transition-colors hover:bg-[#FBF3F6]">
-                <td class="whitespace-nowrap px-3.5 py-2.5 font-extrabold eoi-text-deep">${g.level}</td>
+                <td class="whitespace-nowrap px-3.5 py-2.5 font-extrabold eoi-text-deep">${escapeHtml(g.level)}</td>
                 <td class="px-3.5 py-2.5 text-slate-700">${schedCell}</td>
                 <td class="px-3.5 py-2.5 text-slate-700">${datesCell}</td>
                 <td class="px-3.5 py-2.5 font-medium text-slate-800">${teacherCell}</td>
@@ -1076,9 +1086,7 @@
         const card = document.createElement("div");
         card.id = `oferta-card-${item.id}`;
         card.setAttribute("data-stagger-card", "true");
-        if (stagger) {
-          card.style.animationDelay = `${Math.min(idx * 25, 250)}ms`;
-        }
+        if (stagger) card.style.animationDelay = `${Math.min(idx * 25, 250)}ms`;
         card.className = `${stagger ? "card-stagger " : ""}rounded-xl border bg-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md ${
           isExpanded
             ? "border-[#B51748] shadow-sm is-open"
@@ -1094,11 +1102,11 @@
           >
             <div class="flex items-center gap-3">
               <span class="inline-flex h-9 min-w-[2.75rem] px-2 shrink-0 items-center justify-center rounded-lg eoi-bg-soft border eoi-border-soft text-xs font-extrabold tracking-wider eoi-text-primary">
-                ${item.id}
+                ${escapeHtml(item.id)}
               </span>
               <div>
-                <div class="text-base font-extrabold text-slate-900">${namePrimary}</div>
-                <div class="text-xs text-slate-500">${nameAlt} · ${t.groupsWord(item.groups.length)}</div>
+                <div class="text-base font-extrabold text-slate-900">${escapeHtml(namePrimary)}</div>
+                <div class="text-xs text-slate-500">${escapeHtml(nameAlt)} · ${t.groupsWord(item.groups.length)}</div>
               </div>
             </div>
             <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F7ECEF] eoi-text-primary">
@@ -1167,11 +1175,8 @@
           secOferta.classList.add("hidden");
         }
 
-        if (total === 0) {
-          noResults.classList.remove("hidden");
-        } else {
-          noResults.classList.add("hidden");
-        }
+        if (total === 0) noResults.classList.remove("hidden");
+        else noResults.classList.add("hidden");
       } else {
         statusEl.textContent = t.defaultStatus;
         secIdiomas.classList.remove("hidden");
@@ -1182,7 +1187,596 @@
       }
     }
 
-    // Botón flotante para volver arriba con aparición suave
+    // =========================================================================
+    // PANEL DE ADMINISTRACIÓN (MODAL)
+    // =========================================================================
+    function openAdminModal() {
+      if (adminSession && !draftData) {
+        draftData = JSON.parse(JSON.stringify(appData));
+      }
+      document.getElementById("admin-modal").classList.remove("hidden");
+      renderAdminModal();
+    }
+
+    function closeAdminModal() {
+      document.getElementById("admin-modal").classList.add("hidden");
+    }
+
+    function logoutAdmin() {
+      adminSession = null;
+      draftData = null;
+      try {
+        sessionStorage.removeItem("eoi_admin_session");
+      } catch (e) {}
+      updateAdminTriggerUI();
+      closeAdminModal();
+    }
+
+    function renderAdminModal() {
+      const t = I18N[currentLang];
+      document.getElementById("modal-title").textContent = t.modalTitle;
+      document.getElementById("modal-subtitle").textContent = t.modalSubtitle;
+
+      const body = document.getElementById("admin-modal-body");
+      const footer = document.getElementById("admin-modal-footer");
+
+      // 1) Configuración inicial si _auth aún es null
+      if (!appData._auth && !adminSession) {
+        footer.classList.add("hidden");
+        body.innerHTML = `
+          <div class="mx-auto max-w-lg space-y-4">
+            <div class="rounded-xl border eoi-border-soft eoi-bg-soft p-4">
+              <h3 class="text-sm font-extrabold eoi-text-deep">${t.setupHeading}</h3>
+              <p class="mt-1 text-xs leading-relaxed text-slate-600">${t.setupDesc}</p>
+            </div>
+            <div id="setup-alert" class="hidden rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-semibold text-red-800"></div>
+            <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">${t.lblOwner}</label>
+                <input id="setup-owner" type="text" placeholder="ex. oriolzurita" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-[#B51748] focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">${t.lblRepo}</label>
+                <input id="setup-repo" type="text" placeholder="ex. guies-eoi" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-[#B51748] focus:outline-none" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">${t.lblBranch}</label>
+              <input id="setup-branch" type="text" value="main" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-[#B51748] focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">${t.lblToken}</label>
+              <input id="setup-token" type="password" placeholder="github_pat_..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-[#B51748] focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">${t.lblNewPass}</label>
+              <input id="setup-pass" type="password" placeholder="••••••••" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-[#B51748] focus:outline-none" />
+            </div>
+            <button
+              type="button"
+              id="setup-submit-btn"
+              onclick="handleInitialSetup()"
+              class="w-full rounded-xl eoi-bg-primary px-4 py-3 text-sm font-bold text-white shadow-xs transition active:scale-95"
+            >
+              ${t.btnActivateSetup}
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      // 2) Pantalla de Login con contraseña
+      if (!adminSession) {
+        footer.classList.add("hidden");
+        body.innerHTML = `
+          <form onsubmit="handleAdminLogin(event)" class="mx-auto max-w-md space-y-4 py-4">
+            <div class="rounded-xl border eoi-border-soft eoi-bg-soft p-4 text-center">
+              <h3 class="text-base font-extrabold eoi-text-deep">${t.loginHeading}</h3>
+              <p class="mt-1 text-xs text-slate-600">${t.loginDesc}</p>
+            </div>
+            <div id="login-alert" class="hidden rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-semibold text-red-800"></div>
+            <div>
+              <label for="login-pass" class="block text-xs font-bold text-slate-700 mb-1">${t.lblPassword}</label>
+              <input id="login-pass" type="password" required autofocus placeholder="••••••••" class="w-full rounded-xl border-2 eoi-border-soft px-4 py-2.5 text-sm focus:border-[#B51748] focus:outline-none" />
+            </div>
+            <button
+              type="submit"
+              id="login-submit-btn"
+              class="w-full rounded-xl eoi-bg-primary px-4 py-3 text-sm font-bold text-white shadow-xs transition active:scale-95"
+            >
+              ${t.btnLogin}
+            </button>
+          </form>
+        `;
+        return;
+      }
+
+      // 3) Editor Visual completo
+      if (!draftData) draftData = JSON.parse(JSON.stringify(appData));
+
+      const tabBtnClass = (tab) =>
+        activeEditorTab === tab
+          ? "rounded-xl eoi-bg-primary px-3.5 py-2 text-xs font-bold text-white shadow-xs"
+          : "rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-600 hover:bg-[#FBF3F6] hover:text-[#8F1138]";
+
+      let tabContent = "";
+
+      if (activeEditorTab === "specific") {
+        if (selectedSpecificIdx >= draftData.specificOffer.length) selectedSpecificIdx = 0;
+        const langItem = draftData.specificOffer[selectedSpecificIdx];
+
+        const optionsHtml = draftData.specificOffer
+          .map((item, idx) => `<option value="${idx}" ${idx === selectedSpecificIdx ? "selected" : ""}>${escapeHtml(item.id)} — ${escapeHtml(item.name[currentLang] || item.name.ca)}</option>`)
+          .join("");
+
+        const groupsHtml = langItem
+          ? langItem.groups
+              .map((g, gIdx) => `
+                <div class="rounded-xl border eoi-border-soft bg-white p-4 shadow-2xs space-y-3">
+                  <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                    <span class="text-xs font-extrabold uppercase tracking-wider eoi-text-primary">Grup #${gIdx + 1}</span>
+                    <button
+                      type="button"
+                      onclick="removeSpecificGroup(${gIdx})"
+                      class="rounded-lg border border-red-200 bg-red-50 px-2.5 py-1 text-[11px] font-bold text-red-700 hover:bg-red-100"
+                    >
+                      ${t.btnDeleteGroup}
+                    </button>
+                  </div>
+                  <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <div>
+                      <label class="block text-[11px] font-bold text-slate-600 mb-1">${t.lblGroupLevel}</label>
+                      <input
+                        type="text"
+                        value="${escapeHtml(g.level)}"
+                        oninput="updateSpecificGroup(${gIdx}, 'level', this.value)"
+                        class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-bold text-slate-800 focus:border-[#B51748] focus:outline-none"
+                      />
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-bold text-slate-600 mb-1">${t.lblGroupTeacher}</label>
+                      <input
+                        type="text"
+                        value="${escapeHtml(g.teacher)}"
+                        placeholder="${t.unassigned}"
+                        oninput="updateSpecificGroup(${gIdx}, 'teacher', this.value)"
+                        class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm text-slate-800 focus:border-[#B51748] focus:outline-none"
+                      />
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-bold text-slate-600 mb-1">${t.lblGroupSchedule}</label>
+                      <input
+                        type="text"
+                        value="${escapeHtml(g.schedule)}"
+                        placeholder="ex. Dijous, 18.30 - 20.30 h"
+                        oninput="updateSpecificGroup(${gIdx}, 'schedule', this.value)"
+                        class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm text-slate-800 focus:border-[#B51748] focus:outline-none"
+                      />
+                      <label class="mt-1.5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#8F1138] cursor-pointer">
+                        <input
+                          type="checkbox"
+                          ${g.scheduleChange ? "checked" : ""}
+                          onchange="updateSpecificGroup(${gIdx}, 'scheduleChange', this.checked)"
+                          class="rounded border-slate-300 text-[#B51748] focus:ring-[#B51748]"
+                        />
+                        <span>${t.chkScheduleChange}</span>
+                      </label>
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-bold text-slate-600 mb-1">${t.lblGroupDates}</label>
+                      <input
+                        type="text"
+                        value="${escapeHtml(g.dates)}"
+                        placeholder="ex. 15/10/26 - 03/06/27"
+                        oninput="updateSpecificGroup(${gIdx}, 'dates', this.value)"
+                        class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm text-slate-800 focus:border-[#B51748] focus:outline-none"
+                      />
+                      <label class="mt-1.5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#8F1138] cursor-pointer">
+                        <input
+                          type="checkbox"
+                          ${g.datesChange ? "checked" : ""}
+                          onchange="updateSpecificGroup(${gIdx}, 'datesChange', this.checked)"
+                          class="rounded border-slate-300 text-[#B51748] focus:ring-[#B51748]"
+                        />
+                        <span>${t.chkDatesChange}</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              `)
+              .join("")
+          : "";
+
+        tabContent = `
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-end justify-between gap-3 rounded-xl border eoi-border-soft bg-[#FBF3F6]/70 p-4">
+              <div class="flex-1 min-w-[220px]">
+                <label class="block text-xs font-bold eoi-text-deep mb-1">${t.selectLangLabel}</label>
+                <select
+                  onchange="selectedSpecificIdx = Number(this.value); renderAdminModal();"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-bold text-slate-800 focus:border-[#B51748] focus:outline-none"
+                >
+                  ${optionsHtml}
+                </select>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="addSpecificLanguage()" class="rounded-xl eoi-bg-primary px-3.5 py-2 text-xs font-bold text-white shadow-2xs">
+                  ${t.btnAddLang}
+                </button>
+                ${
+                  draftData.specificOffer.length > 1
+                    ? `<button type="button" onclick="removeSpecificLanguage()" class="rounded-xl border border-red-200 bg-white px-3.5 py-2 text-xs font-bold text-red-700 hover:bg-red-50">${t.btnDeleteLang}</button>`
+                    : ""
+                }
+              </div>
+            </div>
+
+            ${
+              langItem
+                ? `
+              <div class="grid grid-cols-1 gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 sm:grid-cols-3">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">${t.lblLangId}</label>
+                  <input type="text" value="${escapeHtml(langItem.id)}" oninput="draftData.specificOffer[selectedSpecificIdx].id = this.value.toUpperCase()" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-bold uppercase" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">${t.lblLangNameCa}</label>
+                  <input type="text" value="${escapeHtml(langItem.name.ca)}" oninput="draftData.specificOffer[selectedSpecificIdx].name.ca = this.value" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">${t.lblLangNameEs}</label>
+                  <input type="text" value="${escapeHtml(langItem.name.es)}" oninput="draftData.specificOffer[selectedSpecificIdx].name.es = this.value" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm" />
+                </div>
+              </div>
+
+              <div class="space-y-3">
+                ${groupsHtml}
+              </div>
+
+              <button
+                type="button"
+                onclick="addSpecificGroup()"
+                class="w-full rounded-xl border-2 border-dashed eoi-border-soft bg-[#FBF3F6]/50 py-2.5 text-xs font-extrabold eoi-text-primary transition hover:border-[#B51748] hover:bg-[#FBF3F6]"
+              >
+                ${t.btnAddGroup}
+              </button>
+              `
+                : ""
+            }
+          </div>
+        `;
+      } else if (activeEditorTab === "official") {
+        if (selectedOfficialIdx >= draftData.officialLanguages.length) selectedOfficialIdx = 0;
+        const offLang = draftData.officialLanguages[selectedOfficialIdx];
+
+        const offOptions = draftData.officialLanguages
+          .map((item, idx) => `<option value="${idx}" ${idx === selectedOfficialIdx ? "selected" : ""}>${escapeHtml(item.id)} — ${escapeHtml(item.name[currentLang] || item.name.ca)}</option>`)
+          .join("");
+
+        const levelsEditorHtml = offLang.levels
+          .map((lvl, lIdx) => {
+            const curState = lvl.inConstruction ? "construction" : lvl.published ? "published" : "standard";
+            return `
+              <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="inline-flex h-8 min-w-[3.2rem] items-center justify-center rounded-lg eoi-bg-soft border eoi-border-soft px-2.5 text-xs font-extrabold eoi-text-deep">
+                    ${escapeHtml(lvl.label)}
+                  </span>
+                  <span class="text-xs text-slate-400">/${escapeHtml(offLang.slug)}/${escapeHtml(lvl.slug)}/</span>
+                </div>
+                <select
+                  onchange="updateOfficialLevelState(${lIdx}, this.value)"
+                  class="rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-700 focus:border-[#B51748] focus:outline-none"
+                >
+                  <option value="standard" ${curState === "standard" ? "selected" : ""}>${t.stateStandard}</option>
+                  <option value="published" ${curState === "published" ? "selected" : ""}>${t.statePublished}</option>
+                  <option value="construction" ${curState === "construction" ? "selected" : ""}>${t.stateConstruction}</option>
+                </select>
+              </div>
+            `;
+          })
+          .join("");
+
+        tabContent = `
+          <div class="space-y-4">
+            <div class="rounded-xl border eoi-border-soft bg-[#FBF3F6]/70 p-4">
+              <label class="block text-xs font-bold eoi-text-deep mb-1">${t.selectLangLabel}</label>
+              <select
+                onchange="selectedOfficialIdx = Number(this.value); renderAdminModal();"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-bold text-slate-800 focus:border-[#B51748] focus:outline-none"
+              >
+                ${offOptions}
+              </select>
+            </div>
+            <div class="space-y-2.5">
+              ${levelsEditorHtml}
+            </div>
+          </div>
+        `;
+      } else if (activeEditorTab === "security") {
+        tabContent = `
+          <div class="space-y-5">
+            <div class="rounded-xl border eoi-border-soft bg-white p-4 space-y-3">
+              <h3 class="text-sm font-extrabold eoi-text-deep">${t.secChangePassTitle}</h3>
+              <p class="text-xs text-slate-600">${t.secChangePassDesc}</p>
+              <div id="creds-alert" class="hidden rounded-xl border px-3.5 py-2.5 text-xs font-semibold"></div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">${t.lblNewTokenOpt}</label>
+                <input id="sec-new-token" type="password" placeholder="github_pat_..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">${t.lblUpdatePass}</label>
+                <input id="sec-new-pass" type="password" placeholder="••••••••" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm" />
+              </div>
+              <button type="button" onclick="handleUpdateCredentials()" class="rounded-xl eoi-bg-primary px-4 py-2.5 text-xs font-bold text-white shadow-2xs">
+                ${t.btnUpdateCreds}
+              </button>
+            </div>
+
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="text-sm font-extrabold text-slate-800">${t.backupTitle}</h3>
+                <p class="text-xs text-slate-600">${t.backupDesc}</p>
+              </div>
+              <button type="button" onclick="downloadBackupJson()" class="rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-slate-700 hover:bg-slate-100">
+                ${t.btnDownloadBackup}
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      body.innerHTML = `
+        <div class="space-y-4">
+          <div id="editor-global-alert" class="hidden rounded-xl border px-4 py-3 text-xs font-semibold"></div>
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="activeEditorTab = 'specific'; renderAdminModal();" class="${tabBtnClass("specific")}">${t.tabSpecific}</button>
+              <button type="button" onclick="activeEditorTab = 'official'; renderAdminModal();" class="${tabBtnClass("official")}">${t.tabOfficial}</button>
+              <button type="button" onclick="activeEditorTab = 'security'; renderAdminModal();" class="${tabBtnClass("security")}">${t.tabSecurity}</button>
+            </div>
+            <button type="button" onclick="logoutAdmin()" class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-500 hover:bg-red-50 hover:text-red-700">
+              ${t.btnLogout}
+            </button>
+          </div>
+          ${tabContent}
+        </div>
+      `;
+
+      footer.classList.remove("hidden");
+      footer.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <span class="text-xs font-medium text-slate-500">${t.unsavedHint}</span>
+          <button
+            type="button"
+            id="save-publish-btn"
+            onclick="saveAndPublishChanges()"
+            class="inline-flex items-center gap-2 rounded-xl eoi-bg-primary px-5 py-2.5 text-xs font-extrabold text-white shadow-sm transition active:scale-95 sm:text-sm"
+          >
+            <span>✓</span>
+            <span>${t.btnSavePublish}</span>
+          </button>
+        </div>
+      `;
+    }
+
+    async function handleInitialSetup() {
+      const t = I18N[currentLang];
+      const owner = document.getElementById("setup-owner").value.trim();
+      const repo = document.getElementById("setup-repo").value.trim();
+      const branch = document.getElementById("setup-branch").value.trim() || "main";
+      const token = document.getElementById("setup-token").value.trim();
+      const pass = document.getElementById("setup-pass").value;
+      const alertEl = document.getElementById("setup-alert");
+      const btn = document.getElementById("setup-submit-btn");
+
+      if (!owner || !repo || !token || pass.length < 6) {
+        alertEl.textContent = t.errFillFields;
+        alertEl.classList.remove("hidden");
+        return;
+      }
+
+      alertEl.classList.add("hidden");
+      btn.disabled = true;
+      btn.textContent = t.savingMsg;
+
+      try {
+        const encObj = await encryptToken(token, pass);
+        const authRecord = {
+          owner,
+          repo,
+          branch,
+          salt: encObj.salt,
+          iv: encObj.iv,
+          ciphertext: encObj.ciphertext
+        };
+
+        const session = { owner, repo, branch, token };
+        const newPayload = {
+          _auth: authRecord,
+          officialLanguages: appData.officialLanguages,
+          specificOffer: appData.specificOffer
+        };
+
+        await commitDataJsonToGithub(session, newPayload, "Configuració inicial del panell de gestió EOI");
+
+        appData = newPayload;
+        adminSession = session;
+        draftData = JSON.parse(JSON.stringify(appData));
+        try {
+          sessionStorage.setItem("eoi_admin_session", JSON.stringify(session));
+        } catch (e) {}
+
+        updateAdminTriggerUI();
+        renderAdminModal();
+      } catch (err) {
+        alertEl.textContent = `${t.errGithubApi} (${err.message})`;
+        alertEl.classList.remove("hidden");
+        btn.disabled = false;
+        btn.textContent = t.btnActivateSetup;
+      }
+    }
+
+    async function handleAdminLogin(e) {
+      e.preventDefault();
+      const t = I18N[currentLang];
+      const pass = document.getElementById("login-pass").value;
+      const alertEl = document.getElementById("login-alert");
+
+      if (!appData._auth) return;
+
+      try {
+        const token = await decryptToken(appData._auth, pass);
+        adminSession = {
+          owner: appData._auth.owner,
+          repo: appData._auth.repo,
+          branch: appData._auth.branch || "main",
+          token
+        };
+        draftData = JSON.parse(JSON.stringify(appData));
+        try {
+          sessionStorage.setItem("eoi_admin_session", JSON.stringify(adminSession));
+        } catch (err) {}
+        updateAdminTriggerUI();
+        renderAdminModal();
+      } catch (err) {
+        alertEl.textContent = t.errWrongPass;
+        alertEl.classList.remove("hidden");
+      }
+    }
+
+    function updateSpecificGroup(gIdx, field, value) {
+      draftData.specificOffer[selectedSpecificIdx].groups[gIdx][field] = value;
+    }
+
+    function addSpecificGroup() {
+      draftData.specificOffer[selectedSpecificIdx].groups.push({
+        level: "A1.1",
+        schedule: "",
+        dates: "",
+        teacher: "",
+        scheduleChange: false,
+        datesChange: false
+      });
+      renderAdminModal();
+    }
+
+    function removeSpecificGroup(gIdx) {
+      draftData.specificOffer[selectedSpecificIdx].groups.splice(gIdx, 1);
+      renderAdminModal();
+    }
+
+    function addSpecificLanguage() {
+      draftData.specificOffer.push({
+        id: "NOU",
+        name: { ca: "Nou idioma", es: "Nuevo idioma" },
+        groups: [{ level: "A1.1", schedule: "", dates: "", teacher: "" }]
+      });
+      selectedSpecificIdx = draftData.specificOffer.length - 1;
+      renderAdminModal();
+    }
+
+    function removeSpecificLanguage() {
+      const t = I18N[currentLang];
+      if (!confirm(t.confirmDeleteLang)) return;
+      draftData.specificOffer.splice(selectedSpecificIdx, 1);
+      selectedSpecificIdx = Math.max(0, selectedSpecificIdx - 1);
+      renderAdminModal();
+    }
+
+    function updateOfficialLevelState(lIdx, stateVal) {
+      const lvl = draftData.officialLanguages[selectedOfficialIdx].levels[lIdx];
+      delete lvl.published;
+      delete lvl.inConstruction;
+      if (stateVal === "published") lvl.published = true;
+      if (stateVal === "construction") lvl.inConstruction = true;
+    }
+
+    async function handleUpdateCredentials() {
+      const t = I18N[currentLang];
+      const newTokInput = document.getElementById("sec-new-token").value.trim();
+      const newPass = document.getElementById("sec-new-pass").value;
+      const alertEl = document.getElementById("creds-alert");
+
+      if (newPass.length < 6) {
+        alertEl.className = "rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-semibold text-red-800";
+        alertEl.textContent = t.errFillFields;
+        alertEl.classList.remove("hidden");
+        return;
+      }
+
+      const tokenToUse = newTokInput || adminSession.token;
+      try {
+        const encObj = await encryptToken(tokenToUse, newPass);
+        draftData._auth = {
+          owner: adminSession.owner,
+          repo: adminSession.repo,
+          branch: adminSession.branch,
+          salt: encObj.salt,
+          iv: encObj.iv,
+          ciphertext: encObj.ciphertext
+        };
+        adminSession.token = tokenToUse;
+        try {
+          sessionStorage.setItem("eoi_admin_session", JSON.stringify(adminSession));
+        } catch (e) {}
+        await saveAndPublishChanges();
+      } catch (err) {
+        alertEl.className = "rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-semibold text-red-800";
+        alertEl.textContent = `${t.errGithubApi} (${err.message})`;
+        alertEl.classList.remove("hidden");
+      }
+    }
+
+    function downloadBackupJson() {
+      const blob = new Blob([JSON.stringify(draftData || appData, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "data.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    async function saveAndPublishChanges() {
+      const t = I18N[currentLang];
+      const btn = document.getElementById("save-publish-btn");
+      const alertEl = document.getElementById("editor-global-alert");
+
+      btn.disabled = true;
+      const prevHtml = btn.innerHTML;
+      btn.textContent = t.savingMsg;
+
+      try {
+        const payloadToSave = {
+          _auth: draftData._auth || appData._auth,
+          officialLanguages: draftData.officialLanguages,
+          specificOffer: draftData.specificOffer
+        };
+
+        await commitDataJsonToGithub(
+          adminSession,
+          payloadToSave,
+          "Actualització de guies, horaris i professorat des del panell web"
+        );
+
+        appData = JSON.parse(JSON.stringify(payloadToSave));
+        renderAll(false);
+
+        alertEl.className = "rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-semibold text-emerald-900";
+        alertEl.textContent = t.savedOkMsg;
+        alertEl.classList.remove("hidden");
+      } catch (err) {
+        alertEl.className = "rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-semibold text-red-800";
+        alertEl.textContent = `${t.errGithubApi} (${err.message})`;
+        alertEl.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = prevHtml;
+      }
+    }
+
+    // Botón flotante para volver arriba
     (function () {
       const btn = document.getElementById("btn-volver-arriba");
       if (!btn) return;
@@ -1197,8 +1791,9 @@
       }, { passive: true });
     })();
 
-    // Inicialización aplicando idioma guardado si existe
+    // Inicialización
     setUILang(currentLang);
+    loadLiveData();
   </script>
 </body>
 </html>
