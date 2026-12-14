@@ -607,22 +607,26 @@
         {
           "label": "A1",
           "code": "A1",
-          "slug": "a1"
+          "slug": "a1",
+          "published": true
         },
         {
           "label": "A2",
           "code": "A2",
-          "slug": "a2"
+          "slug": "a2",
+          "published": true
         },
         {
           "label": "B1.1",
           "code": "B1.1",
-          "slug": "b1-1"
+          "slug": "b1-1",
+          "published": true
         },
         {
           "label": "B1.2",
           "code": "B1.2",
-          "slug": "b1-2"
+          "slug": "b1-2",
+          "published": true
         },
         {
           "label": "B2.1",
@@ -633,7 +637,8 @@
         {
           "label": "B2.2",
           "code": "B2.2",
-          "slug": "b2-2"
+          "slug": "b2-2",
+          "published": true
         }
       ]
     }
